@@ -34,10 +34,10 @@ TEDI React does not depend on any router. React Router appears only in examples,
 
 We compared `react-router` and `@tanstack/react-router`.
 
-| Package | Latest version | Weekly npm downloads | React peer | Size (min + gzip) |
-| --- | --- | --- | --- | --- |
-| `react-router` | 8.5.3 | ~77M | >= 19.2.7 | ~65 kB |
-| `@tanstack/react-router` | 1.170.46 | ~29M | >= 18 | ~31 kB |
+| Package                  | Latest version | Weekly npm downloads | React peer | Size (min + gzip) |
+| ------------------------ | -------------- | -------------------- | ---------- | ----------------- |
+| `react-router`           | 8.5.3          | ~77M                 | >= 19.2.7  | ~65 kB            |
+| `@tanstack/react-router` | 1.170.46       | ~29M                 | >= 18      | ~31 kB            |
 
 Sizes are for the whole package as reported by Bundlephobia. The real cost in the app is lower after tree-shaking, but both routers are small next to React and TEDI, so size is not a deciding factor.
 
@@ -82,14 +82,14 @@ The router is installed in #2 (project setup) after this ADR is accepted.
 
 ## 4. Alternatives
 
-| Alternative | Reason for Rejection |
-|-------------|------------------------|
-| React Router v8, framework mode | Typed path params and a typed `href()` helper through generated types, but search params stay untyped `URLSearchParams`, and `as={Link}` on TEDI components takes an untyped string path. Makes the demo a framework app (`routes.ts`, `+types`, app conventions, SSR turned off for SPA). Requires React 19.2.7+ and Node 22.22+. Heavier than a mostly static demo needs. |
-| React Router v8, data mode | Same router TEDI's docs use, and a plain Vite SPA. Rejected because route params, loader data and links are not type-checked, which fails the main requirement. |
-| React Router v8, declarative mode | No types and no data APIs (loaders, error boundaries). |
-| TanStack Router, code-based routing | The same types and features, but the route tree is wired by hand, which grows with every route, and code splitting is manual. TanStack's docs call it "not recommended for most applications". |
-| Next.js / other frameworks | Bring their own server, build and routing. The demo is a static SPA showing TEDI in a plain React setup. |
-| No router library | We would write and maintain history handling, nested layouts and typed links ourselves. |
+| Alternative                         | Reason for Rejection                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React Router v8, framework mode     | Typed path params and a typed `href()` helper through generated types, but search params stay untyped `URLSearchParams`, and `as={Link}` on TEDI components takes an untyped string path. Makes the demo a framework app (`routes.ts`, `+types`, app conventions, SSR turned off for SPA). Requires React 19.2.7+ and Node 22.22+. Heavier than a mostly static demo needs. |
+| React Router v8, data mode          | Same router TEDI's docs use, and a plain Vite SPA. Rejected because route params, loader data and links are not type-checked, which fails the main requirement.                                                                                                                                                                                                             |
+| React Router v8, declarative mode   | No types and no data APIs (loaders, error boundaries).                                                                                                                                                                                                                                                                                                                      |
+| TanStack Router, code-based routing | The same types and features, but the route tree is wired by hand, which grows with every route, and code splitting is manual. TanStack's docs call it "not recommended for most applications".                                                                                                                                                                              |
+| Next.js / other frameworks          | Bring their own server, build and routing. The demo is a static SPA showing TEDI in a plain React setup.                                                                                                                                                                                                                                                                    |
+| No router library                   | We would write and maintain history handling, nested layouts and typed links ourselves.                                                                                                                                                                                                                                                                                     |
 
 ---
 
