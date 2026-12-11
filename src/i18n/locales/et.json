@@ -1,11 +1,29 @@
 {
+  "languages": {
+    "et": { "name": "Eesti keeles", "short": "EST" },
+    "en": { "name": "In English", "short": "ENG" }
+  },
   "toetused": {
     "title": "Toetuste iseteenindus",
-    "intro": "Näidisrakendus, mis on ehitatud TEDI disainisüsteemi komponentidest."
+    "intro": "Näidisrakendus, mis on ehitatud TEDI disainisüsteemi komponentidest.",
+    "organisation": "Näidisamet",
+    "navigation": {
+      "label": "Põhimenüü",
+      "dashboard": "Töölaud"
+    }
+  },
+  "shell": {
+    "darkMode": "Tume režiim",
+    "help": "Abi"
   },
   "notFound": {
     "title": "Lehte ei leitud",
-    "description": "Otsitud lehte ei ole olemas või see on liigutatud.",
-    "backHome": "Tagasi avalehele"
+    "description": "Otsitud lehte ei ole olemas või on see teisaldatud. Kontrolli aadressi või mine avalehele.",
+    "backHome": "Mine avalehele"
+  },
+  "serverError": {
+    "title": "Teenus ei ole ajutiselt kättesaadav",
+    "description": "Meil on tehniline tõrge. Sinu andmed ja mustandid on alles. Proovi mõne minuti pärast uuesti.",
+    "retry": "Proovi uuesti"
   }
 }

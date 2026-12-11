@@ -1,11 +1,29 @@
 {
+  "languages": {
+    "et": { "name": "Eesti keeles", "short": "EST" },
+    "en": { "name": "In English", "short": "ENG" }
+  },
   "toetused": {
     "title": "Grants self-service",
-    "intro": "A demo application built with TEDI Design System components."
+    "intro": "A demo application built with TEDI Design System components.",
+    "organisation": "Demo Agency",
+    "navigation": {
+      "label": "Main menu",
+      "dashboard": "Dashboard"
+    }
+  },
+  "shell": {
+    "darkMode": "Dark mode",
+    "help": "Help"
   },
   "notFound": {
     "title": "Page not found",
-    "description": "The page you are looking for does not exist or has been moved.",
-    "backHome": "Back to home page"
+    "description": "The page you are looking for does not exist or has been moved. Check the address or go to the home page.",
+    "backHome": "Go to home page"
+  },
+  "serverError": {
+    "title": "The service is temporarily unavailable",
+    "description": "We have a technical problem. Your data and drafts are safe. Please try again in a few minutes.",
+    "retry": "Try again"
   }
 }

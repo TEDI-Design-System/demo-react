@@ -40,6 +40,7 @@ src/
 ├── i18n/                    # i18next setup and locales/et.json, locales/en.json
 ├── navigation/              # app-link
 ├── not-found/               # 404 page
+├── server-error/            # 500 page, the router's default error component
 └── providers/               # TEDI providers
 ```
 
@@ -57,8 +58,9 @@ Application code lives in `src/<application>/`, not under `src/routes/`. Route f
 ### Routing
 
 - Routing decisions are in [ADR-001](docs/adr/ADR-001-router.md).
-- Internal links use `AppLink` (`src/navigation/app-link/app-link.tsx`), never a plain `<a>` or the router's `Link`. It is TEDI's `Link` wrapped with `createLink`, so `to`, `params` and `search` are type-checked. Pass it to `SideNav` / `MobileNav` through `linkAs`.
+- Internal links use `AppLink` (`src/navigation/app-link/app-link.tsx`), never a plain `<a>` or the router's `Link`. It is TEDI's `Link` wrapped with `createLink`, so `to`, `params` and `search` are type-checked. The exception is `linkAs` on `SideNav` / `MobileNav`: they wrap each item in their own TEDI `Link`, so pass the router's `Link` there (AppLink would nest a second, styled TEDI `Link`).
 - State that belongs in the URL (tabs, pagination, filters) goes in search params, validated with a plain `validateSearch` function.
+- Logged-in pages of an application go under its pathless `_app/` layout route (`routes/toetused/_app/`), which renders the application shell. Public pages such as Avaleht sit outside it.
 - After adding or renaming a route file, run `npm run dev` or `npm run build` so `routeTree.gen.ts` is regenerated, and commit it.
 
 ### Translations
