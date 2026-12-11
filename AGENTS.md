@@ -48,6 +48,7 @@ Code used by one application lives next to that application's routes. Move it to
 
 ### TEDI components
 
+- Use the `tedi-react` skill (`.agents/skills/tedi-react/`, linked from `.claude/skills/`). It is vendored from the TEDI react repo and pinned in `skills-lock.json`: update it with the skills CLI, never edit it by hand.
 - Build UI from TEDI components first. Import from `@tedi-design-system/react/tedi`; use `@tedi-design-system/react/community` only when no TEDI-Ready component exists.
 - Read props from the installed package (`node_modules/@tedi-design-system/react/component.manifest.json` and the `.d.ts` files), not from memory. Storybook: https://storybook.tedi.ee/react/main/
 - Never hardcode colours or spacing. Use TEDI design tokens (`var(--token-name)`, no fallback values).
