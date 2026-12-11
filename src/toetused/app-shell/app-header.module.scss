@@ -1,0 +1,29 @@
+.app-header {
+  &__languages {
+    display: flex;
+    gap: var(--layout-grid-gutters-16);
+  }
+
+  &__logo {
+    display: flex;
+    gap: var(--layout-header-logo-inner-spacing);
+    align-items: center;
+  }
+
+  &__logo-name,
+  &__logo-organisation {
+    display: block;
+    font-size: var(--layout-header-logo-font-size);
+    line-height: var(--layout-header-logo-line-height);
+    color: var(--brand-logo);
+    text-transform: uppercase;
+  }
+
+  &__logo-name {
+    font-weight: var(--body-regular-weight);
+  }
+
+  &__logo-organisation {
+    font-weight: var(--body-bold-weight);
+  }
+}

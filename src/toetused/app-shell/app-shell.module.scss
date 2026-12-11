@@ -1,0 +1,41 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background-color: var(--general-surface-tertiary);
+
+  &__body {
+    display: flex;
+    flex: 1;
+  }
+
+  // TEDI's `height: 100%` does not resolve inside the flex row, so the nav colour would stop at the last item.
+  // [class] outranks TEDI's single-class rule whatever order the stylesheets load in.
+  &__nav[class] {
+    @include breakpoints.media-breakpoint-up(lg) {
+      height: auto;
+    }
+  }
+
+  // TEDI rotates the vertical button around its centre, which leaves a gap at the screen edge.
+  // [class] outranks TEDI's single-class rule whatever order the stylesheets load in.
+  &__help[class] {
+    transform-origin: right bottom;
+  }
+
+  &__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+    min-width: 0;
+    padding: var(--layout-grid-gutters-16) var(--layout-grid-gutters-16) var(--layout-grid-gutters-32);
+
+    @include breakpoints.media-breakpoint-up(lg) {
+      gap: var(--layout-grid-gutters-24);
+      padding: var(--layout-grid-gutters-24) var(--layout-grid-gutters-48) var(--layout-grid-gutters-48);
+    }
+  }
+}
