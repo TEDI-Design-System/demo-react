@@ -1,4 +1,10 @@
 .app-header {
+  // Workaround for a TEDI bug, remove once TEDI fixes it: role items are buttons and keep the browser's
+  // centred text, so a wrapped description is centred. TEDI's Figma shows them left-aligned
+  [role='region'] button {
+    text-align: start;
+  }
+
   &__languages {
     display: flex;
     gap: var(--layout-grid-gutters-16);
