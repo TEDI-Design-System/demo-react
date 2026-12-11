@@ -54,6 +54,8 @@ export const createSessionStore = (): SessionStore => {
       setSession({ roleId });
     },
     switchRole: (roleId) => {
+      if (!session) return;
+
       storage.setItem(STORAGE_KEY, roleId);
       setSession({ roleId });
     },
