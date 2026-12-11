@@ -1,6 +1,6 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 
-import { NotFound } from '../shared/components/not-found/not-found';
+import { NotFound } from '../not-found/not-found';
 
 const RootLayout = () => (
   <main>

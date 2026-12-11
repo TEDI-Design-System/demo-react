@@ -1,7 +1,7 @@
 import { Heading, Text, VerticalSpacing } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { AppLink } from '../app-link/app-link';
+import { AppLink } from '../navigation/app-link/app-link';
 
 export const NotFound = () => {
   const { t } = useTranslation();
