@@ -61,7 +61,14 @@ Application code lives in `src/<application>/`, not under `src/routes/`. Route f
 - Internal links use `AppLink` (`src/navigation/app-link/app-link.tsx`), never a plain `<a>` or the router's `Link`. It is TEDI's `Link` wrapped with `createLink`, so `to`, `params` and `search` are type-checked. The exception is `linkAs` on `SideNav` / `MobileNav`: they wrap each item in their own TEDI `Link`, so pass the router's `Link` there (AppLink would nest a second, styled TEDI `Link`).
 - State that belongs in the URL (tabs, pagination, filters) goes in search params, validated with a plain `validateSearch` function.
 - Logged-in pages of an application go under its pathless `_app/` layout route (`routes/toetused/_app/`), which renders the application shell. Public pages such as Avaleht sit outside it.
+- Public pages of an application (Avaleht, login) go under its pathless `_public/` layout route, which renders the header without navigation.
 - After adding or renaming a route file, run `npm run dev` or `npm run build` so `routeTree.gen.ts` is regenerated, and commit it.
+
+### Session
+
+- Login and roles are fake. The session store (`src/toetused/session/session-store.ts`) is created once in `main.tsx` and passed to the router context. A real application replaces it with a TARA login and a session held by its backend.
+- Guards (`beforeLoad`) read `context.session.getSession()`, components use `useSession()`. Both read the same store, so a guard never sees an old value and no `router.invalidate()` is needed.
+- Every session change navigates (login to the redirect target, role switch to Töölaud, logout to Avaleht), which runs the guards again.
 
 ### Translations
 

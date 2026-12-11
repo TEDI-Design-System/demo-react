@@ -3,7 +3,7 @@ import { FloatingButton, isBreakpointBelow, SideNav, SkipLinks, useBreakpoint } 
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AppHeader } from './app-header';
+import { AppHeader } from '../app-header/app-header';
 import styles from './app-shell.module.scss';
 
 interface AppShellProps {
@@ -19,7 +19,7 @@ export const AppShell = ({ children }: Readonly<AppShellProps>) => {
   return (
     <div className={styles['app-shell']}>
       <SkipLinks />
-      <AppHeader isMobile={isMobile} isMenuOpen={isMenuOpen} onMenuToggle={setIsMenuOpen} />
+      <AppHeader menu={{ isOpen: isMenuOpen, onToggle: setIsMenuOpen }} />
       <div className={styles['app-shell__body']}>
         <SideNav
           className={styles['app-shell__nav']}

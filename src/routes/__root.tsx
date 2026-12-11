@@ -1,16 +1,27 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router';
+import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 
 import { NotFound } from '../not-found/not-found';
 import { AppShell } from '../toetused/app-shell/app-shell';
+import { PublicShell } from '../toetused/public-shell/public-shell';
+import type { SessionStore } from '../toetused/session/session-store';
+import { useSession } from '../toetused/session/use-session';
 
-// Toetused is the default application (`/` redirects there), so every unknown URL gets its shell. #8 picks the shell by login state
-const RootNotFound = () => (
-  <AppShell>
-    <NotFound />
-  </AppShell>
-);
+interface RouterContext {
+  session: SessionStore;
+}
 
-export const Route = createRootRoute({
+const RootNotFound = () => {
+  const { session } = useSession();
+  const Shell = session ? AppShell : PublicShell;
+
+  return (
+    <Shell>
+      <NotFound />
+    </Shell>
+  );
+};
+
+export const Route = createRootRouteWithContext<RouterContext>()({
   component: Outlet,
   notFoundComponent: RootNotFound,
 });
