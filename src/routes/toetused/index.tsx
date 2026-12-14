@@ -1,18 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { Heading, Text, VerticalSpacing } from '@tedi-design-system/react/tedi';
-import { useTranslation } from 'react-i18next';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
-const ToetusedHome = () => {
-  const { t } = useTranslation();
-
-  return (
-    <VerticalSpacing>
-      <Heading element="h1">{t('toetused.title')}</Heading>
-      <Text>{t('toetused.intro')}</Text>
-    </VerticalSpacing>
-  );
-};
-
+// Avaleht comes in its own issue, until then the first page is Töölaud
 export const Route = createFileRoute('/toetused/')({
-  component: ToetusedHome,
+  beforeLoad: () => {
+    throw redirect({ to: '/toetused/toolaud', replace: true });
+  },
 });

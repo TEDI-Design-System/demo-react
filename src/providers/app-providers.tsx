@@ -1,22 +1,23 @@
 import { AccessibilityProvider, LabelProvider, PrintingProvider, ThemeProvider } from '@tedi-design-system/react/tedi';
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 
-import { DEFAULT_LANGUAGE, isLanguage } from '../i18n/i18n';
+import { useLanguage } from '../i18n/use-language';
 
 interface AppProvidersProps {
   children: ReactNode;
 }
 
+const prefersDarkTheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
 // PrintingProvider and LabelProvider are required by TEDI components. ThemeProvider persists the theme itself.
 export const AppProviders = ({ children }: Readonly<AppProvidersProps>) => {
-  const { i18n } = useTranslation();
-  const locale = isLanguage(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
+  const { language } = useLanguage();
 
   return (
-    <ThemeProvider>
+    // Used only when no theme is saved yet, so the OS preference applies on the first visit
+    <ThemeProvider theme={prefersDarkTheme ? 'dark' : 'default'}>
       <PrintingProvider>
-        <LabelProvider locale={locale}>
+        <LabelProvider locale={language}>
           <AccessibilityProvider>{children}</AccessibilityProvider>
         </LabelProvider>
       </PrintingProvider>

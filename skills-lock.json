@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "tedi-react": {
+      "commit": "1370ed0d8235c4fb67d5eb3948cff50c56ad3d89",
+      "computedHash": "aeed0c1d2650cc9274d3649dcc3399b69694accbd3d7205c6d8499546db3fcc4",
+      "skillPath": "skills/tedi-react/SKILL.md",
+      "source": "TEDI-Design-System/react",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

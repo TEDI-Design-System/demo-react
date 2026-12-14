@@ -2,11 +2,12 @@ import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { AppProviders } from './providers/app-providers';
 import { routeTree } from './routeTree.gen';
-import { AppProviders } from './shared/providers/app-providers';
+import { ServerError } from './server-error/server-error';
 
 import '@tedi-design-system/react/index.css';
-import './shared/i18n/i18n';
+import './i18n/i18n';
 
 // On GitHub Pages a deep link has no file behind it, so .github/pages/404.html sends it to the branch root
 // as ?spa-path=/route?search#hash. Put the original URL back before the router reads it.
@@ -20,6 +21,7 @@ const router = createRouter({
   basepath: import.meta.env.BASE_URL,
   defaultPreload: 'intent',
   scrollRestoration: true,
+  defaultErrorComponent: ServerError,
 });
 
 declare module '@tanstack/react-router' {
