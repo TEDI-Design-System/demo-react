@@ -4,11 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { LANGUAGES } from '../../i18n/i18n';
 import { useLanguage } from '../../i18n/use-language';
 import { AppLink } from '../../navigation/app-link/app-link';
+import { Logo } from '../logo/logo';
 import { useSession } from '../session/use-session';
 import styles from './app-header.module.scss';
 import { DarkModeToggle } from './dark-mode-toggle';
-import shield from './shield.svg';
-import shieldWhite from './shield-white.svg';
 import { UserMenu } from './user-menu';
 
 interface AppHeaderProps {
@@ -25,15 +24,9 @@ export const AppHeader = ({ menu }: Readonly<AppHeaderProps>) => {
   const isMobile = isBreakpointBelow(useBreakpoint(), 'lg');
 
   // Header.Logo's own `href` renders a plain <a>, so the link is inside the logo instead
-  const logo = (shieldSrc: string) => (
+  const logo = (inverted: boolean) => (
     <AppLink to="/toetused" activeOptions={{ exact: true }} underline={false}>
-      <span className={styles['app-header__logo']}>
-        <img src={shieldSrc} alt="logo" />
-        <span>
-          <span className={styles['app-header__logo-name']}>{t('toetused.title')}</span>
-          <span className={styles['app-header__logo-organisation']}>{t('toetused.organisation')}</span>
-        </span>
-      </span>
+      <Logo inverted={inverted} />
     </AppLink>
   );
 
@@ -63,7 +56,7 @@ export const AppHeader = ({ menu }: Readonly<AppHeaderProps>) => {
       top={isMobile ? undefined : top}
       toggle={isMobile && menu ? <SideNav.Toggle menuOpen={menu.isOpen} toggleMenu={menu.onToggle} /> : undefined}
     >
-      <Header.Logo logo={logo(shield)} logoDark={logo(shieldWhite)} />
+      <Header.Logo logo={logo(false)} logoDark={logo(true)} />
       {(isMobile || session) && (
         <Header.Actions>
           {isMobile && (
