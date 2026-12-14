@@ -1,0 +1,11 @@
+{
+  "toetused": {
+    "title": "Toetuste iseteenindus",
+    "intro": "Näidisrakendus, mis on ehitatud TEDI disainisüsteemi komponentidest."
+  },
+  "notFound": {
+    "title": "Lehte ei leitud",
+    "description": "Otsitud lehte ei ole olemas või see on liigutatud.",
+    "backHome": "Tagasi avalehele"
+  }
+}
