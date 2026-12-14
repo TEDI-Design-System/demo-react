@@ -1,6 +1,6 @@
 # ADR-001: TanStack Router with file-based routing for the demo application
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
 - **ADR ID:** ADR-001
 - **Decision Makers:** Markus Lokk (TEDI team reviews in the pull request)
