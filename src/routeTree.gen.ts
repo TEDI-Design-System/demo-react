@@ -10,22 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ToetusedIndexRouteImport } from './routes/toetused/index'
 import { Route as ToetusedAppRouteRouteImport } from './routes/toetused/_app/route'
+import { Route as ToetusedPublicRouteRouteImport } from './routes/toetused/_public/route'
 import { Route as ToetusedAppToolaudRouteImport } from './routes/toetused/_app/toolaud'
+import { Route as ToetusedPublicIndexRouteImport } from './routes/toetused/_public/index'
+import { Route as ToetusedPublicLoginRouteImport } from './routes/toetused/_public/login'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ToetusedIndexRoute = ToetusedIndexRouteImport.update({
-  id: '/toetused/',
-  path: '/toetused/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ToetusedAppRouteRoute = ToetusedAppRouteRouteImport.update({
   id: '/toetused/_app',
+  path: '/toetused',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToetusedPublicRouteRoute = ToetusedPublicRouteRouteImport.update({
+  id: '/toetused/_public',
   path: '/toetused',
   getParentRoute: () => rootRouteImport,
 } as any)
@@ -34,42 +36,59 @@ const ToetusedAppToolaudRoute = ToetusedAppToolaudRouteImport.update({
   path: '/toolaud',
   getParentRoute: () => ToetusedAppRouteRoute,
 } as any)
+const ToetusedPublicIndexRoute = ToetusedPublicIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ToetusedPublicRouteRoute,
+} as any)
+const ToetusedPublicLoginRoute = ToetusedPublicLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => ToetusedPublicRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/toetused': typeof ToetusedAppRouteRouteWithChildren
-  '/toetused/': typeof ToetusedIndexRoute
+  '/toetused': typeof ToetusedPublicRouteRouteWithChildren
   '/toetused/toolaud': typeof ToetusedAppToolaudRoute
+  '/toetused/login': typeof ToetusedPublicLoginRoute
+  '/toetused/': typeof ToetusedPublicIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/toetused': typeof ToetusedIndexRoute
+  '/toetused': typeof ToetusedPublicIndexRoute
   '/toetused/toolaud': typeof ToetusedAppToolaudRoute
+  '/toetused/login': typeof ToetusedPublicLoginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/toetused/_app': typeof ToetusedAppRouteRouteWithChildren
-  '/toetused/': typeof ToetusedIndexRoute
+  '/toetused/_public': typeof ToetusedPublicRouteRouteWithChildren
   '/toetused/_app/toolaud': typeof ToetusedAppToolaudRoute
+  '/toetused/_public/login': typeof ToetusedPublicLoginRoute
+  '/toetused/_public/': typeof ToetusedPublicIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/toetused' | '/toetused/' | '/toetused/toolaud'
+  fullPaths:
+    '/' | '/toetused' | '/toetused/toolaud' | '/toetused/login' | '/toetused/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/toetused' | '/toetused/toolaud'
+  to: '/' | '/toetused' | '/toetused/toolaud' | '/toetused/login'
   id:
     | '__root__'
     | '/'
     | '/toetused/_app'
-    | '/toetused/'
+    | '/toetused/_public'
     | '/toetused/_app/toolaud'
+    | '/toetused/_public/login'
+    | '/toetused/_public/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ToetusedAppRouteRoute: typeof ToetusedAppRouteRouteWithChildren
-  ToetusedIndexRoute: typeof ToetusedIndexRoute
+  ToetusedPublicRouteRoute: typeof ToetusedPublicRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -81,18 +100,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/toetused/': {
-      id: '/toetused/'
-      path: '/toetused'
-      fullPath: '/toetused/'
-      preLoaderRoute: typeof ToetusedIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/toetused/_app': {
       id: '/toetused/_app'
       path: '/toetused'
       fullPath: '/toetused'
       preLoaderRoute: typeof ToetusedAppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/toetused/_public': {
+      id: '/toetused/_public'
+      path: '/toetused'
+      fullPath: '/toetused'
+      preLoaderRoute: typeof ToetusedPublicRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/toetused/_app/toolaud': {
@@ -101,6 +120,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/toetused/toolaud'
       preLoaderRoute: typeof ToetusedAppToolaudRouteImport
       parentRoute: typeof ToetusedAppRouteRoute
+    }
+    '/toetused/_public/': {
+      id: '/toetused/_public/'
+      path: '/'
+      fullPath: '/toetused/'
+      preLoaderRoute: typeof ToetusedPublicIndexRouteImport
+      parentRoute: typeof ToetusedPublicRouteRoute
+    }
+    '/toetused/_public/login': {
+      id: '/toetused/_public/login'
+      path: '/login'
+      fullPath: '/toetused/login'
+      preLoaderRoute: typeof ToetusedPublicLoginRouteImport
+      parentRoute: typeof ToetusedPublicRouteRoute
     }
   }
 }
@@ -116,10 +149,23 @@ const ToetusedAppRouteRouteChildren: ToetusedAppRouteRouteChildren = {
 const ToetusedAppRouteRouteWithChildren =
   ToetusedAppRouteRoute._addFileChildren(ToetusedAppRouteRouteChildren)
 
+interface ToetusedPublicRouteRouteChildren {
+  ToetusedPublicLoginRoute: typeof ToetusedPublicLoginRoute
+  ToetusedPublicIndexRoute: typeof ToetusedPublicIndexRoute
+}
+
+const ToetusedPublicRouteRouteChildren: ToetusedPublicRouteRouteChildren = {
+  ToetusedPublicLoginRoute: ToetusedPublicLoginRoute,
+  ToetusedPublicIndexRoute: ToetusedPublicIndexRoute,
+}
+
+const ToetusedPublicRouteRouteWithChildren =
+  ToetusedPublicRouteRoute._addFileChildren(ToetusedPublicRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ToetusedAppRouteRoute: ToetusedAppRouteRouteWithChildren,
-  ToetusedIndexRoute: ToetusedIndexRoute,
+  ToetusedPublicRouteRoute: ToetusedPublicRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

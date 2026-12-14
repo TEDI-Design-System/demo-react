@@ -1,7 +1,13 @@
 {
   "languages": {
-    "et": { "name": "Eesti keeles", "short": "EST" },
-    "en": { "name": "In English", "short": "ENG" }
+    "et": {
+      "name": "Eesti keeles",
+      "short": "EST"
+    },
+    "en": {
+      "name": "In English",
+      "short": "ENG"
+    }
   },
   "toetused": {
     "title": "Toetuste iseteenindus",
@@ -10,6 +16,36 @@
     "navigation": {
       "label": "Põhimenüü",
       "dashboard": "Töölaud"
+    },
+    "session": {
+      "roleLabel": "Roll:",
+      "roles": {
+        "applicant": {
+          "name": "Taotleja",
+          "lead": "{{userName}}",
+          "details": "esindan MTÜ Kalamaja Kogukonnaselts"
+        },
+        "processor": {
+          "name": "Menetleja",
+          "lead": "{{organisation}}",
+          "details": "toetuste osakond"
+        },
+        "signer": {
+          "name": "Allkirjastaja",
+          "lead": "{{organisation}}",
+          "details": "osakonna juhataja (volitus kuni 31.12.2027)"
+        }
+      }
+    },
+    "roleSelection": {
+      "title": "Rolli valik",
+      "continue": "Jätka",
+      "remember": "Jäta valik meelde sellel seadmel",
+      "hint": "Rolli saad hiljem vahetada päises."
+    },
+    "home": {
+      "login": "Logi sisse",
+      "toDashboard": "Mine töölauale"
     }
   },
   "shell": {

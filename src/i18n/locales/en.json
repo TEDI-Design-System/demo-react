@@ -1,7 +1,13 @@
 {
   "languages": {
-    "et": { "name": "Eesti keeles", "short": "EST" },
-    "en": { "name": "In English", "short": "ENG" }
+    "et": {
+      "name": "Eesti keeles",
+      "short": "EST"
+    },
+    "en": {
+      "name": "In English",
+      "short": "ENG"
+    }
   },
   "toetused": {
     "title": "Grants self-service",
@@ -10,6 +16,36 @@
     "navigation": {
       "label": "Main menu",
       "dashboard": "Dashboard"
+    },
+    "session": {
+      "roleLabel": "Role:",
+      "roles": {
+        "applicant": {
+          "name": "Applicant",
+          "lead": "{{userName}}",
+          "details": "representing MTÜ Kalamaja Kogukonnaselts"
+        },
+        "processor": {
+          "name": "Processor",
+          "lead": "{{organisation}}",
+          "details": "grants department"
+        },
+        "signer": {
+          "name": "Signer",
+          "lead": "{{organisation}}",
+          "details": "head of department (authorised until 31.12.2027)"
+        }
+      }
+    },
+    "roleSelection": {
+      "title": "Choose a role",
+      "continue": "Continue",
+      "remember": "Remember my choice on this device",
+      "hint": "You can change the role later in the header."
+    },
+    "home": {
+      "login": "Log in",
+      "toDashboard": "Go to dashboard"
     }
   },
   "shell": {
