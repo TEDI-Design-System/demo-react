@@ -57,6 +57,28 @@
     "home": {
       "login": "Log in",
       "toDashboard": "Go to dashboard"
+    },
+    "footer": {
+      "contact": {
+        "heading": "Contact",
+        "openingHours": "Opening hours"
+      },
+      "services": {
+        "heading": "Services",
+        "communityProject": "Community project grant",
+        "hobbyEducation": "Hobby education grant",
+        "culturalEvent": "Cultural event grant",
+        "publicEventPermit": "Public event permit",
+        "all": "All services"
+      },
+      "help": {
+        "heading": "Help",
+        "userGuide": "User guide",
+        "faq": "FAQ",
+        "accessibility": "Accessibility",
+        "dataProtection": "Data protection",
+        "cookies": "Cookies"
+      }
     }
   },
   "shell": {

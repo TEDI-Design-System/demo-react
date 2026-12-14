@@ -57,6 +57,28 @@
     "home": {
       "login": "Logi sisse",
       "toDashboard": "Mine töölauale"
+    },
+    "footer": {
+      "contact": {
+        "heading": "Kontakt",
+        "openingHours": "Lahtiolekuajad"
+      },
+      "services": {
+        "heading": "Teenused",
+        "communityProject": "Kogukonna projektitoetus",
+        "hobbyEducation": "Huvihariduse toetus",
+        "culturalEvent": "Kultuurisündmuse toetus",
+        "publicEventPermit": "Avaliku ürituse luba",
+        "all": "Kõik teenused"
+      },
+      "help": {
+        "heading": "Abi",
+        "userGuide": "Kasutusjuhend",
+        "faq": "KKK",
+        "accessibility": "Ligipääsetavus",
+        "dataProtection": "Andmekaitse",
+        "cookies": "Küpsised"
+      }
     }
   },
   "shell": {
