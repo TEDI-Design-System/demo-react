@@ -22,7 +22,7 @@
   // TEDI rotates the vertical button around its centre, which leaves a gap at the screen edge.
   // [class] outranks TEDI's single-class rule whatever order the stylesheets load in.
   &__help[class] {
-    transform-origin: right bottom;
+    transform: translate(50%, -50%) rotate(-90deg) translateY(-50%);
   }
 
   &__main {
