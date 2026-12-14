@@ -11,6 +11,8 @@ demo-react is a demo application for the TEDI Design System, built with `@tedi-d
 
 All data, login, roles and signing (Mobiil-ID, Smart-ID) are fake. Designs are in the Figma file "Näidisrakendus" (file key `0psUs88BpcpBPJHWNlmOIc`), page "Näidisrakendus".
 
+Every active branch is deployed to GitHub Pages at `https://storybook.tedi.ee/demo-react/<branch>/` (see README, Deployment). The base path differs per branch: never hardcode it, use `import.meta.env.BASE_URL` or the router, and reference static files through imports, not absolute paths.
+
 ## Commands
 
 ```bash
