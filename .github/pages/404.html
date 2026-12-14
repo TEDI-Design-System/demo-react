@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TEDI demo application (React)</title>
+    <script>
+      // GitHub Pages serves this one file for every missing path. A deep link into a branch build
+      // (/demo-react/<branch>/toetused) is sent to that branch's index.html, which restores it from ?spa-path.
+      const base = '/demo-react/';
+
+      fetch(`${base}branches.json`, { cache: 'no-store' })
+        .then((response) => response.json())
+        .then((branches) => {
+          const { pathname, search, hash } = window.location;
+          const rest = pathname.startsWith(base) ? pathname.slice(base.length) : '';
+          const branch = branches
+            .map(({ name }) => name)
+            .sort((a, b) => b.length - a.length)
+            .find((name) => rest.startsWith(`${name}/`));
+
+          if (!branch) {
+            throw new Error('No branch build for this path');
+          }
+
+          const root = `${base}${branch}`;
+          const spaPath = pathname.slice(root.length) + search + hash;
+          window.location.replace(`${root}/?spa-path=${encodeURIComponent(spaPath)}`);
+        })
+        .catch(() => {
+          document.documentElement.dataset.notFound = '';
+        });
+    </script>
+    <style>
+      html:not([data-not-found]) body {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p><a href="/demo-react/">See the deployed branches</a></p>
+  </body>
+</html>

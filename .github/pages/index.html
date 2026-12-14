@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TEDI demo application (React)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tedi-design-system/core@6/index.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: var(--layout-grid-gutters-48) var(--layout-grid-gutters-24);
+        font-family: var(--family-default), sans-serif;
+        color: var(--general-text-primary);
+        background: var(--general-surface-tertiary);
+      }
+
+      main {
+        max-width: 48rem;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0 0 var(--layout-grid-gutters-08);
+        font-family: var(--family-heading), sans-serif;
+        font-size: var(--heading-h1-size);
+        font-weight: var(--heading-h1-weight);
+        line-height: var(--heading-h1-line-height);
+      }
+
+      p {
+        margin: 0 0 var(--layout-grid-gutters-24);
+        color: var(--general-text-secondary);
+      }
+
+      ul {
+        display: grid;
+        gap: var(--layout-grid-gutters-08);
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+
+      li a {
+        display: flex;
+        gap: var(--layout-grid-gutters-16);
+        align-items: baseline;
+        justify-content: space-between;
+        padding: var(--layout-grid-gutters-16);
+        color: var(--link-primary-default);
+        text-decoration: none;
+        background: var(--card-background-primary);
+        border: 1px solid var(--card-border-primary);
+        border-radius: var(--card-radius-rounded);
+      }
+
+      li a:hover .branch {
+        text-decoration: underline;
+      }
+
+      .updated {
+        font-size: var(--body-small-regular-size);
+        color: var(--general-text-tertiary);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>TEDI demo application (React)</h1>
+      <p>
+        Each branch of
+        <a href="https://github.com/TEDI-Design-System/demo-react">TEDI-Design-System/demo-react</a>
+        with a commit in the last 30 days, plus <code>main</code> and <code>development</code>.
+      </p>
+      <ul id="branches"></ul>
+    </main>
+    <script>
+      const pinned = ['main', 'development'];
+      const rank = (name) => (pinned.includes(name) ? pinned.indexOf(name) : pinned.length);
+
+      fetch('branches.json', { cache: 'no-store' })
+        .then((response) => response.json())
+        .then((branches) => {
+          const list = document.getElementById('branches');
+          branches
+            .sort((a, b) => rank(a.name) - rank(b.name) || b.updated.localeCompare(a.updated))
+            .forEach(({ name, updated }) => {
+              const link = document.createElement('a');
+              link.href = `${name}/`;
+              const branch = document.createElement('span');
+              branch.className = 'branch';
+              branch.textContent = name;
+              const date = document.createElement('span');
+              date.className = 'updated';
+              date.textContent = new Date(updated).toLocaleString('et-EE', {
+                dateStyle: 'short',
+                timeStyle: 'short',
+                timeZone: 'Europe/Tallinn',
+              });
+              link.append(branch, date);
+              const item = document.createElement('li');
+              item.append(link);
+              list.append(item);
+            });
+        });
+    </script>
+  </body>
+</html>

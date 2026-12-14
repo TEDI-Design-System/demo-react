@@ -34,6 +34,15 @@ The app runs at http://localhost:5173.
 | `npm run lint`      | ESLint and Stylelint, with fixes |
 | `npm run format`    | Format all files with Prettier   |
 
+## Deployment
+
+Every push builds the active branches and deploys them to GitHub Pages ([`deploy.yml`](.github/workflows/deploy.yml)), like the TEDI Storybook:
+
+- https://storybook.tedi.ee/demo-react/ lists the deployed branches
+- each deployed branch is at `https://storybook.tedi.ee/demo-react/<branch>/`: `main`, `development`, and other branches with a commit in the last 30 days
+
+Each branch is built with `vite build --base=/demo-react/<branch>/`, and the router takes its base path from `import.meta.env.BASE_URL`. GitHub Pages has no SPA fallback, so [`.github/pages/404.html`](.github/pages/404.html) sends deep links to the matching branch with `?spa-path=`, and `src/main.tsx` restores the URL before the router starts. Branches created before this setup are skipped until `development` is merged into them.
+
 ## Tech stack
 
 - [Vite](https://vite.dev/), React 19, TypeScript

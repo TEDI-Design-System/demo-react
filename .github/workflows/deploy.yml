@@ -1,0 +1,143 @@
+name: Deploy to GitHub Pages
+
+# Builds every active branch into its own folder, https://storybook.tedi.ee/demo-react/<branch>/,
+# and deploys them together, as GitHub Pages replaces the whole site on each deploy.
+
+on:
+  push:
+    branches:
+      - '**'
+      - '!dependabot/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  branches:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # main and development always, other branches with a commit in the last 30 days.
+      # Names are limited to URL-safe characters, as they become paths.
+      - name: List branches to deploy
+        id: list
+        run: |
+          since=$(date -u -d '30 days ago' +%s)
+          list=$(git for-each-ref --format='%(refname:lstrip=3) %(committerdate:unix)' refs/remotes/origin \
+            | awk -v since="$since" '
+                $1 == "HEAD" || $1 ~ /^dependabot\// || $1 !~ /^[A-Za-z0-9._\/-]+$/ { next }
+                $1 == "main" || $1 == "development" || $2 >= since { print $1 }' \
+            | jq -R . | jq -sc .)
+          echo "$list"
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: branches
+    runs-on: ubuntu-latest
+    # One broken branch must not block the others from deploying
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: ${{ fromJSON(needs.branches.outputs.list) }}
+    env:
+      BRANCH: ${{ matrix.branch }}
+      INDEX: ${{ strategy.job-index }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+
+      # Branches created before the Pages setup ignore the base path, so their build would not work
+      - name: Check base path support
+        id: check
+        run: |
+          if grep -q 'spa-path' src/main.tsx; then
+            echo "supported=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping $BRANCH: it predates the GitHub Pages setup, merge development into it"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check.outputs.supported == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.check.outputs.supported == 'true'
+        run: npm ci
+
+      - name: Build
+        if: steps.check.outputs.supported == 'true'
+        run: |
+          npx vite build --base="/demo-react/$BRANCH/" --outDir="out/site/$BRANCH"
+          mkdir -p out/meta
+          jq -n --arg name "$BRANCH" --arg updated "$(git log -1 --format=%cI)" '{name: $name, updated: $updated}' \
+            > "out/meta/$INDEX.json"
+
+      - name: Upload build
+        if: steps.check.outputs.supported == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: branch-${{ strategy.job-index }}
+          path: out/
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download builds
+        uses: actions/download-artifact@v8
+        with:
+          pattern: branch-*
+          path: out
+          merge-multiple: true
+
+      - name: Assemble site
+        run: |
+          if ! ls out/meta/*.json >/dev/null 2>&1; then
+            echo "::error::No branch was built, keeping the current site"
+            exit 1
+          fi
+          mkdir site
+          cp -r out/site/. site/
+          cp .github/pages/index.html .github/pages/404.html site/
+          jq -s . out/meta/*.json > site/branches.json
+          cat site/branches.json
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
