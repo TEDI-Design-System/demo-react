@@ -9,6 +9,10 @@
       "short": "ENG"
     }
   },
+  "applications": {
+    "label": "Switch application",
+    "toetused": "App 1: Grants"
+  },
   "toetused": {
     "title": "Grants self-service",
     "intro": "A demo application built with TEDI Design System components.",
@@ -17,7 +21,14 @@
       "label": "Main menu",
       "dashboard": "Dashboard"
     },
+    "publicNavigation": {
+      "services": "Services",
+      "howToApply": "How to apply",
+      "successStories": "Success stories",
+      "faq": "FAQ"
+    },
     "session": {
+      "login": "Log in",
       "roleLabel": "Role:",
       "roles": {
         "applicant": {

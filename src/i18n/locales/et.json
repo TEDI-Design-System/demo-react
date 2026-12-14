@@ -9,6 +9,10 @@
       "short": "ENG"
     }
   },
+  "applications": {
+    "label": "Rakenduse vahetus",
+    "toetused": "Rakendus 1: Toetused"
+  },
   "toetused": {
     "title": "Toetuste iseteenindus",
     "intro": "Näidisrakendus, mis on ehitatud TEDI disainisüsteemi komponentidest.",
@@ -17,7 +21,14 @@
       "label": "Põhimenüü",
       "dashboard": "Töölaud"
     },
+    "publicNavigation": {
+      "services": "Teenused",
+      "howToApply": "Kuidas taotleda",
+      "successStories": "Edulood",
+      "faq": "KKK"
+    },
     "session": {
+      "login": "Logi sisse",
       "roleLabel": "Roll:",
       "roles": {
         "applicant": {
