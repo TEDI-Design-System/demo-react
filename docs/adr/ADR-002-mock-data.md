@@ -1,6 +1,6 @@
 # ADR-002: TanStack Query over a mock API with typed fixtures
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 - **ADR ID:** ADR-002
 - **Decision Makers:** Markus Lokk (TEDI team reviews in the pull request)
