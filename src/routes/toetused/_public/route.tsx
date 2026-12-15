@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useMatches } from '@tanstack/react-router';
+import { createFileRoute, Outlet, redirect, useMatches } from '@tanstack/react-router';
 
 import { PublicShell } from '../../../toetused/public-shell/public-shell';
 
@@ -13,5 +13,10 @@ const PublicLayout = () => {
 };
 
 export const Route = createFileRoute('/toetused/_public')({
+  beforeLoad: ({ context }) => {
+    if (context.session.getSession()) {
+      throw redirect({ to: '/toetused/toolaud', replace: true });
+    }
+  },
   component: PublicLayout,
 });

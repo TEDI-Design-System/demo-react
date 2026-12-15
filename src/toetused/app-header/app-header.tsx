@@ -14,7 +14,6 @@ import { DarkModeToggle } from './dark-mode-toggle';
 import { UserMenu } from './user-menu';
 
 interface AppHeaderProps {
-  // `public` is the header of pages outside the application shell: section links and a language menu
   variant?: 'app' | 'public';
   menu?: {
     isOpen: boolean;
@@ -33,7 +32,7 @@ export const AppHeader = ({ variant = 'app', menu, links }: Readonly<AppHeaderPr
 
   // Header.Logo's own `href` renders a plain <a>, so the link is inside the logo instead
   const logo = (inverted: boolean) => (
-    <AppLink to="/toetused" activeOptions={{ exact: true }} underline={false}>
+    <AppLink to={isPublic ? '/toetused' : '/toetused/toolaud'} activeOptions={{ exact: true }} underline={false}>
       <Logo inverted={inverted} />
     </AppLink>
   );
@@ -88,13 +87,13 @@ export const AppHeader = ({ variant = 'app', menu, links }: Readonly<AppHeaderPr
       <Header.Actions>
         {(isMobile || isPublic) && languageMenu}
         {isPublic && !isMobile && <Separator axis="vertical" />}
-        {session ? (
-          <UserMenu session={session} isMobile={isMobile} />
-        ) : (
+        {isPublic ? (
           <Header.Login
             md={{ label: t('toetused.session.login') }}
             onClick={() => void navigate({ to: '/toetused/login' })}
           />
+        ) : (
+          session && <UserMenu session={session} isMobile={isMobile} />
         )}
       </Header.Actions>
     </Header>

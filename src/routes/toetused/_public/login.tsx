@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 
 import { RoleSelection } from '../../../toetused/role-selection/role-selection';
 
@@ -19,10 +19,5 @@ const RoleSelectionPage = () => {
 export const Route = createFileRoute('/toetused/_public/login')({
   validateSearch: (search: Record<string, unknown>): LoginSearch =>
     isInternalPath(search.redirect) ? { redirect: search.redirect } : {},
-  beforeLoad: ({ context }) => {
-    if (context.session.getSession()) {
-      throw redirect({ to: '/toetused/toolaud', replace: true });
-    }
-  },
   component: RoleSelectionPage,
 });
