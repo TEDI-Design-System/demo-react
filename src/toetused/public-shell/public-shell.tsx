@@ -16,9 +16,10 @@ interface NavigationItem {
 
 interface PublicShellProps {
   children: ReactNode;
+  fullWidth?: boolean;
 }
 
-export const PublicShell = ({ children }: Readonly<PublicShellProps>) => {
+export const PublicShell = ({ children, fullWidth = false }: Readonly<PublicShellProps>) => {
   const { t } = useTranslation();
   const isMobile = isBreakpointBelow(useBreakpoint(), 'lg');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -49,7 +50,14 @@ export const PublicShell = ({ children }: Readonly<PublicShellProps>) => {
           navItems={navigation.map(({ label, hash }) => ({ to: '/toetused', hash, children: label }))}
         />
       )}
-      <main id="main-content" className={styles['public-shell__main']}>
+      <main
+        id="main-content"
+        className={
+          fullWidth
+            ? styles['public-shell__main']
+            : `${styles['public-shell__main']} ${styles['public-shell__main--padded']}`
+        }
+      >
         {children}
       </main>
       <PublicFooter />

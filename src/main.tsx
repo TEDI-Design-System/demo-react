@@ -30,6 +30,11 @@ declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router;
   }
+
+  interface StaticDataRouteOption {
+    // The page draws its own full-width sections, so the shell adds no padding around it
+    fullWidth?: boolean;
+  }
 }
 
 const rootElement = document.getElementById('root');
