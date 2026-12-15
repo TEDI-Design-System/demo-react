@@ -2,11 +2,11 @@ import {
   Accordion,
   Alert,
   Heading,
-  isBreakpointBelow,
+  HideAt,
   List,
+  ShowAt,
   TableOfContents,
   Text,
-  useBreakpoint,
   VerticalSpacing,
 } from '@tedi-design-system/react/tedi';
 import { useEffect, useState } from 'react';
@@ -23,7 +23,6 @@ type TocSectionId = (typeof TOC_SECTION_IDS)[number];
 
 export const HomeGuide = () => {
   const { t } = useTranslation();
-  const isMobile = isBreakpointBelow(useBreakpoint(), 'lg');
   const [activeId, setActiveId] = useState<TocSectionId>(TOC_SECTION_IDS[0]);
 
   // Scroll spy as in TEDI's TableOfContents "Sticky in layout" story: the first section in the upper part of the
@@ -81,13 +80,13 @@ export const HomeGuide = () => {
   return (
     <section className={styles['home-guide']}>
       <div className={styles['home-guide__container']}>
-        {!isMobile && (
+        <ShowAt lg>
           <div className={styles['home-guide__toc']}>
             <TableOfContents heading={null} variant="transparent" activeId={activeId}>
               {tocItems}
             </TableOfContents>
           </div>
-        )}
+        </ShowAt>
         <div className={styles['home-guide__content']}>
           <section id={HOME_SECTION_IDS.howToApply}>
             <VerticalSpacing>
@@ -131,11 +130,11 @@ export const HomeGuide = () => {
           </section>
         </div>
       </div>
-      {isMobile && (
+      <HideAt lg>
         <TableOfContents.Collapsible activeId={activeId} hideOnScroll>
           {tocItems}
         </TableOfContents.Collapsible>
-      )}
+      </HideAt>
     </section>
   );
 };

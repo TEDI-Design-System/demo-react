@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { isBreakpointBelow, SideNav, SkipLinks, useBreakpoint } from '@tedi-design-system/react/tedi';
+import { HideAt, SideNav, SkipLinks } from '@tedi-design-system/react/tedi';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -21,7 +21,6 @@ interface PublicShellProps {
 
 export const PublicShell = ({ children, fullWidth = false }: Readonly<PublicShellProps>) => {
   const { t } = useTranslation();
-  const isMobile = isBreakpointBelow(useBreakpoint(), 'lg');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navigation: NavigationItem[] = [
@@ -41,7 +40,7 @@ export const PublicShell = ({ children, fullWidth = false }: Readonly<PublicShel
     <div className={styles['public-shell']}>
       <SkipLinks />
       <AppHeader variant="public" menu={{ isOpen: isMenuOpen, onToggle: setIsMenuOpen }} links={links} />
-      {isMobile && (
+      <HideAt lg>
         <SideNav
           ariaLabel={t('toetused.navigation.label')}
           linkAs={Link}
@@ -54,7 +53,7 @@ export const PublicShell = ({ children, fullWidth = false }: Readonly<PublicShel
             children: label,
           }))}
         />
-      )}
+      </HideAt>
       <main
         id="main-content"
         className={
