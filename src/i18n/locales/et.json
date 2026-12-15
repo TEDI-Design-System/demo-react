@@ -55,8 +55,102 @@
       "hint": "Rolli saad hiljem vahetada päises."
     },
     "home": {
-      "login": "Logi sisse",
-      "toDashboard": "Mine töölauale"
+      "deadline": "Taotlusvoor on avatud kuni {{date}}",
+      "title": "Sinu idee väärib toetust",
+      "intro": "Näidisameti toetuste iseteenindus aitab kogukondadel, seltsidel ja MTÜ-del taotleda toetust, jälgida menetlust ja saada otsus digitaalselt – ilma paberite ja järjekordadeta.",
+      "loginAndApply": "Logi sisse ja taotle",
+      "toDashboard": "Mine töölauale",
+      "viewGrants": "Vaata toetusi",
+      "figures": {
+        "projects": "toetatud projekti",
+        "amount": "eraldatud toetusi",
+        "processingTime": "keskmine menetlusaeg",
+        "days_one": "{{value}} päev",
+        "days_other": "{{value}} päeva"
+      },
+      "services": {
+        "title": "Mida iseteenindus võimaldab",
+        "apply": {
+          "title": "Taotle toetust",
+          "text": "Täida taotlus samm-sammult. Andmed eeltäidetakse sinu profiilist ja äriregistrist."
+        },
+        "documents": {
+          "title": "Kasuta oma dokumente",
+          "text": "Lae dokumendid üles üks kord ja kasuta neid kõigis järgmistes taotlustes."
+        },
+        "tracking": {
+          "title": "Jälgi menetlust",
+          "text": "Näed igal hetkel, mis etapis taotlus on ja kes seda menetleb."
+        },
+        "decision": {
+          "title": "Saa otsus digitaalselt",
+          "text": "Allkirjastatud otsus ja leping jõuavad sinuni e-posti ja iseteeninduse kaudu."
+        }
+      },
+      "howToApply": {
+        "title": "Kuidas taotleda",
+        "steps": {
+          "login": "Logi sisse ID-kaardi, Mobiil-ID või Smart-ID-ga.",
+          "fill": "Vali teenus ja täida 5-sammuline taotlus – mustand salvestub automaatselt.",
+          "documents": "Lisa dokumendid oma dokumendikogust või lae üles uued.",
+          "submit": "Esita taotlus. Menetlus kestab kuni 30 tööpäeva ja seisu näed iseteeninduses."
+        }
+      },
+      "conditions": {
+        "title": "Toetuse tingimused",
+        "text": "Toetust saavad taotleda Eestis registreeritud mittetulundusühingud ja sihtasutused. Maksimaalne toetus on 5 000 € ning omafinantseering peab olema vähemalt 20% projekti eelarvest.",
+        "noticeTitle": "Uus taotlusvoor",
+        "notice": "2027. aasta voorus eelistatakse projekte, mis toovad kokku eri põlvkondi."
+      },
+      "faq": {
+        "title": "Korduma kippuvad küsimused",
+        "privatePerson": {
+          "question": "Kas eraisik saab toetust taotleda?",
+          "answer": "Ei. Toetust saab taotleda ainult juriidiline isik, kuid taotluse võib esitada organisatsiooni esindaja."
+        },
+        "editDraft": {
+          "question": "Kas mustandit saab hiljem muuta?",
+          "answer": "Jah. Mustand salvestub automaatselt ja seda saab muuta kuni taotluse esitamiseni."
+        },
+        "decisionTime": {
+          "question": "Millal ma otsuse saan?",
+          "answer": "Menetlus kestab kuni 30 tööpäeva. Otsuse saad e-posti ja iseteeninduse kaudu."
+        },
+        "payment": {
+          "question": "Kuidas toetust välja makstakse?",
+          "answer": "Toetus makstakse organisatsiooni pangakontole pärast lepingu allkirjastamist."
+        }
+      },
+      "successStories": {
+        "title": "Edulood: toetatud projektid",
+        "description": "Vaata, mida kogukonnad on toetusega ära teinud",
+        "categories": {
+          "culture": "Kultuur",
+          "environment": "Keskkond",
+          "youth": "Noored",
+          "urbanSpace": "Linnaruum",
+          "community": "Kogukond"
+        },
+        "stories": {
+          "kalamaja": "Kalamaja suvefestival",
+          "pelgulinn": "Pelgulinna talgupäev",
+          "nomme": "Nõmme noorte filmiõhtud",
+          "kopli": "Kopli tänavakunst",
+          "pirita": "Pirita jõuluturg"
+        },
+        "results": {
+          "participants_one": "{{value}} osaleja",
+          "participants_other": "{{value}} osalejat",
+          "volunteers_one": "{{value}} vabatahtlik",
+          "volunteers_other": "{{value}} vabatahtlikku",
+          "screenings_one": "{{value}} seanss",
+          "screenings_other": "{{value}} seanssi",
+          "murals_one": "{{value}} seinamaaling",
+          "murals_other": "{{value}} seinamaalingut",
+          "visitors_one": "{{value}} külastaja",
+          "visitors_other": "{{value}} külastajat"
+        }
+      }
     },
     "footer": {
       "contact": {

@@ -1,0 +1,15 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+@mixin section {
+  padding: var(--layout-grid-gutters-32) var(--layout-grid-gutters-16);
+
+  @include breakpoints.media-breakpoint-up(lg) {
+    padding: var(--layout-grid-gutters-48);
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: var(--layout-container-max-width-xxl);
+  margin-inline: auto;
+}

@@ -1,0 +1,15 @@
+@use 'home-section';
+
+.home-services {
+  @include home-section.section;
+
+  background-color: var(--general-surface-brand-tertiary);
+
+  &__container {
+    @include home-section.container;
+  }
+
+  &__card {
+    height: 100%;
+  }
+}
