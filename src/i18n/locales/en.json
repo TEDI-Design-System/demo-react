@@ -9,6 +9,10 @@
       "short": "ENG"
     }
   },
+  "applications": {
+    "label": "Switch application",
+    "toetused": "App 1: Grants"
+  },
   "toetused": {
     "title": "Grants self-service",
     "intro": "A demo application built with TEDI Design System components.",
@@ -17,7 +21,14 @@
       "label": "Main menu",
       "dashboard": "Dashboard"
     },
+    "publicNavigation": {
+      "services": "Services",
+      "howToApply": "How to apply",
+      "successStories": "Success stories",
+      "faq": "FAQ"
+    },
     "session": {
+      "login": "Log in",
       "roleLabel": "Role:",
       "roles": {
         "applicant": {
@@ -44,8 +55,124 @@
       "hint": "You can change the role later in the header."
     },
     "home": {
-      "login": "Log in",
-      "toDashboard": "Go to dashboard"
+      "deadline": "Applications are open until {{date}}",
+      "title": "Your idea deserves support",
+      "intro": "The grants self-service of Näidisamet helps communities, societies and non-profits apply for grants, follow the processing and get the decision digitally, without paperwork or queues.",
+      "loginAndApply": "Log in and apply",
+      "toDashboard": "Go to dashboard",
+      "viewGrants": "View grants",
+      "figures": {
+        "projects": "projects supported",
+        "amount": "grants awarded",
+        "processingTime": "average processing time",
+        "days_one": "{{value}} day",
+        "days_other": "{{value}} days"
+      },
+      "services": {
+        "title": "What the self-service offers",
+        "apply": {
+          "title": "Apply for a grant",
+          "text": "Fill in the application step by step. Your details are prefilled from your profile and the business register."
+        },
+        "documents": {
+          "title": "Reuse your documents",
+          "text": "Upload documents once and use them in all your later applications."
+        },
+        "tracking": {
+          "title": "Follow the processing",
+          "text": "See at any time which stage your application is at and who is processing it."
+        },
+        "decision": {
+          "title": "Get the decision digitally",
+          "text": "The signed decision and contract reach you by email and in the self-service."
+        }
+      },
+      "howToApply": {
+        "title": "How to apply",
+        "steps": {
+          "login": "Log in with your ID card, Mobile-ID or Smart-ID.",
+          "fill": "Choose a service and fill in the 5-step application. The draft is saved automatically.",
+          "documents": "Add documents from your document library or upload new ones.",
+          "submit": "Submit the application. Processing takes up to 30 working days and you can follow it in the self-service."
+        }
+      },
+      "conditions": {
+        "title": "Grant conditions",
+        "text": "Non-profit associations and foundations registered in Estonia can apply. The maximum grant is €5,000 and self-financing must be at least 20% of the project budget.",
+        "noticeTitle": "New application round",
+        "notice": "The 2027 round favours projects that bring different generations together."
+      },
+      "faq": {
+        "title": "Frequently asked questions",
+        "privatePerson": {
+          "question": "Can a private person apply?",
+          "answer": "No. Only a legal person can apply, but a representative of the organisation can submit the application."
+        },
+        "editDraft": {
+          "question": "Can I change the draft later?",
+          "answer": "Yes. The draft is saved automatically and you can change it until you submit the application."
+        },
+        "decisionTime": {
+          "question": "When will I get the decision?",
+          "answer": "Processing takes up to 30 working days. You get the decision by email and in the self-service."
+        },
+        "payment": {
+          "question": "How is the grant paid out?",
+          "answer": "The grant is paid to the organisation’s bank account after the contract is signed."
+        }
+      },
+      "successStories": {
+        "title": "Success stories: supported projects",
+        "description": "See what communities have achieved with a grant",
+        "categories": {
+          "culture": "Culture",
+          "environment": "Environment",
+          "youth": "Youth",
+          "urbanSpace": "Urban space",
+          "community": "Community"
+        },
+        "stories": {
+          "kalamaja": "Kalamaja summer festival",
+          "pelgulinn": "Pelgulinn community work day",
+          "nomme": "Nõmme youth film nights",
+          "kopli": "Kopli street art",
+          "pirita": "Pirita Christmas market"
+        },
+        "results": {
+          "participants_one": "{{value}} participant",
+          "participants_other": "{{value}} participants",
+          "volunteers_one": "{{value}} volunteer",
+          "volunteers_other": "{{value}} volunteers",
+          "screenings_one": "{{value}} screening",
+          "screenings_other": "{{value}} screenings",
+          "murals_one": "{{value}} mural",
+          "murals_other": "{{value}} murals",
+          "visitors_one": "{{value}} visitor",
+          "visitors_other": "{{value}} visitors"
+        }
+      }
+    },
+    "footer": {
+      "contact": {
+        "heading": "Contact",
+        "openingHours": "Opening hours"
+      },
+      "services": {
+        "heading": "Services",
+        "communityProject": "Community project grant",
+        "hobbyEducation": "Hobby education grant",
+        "culturalEvent": "Cultural event grant",
+        "publicEventPermit": "Public event permit",
+        "all": "All services"
+      },
+      "help": {
+        "heading": "Help",
+        "userGuide": "User guide",
+        "faq": "FAQ",
+        "accessibility": "Accessibility",
+        "dataProtection": "Data protection",
+        "cookies": "Cookies"
+      }
     }
   },
   "shell": {

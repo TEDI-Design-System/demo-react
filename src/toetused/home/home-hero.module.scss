@@ -1,0 +1,95 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+@use 'home-section';
+
+.home-hero {
+  background-color: var(--general-surface-brand-quaternary);
+
+  @include breakpoints.media-breakpoint-up(lg) {
+    @include home-section.section;
+  }
+
+  &__container {
+    @include home-section.container;
+
+    display: flex;
+    flex-direction: column;
+
+    @include breakpoints.media-breakpoint-up(lg) {
+      flex-direction: row;
+      gap: var(--layout-grid-gutters-48);
+      align-items: center;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+    align-items: flex-start;
+    padding: var(--layout-grid-gutters-24) var(--layout-grid-gutters-16) var(--layout-grid-gutters-32);
+
+    @include breakpoints.media-breakpoint-up(lg) {
+      gap: var(--layout-grid-gutters-24);
+      padding: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+    align-self: stretch;
+
+    @include breakpoints.media-breakpoint-up(md) {
+      flex-direction: row;
+      align-self: flex-start;
+    }
+  }
+
+  &__figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--layout-grid-gutters-24) var(--layout-grid-gutters-48);
+    margin: 0;
+  }
+
+  &__figure {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--layout-grid-gutters-04);
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  // Mobile shows a crop of the pattern above the text, scaled to the screen width: Figma's 360 × 160 frame shows
+  // the 654px pattern from (120, 60). Margin percentages are relative to the width. Desktop shows the whole pattern
+  &__pattern {
+    order: -1;
+    aspect-ratio: 360 / 160;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: calc(654 / 360 * 100%);
+      max-width: none;
+      height: auto;
+      margin: calc(-60 / 360 * 100%) 0 0 calc(-120 / 360 * 100%);
+    }
+
+    @include breakpoints.media-breakpoint-up(lg) {
+      flex: 1;
+      order: 0;
+      max-width: fit-content;
+      aspect-ratio: auto;
+
+      img {
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+      }
+    }
+  }
+}

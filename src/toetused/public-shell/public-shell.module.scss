@@ -10,10 +10,13 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    padding: var(--layout-grid-gutters-16) var(--layout-grid-gutters-16) var(--layout-grid-gutters-32);
 
-    @include breakpoints.media-breakpoint-up(lg) {
-      padding: var(--layout-grid-gutters-32) var(--layout-grid-gutters-48) var(--layout-grid-gutters-48);
+    &--padded {
+      padding: var(--layout-grid-gutters-16) var(--layout-grid-gutters-16) var(--layout-grid-gutters-32);
+
+      @include breakpoints.media-breakpoint-up(lg) {
+        padding: var(--layout-grid-gutters-32) var(--layout-grid-gutters-48) var(--layout-grid-gutters-48);
+      }
     }
   }
 }

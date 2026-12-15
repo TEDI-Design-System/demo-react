@@ -1,0 +1,29 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+@use 'home-section';
+
+.home-guide {
+  @include home-section.section;
+
+  background-color: var(--general-surface-primary);
+
+  &__container {
+    @include home-section.container;
+
+    display: flex;
+    gap: var(--layout-grid-gutters-48);
+    align-items: stretch;
+  }
+
+  // Full height column, so the sticky table of contents can move along the content
+  &__toc {
+    flex: 0 0 var(--tedi-containers-04);
+  }
+
+  &__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-32);
+    min-width: 0;
+  }
+}
