@@ -7,4 +7,6 @@ const TediAnchorLink = (props: TediAnchorLinkProps) => <Link {...props} />;
 
 const CreatedLink = createLink(TediAnchorLink);
 
-export const AppLink: LinkComponent<typeof TediAnchorLink> = (props) => <CreatedLink {...props} />;
+export const AppLink: LinkComponent<typeof TediAnchorLink> = (props) => (
+  <CreatedLink resetScroll={props.hash ? false : undefined} {...props} />
+);

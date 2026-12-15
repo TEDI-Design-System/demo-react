@@ -47,7 +47,12 @@ export const PublicShell = ({ children, fullWidth = false }: Readonly<PublicShel
           linkAs={Link}
           isMobileOpen={isMenuOpen}
           onMenuToggle={setIsMenuOpen}
-          navItems={navigation.map(({ label, hash }) => ({ to: '/toetused', hash, children: label }))}
+          navItems={navigation.map(({ label, hash }) => ({
+            to: '/toetused',
+            hash,
+            resetScroll: false,
+            children: label,
+          }))}
         />
       )}
       <main
