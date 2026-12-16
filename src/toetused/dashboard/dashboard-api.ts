@@ -47,20 +47,23 @@ export interface UserNotification {
 
 export const getApplications = (userId: UserId, signal: AbortSignal): Promise<Application[]> =>
   respond(
+    'applications',
     store.applications.filter((application) => application.userId === userId),
     signal,
   );
 
 export const getActivity = (userId: UserId, signal: AbortSignal): Promise<ActivityEvent[]> =>
   respond(
+    'activity',
     store.activity.filter((event) => event.userId === userId),
     signal,
   );
 
 export const getNotifications = (userId: UserId, signal: AbortSignal): Promise<UserNotification[]> =>
   respond(
+    'notifications',
     store.notifications.filter((notification) => notification.userId === userId),
     signal,
   );
 
-export const getServices = (signal: AbortSignal): Promise<Service[]> => respond(store.services, signal);
+export const getServices = (signal: AbortSignal): Promise<Service[]> => respond('services', store.services, signal);

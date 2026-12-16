@@ -167,18 +167,68 @@
         }
       }
     },
+    "services": {
+      "communityProject": {
+        "name": "Community project grant",
+        "description": "For organising joint events, volunteer work days and community projects."
+      },
+      "hobbyEducation": {
+        "name": "Hobby education grant",
+        "description": "For covering the costs of hobby activities for children and young people."
+      },
+      "culturalEvent": {
+        "name": "Cultural event grant",
+        "description": "For organising public cultural events and festivals."
+      },
+      "sportEvent": {
+        "name": "Sports event grant",
+        "description": "For organising sports competitions and physical activity events."
+      },
+      "publicEventPermit": {
+        "name": "Public event permit",
+        "description": "For holding an event on a street, in a park or on a square."
+      },
+      "excavationPermit": {
+        "name": "Excavation permit",
+        "description": "For excavation work on public land."
+      }
+    },
+    "allServices": "All services",
+    "dashboard": {
+      "greeting": "Hello, {{firstName}}!",
+      "loading": "Loading dashboard",
+      "loaded": "Dashboard loaded",
+      "error": {
+        "title": "Dashboard data could not be loaded.",
+        "text": "Try again or come back later.",
+        "retry": "Try again"
+      },
+      "availability": {
+        "open": "Open",
+        "openUntil": "Open until {{date}}",
+        "opens": "Opens soon",
+        "opensAt": "Opens {{date}}",
+        "continuous": "Continuous application"
+      },
+      "startApplying": "Start application",
+      "readMore": "Read more",
+      "servicesLoading": "Loading services",
+      "servicesLoaded": "Services loaded",
+      "servicesError": "Services could not be loaded.",
+      "newUser": {
+        "lead": "Start your first application here. Once you have started an application, you will see its status, deadlines and questions from the processor here.",
+        "empty": "You have no applications yet. Choose a suitable service below and get started.",
+        "servicesTitle": "What would you like to apply for?"
+      },
+      "deadline": "Deadline: {{date}} at {{time}}"
+    },
     "footer": {
       "contact": {
         "heading": "Contact",
         "openingHours": "Opening hours"
       },
       "services": {
-        "heading": "Services",
-        "communityProject": "Community project grant",
-        "hobbyEducation": "Hobby education grant",
-        "culturalEvent": "Cultural event grant",
-        "publicEventPermit": "Public event permit",
-        "all": "All services"
+        "heading": "Services"
       },
       "help": {
         "heading": "Help",

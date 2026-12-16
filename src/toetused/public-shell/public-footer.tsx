@@ -2,12 +2,19 @@ import { Footer, Link, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { AppLink } from '../../navigation/app-link/app-link';
+import type { Service } from '../dashboard/dashboard-api';
 import { HOME_SECTION_IDS } from '../home/home-sections';
 import shieldWhite from '../logo/shield-white.svg';
 
 const PHONE = '+372 600 0000';
 const EMAIL = 'toetused@naidisamet.ee';
 const ADDRESS = 'Ametikoha tn 1, Tallinn';
+const FOOTER_SERVICE_IDS: Service['id'][] = [
+  'communityProject',
+  'hobbyEducation',
+  'culturalEvent',
+  'publicEventPermit',
+];
 
 type FooterItem =
   | { label: string; hash: string; href?: never }
@@ -57,11 +64,8 @@ export const PublicFooter = () => {
     {
       heading: t('toetused.footer.services.heading'),
       items: [
-        { label: t('toetused.footer.services.communityProject') },
-        { label: t('toetused.footer.services.hobbyEducation') },
-        { label: t('toetused.footer.services.culturalEvent') },
-        { label: t('toetused.footer.services.publicEventPermit') },
-        { label: t('toetused.footer.services.all') },
+        ...FOOTER_SERVICE_IDS.map((id) => ({ label: t(`toetused.services.${id}.name`) })),
+        { label: t('toetused.allServices') },
       ],
     },
     {

@@ -1,10 +1,11 @@
 import { Link, useMatchRoute } from '@tanstack/react-router';
-import { FloatingButton, isBreakpointBelow, SideNav, SkipLinks, useBreakpoint } from '@tedi-design-system/react/tedi';
+import { FloatingButton, SideNav, SkipLinks } from '@tedi-design-system/react/tedi';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader } from '../app-header/app-header';
 import styles from './app-shell.module.scss';
+import { useIsMobile } from './use-is-mobile';
 
 interface AppShellProps {
   children: ReactNode;
@@ -13,7 +14,7 @@ interface AppShellProps {
 export const AppShell = ({ children }: Readonly<AppShellProps>) => {
   const { t } = useTranslation();
   const matchRoute = useMatchRoute();
-  const isMobile = isBreakpointBelow(useBreakpoint(), 'lg');
+  const isMobile = useIsMobile();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (

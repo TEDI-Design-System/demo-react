@@ -1,0 +1,19 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.dashboard-skeleton {
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+
+    @include breakpoints.media-breakpoint-up(lg) {
+      gap: var(--layout-grid-gutters-24);
+    }
+  }
+
+  &__greeting {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-08);
+  }
+}

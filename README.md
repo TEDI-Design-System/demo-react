@@ -48,7 +48,7 @@ Each branch is built with `vite build --base=/demo-react/<branch>/`, and the rou
 Data comes from an in-memory mock backend (`src/toetused/mock-backend/`, [ADR-002](docs/adr/ADR-002-mock-data.md)). Every call waits a short delay, so loading states show.
 
 - **Empty state:** log in with the card "Taotleja, uus kasutaja". That user has no applications.
-- **Error state:** in the browser console run `sessionStorage.setItem('toetused.mockError', '1')` and reload. Every data request then fails. Remove it with `sessionStorage.removeItem('toetused.mockError')`.
+- **Error state:** in the browser console run `sessionStorage.setItem('toetused.mockError', '1')` and reload. Every data request then fails. To fail only some, give resource names instead of `'1'`, e.g. `'services'` or `'activity,notifications'`: the page loads and only those sections show an error. Remove it with `sessionStorage.removeItem('toetused.mockError')`.
 
 ## Tech stack
 

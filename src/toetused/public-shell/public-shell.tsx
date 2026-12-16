@@ -4,9 +4,9 @@ import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AppLink } from '../../navigation/app-link/app-link';
-import { AppHeader } from '../app-header/app-header';
 import { HOME_SECTION_IDS } from '../home/home-sections';
 import { PublicFooter } from './public-footer';
+import { PublicHeader } from './public-header';
 import styles from './public-shell.module.scss';
 
 interface NavigationItem {
@@ -39,7 +39,7 @@ export const PublicShell = ({ children, fullWidth = false }: Readonly<PublicShel
   return (
     <div className={styles['public-shell']}>
       <SkipLinks />
-      <AppHeader variant="public" menu={{ isOpen: isMenuOpen, onToggle: setIsMenuOpen }} links={links} />
+      <PublicHeader menu={{ isOpen: isMenuOpen, onToggle: setIsMenuOpen }} links={links} />
       <HideAt lg>
         <SideNav
           ariaLabel={t('toetused.navigation.label')}

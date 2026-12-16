@@ -167,18 +167,68 @@
         }
       }
     },
+    "services": {
+      "communityProject": {
+        "name": "Kogukonna projektitoetus",
+        "description": "Ühisürituste, talgute ja kogukonnaprojektide korraldamiseks."
+      },
+      "hobbyEducation": {
+        "name": "Huvihariduse toetus",
+        "description": "Laste ja noorte huvitegevuse kulude hüvitamiseks."
+      },
+      "culturalEvent": {
+        "name": "Kultuurisündmuse toetus",
+        "description": "Avalike kultuurisündmuste ja festivalide korraldamiseks."
+      },
+      "sportEvent": {
+        "name": "Spordiürituse toetus",
+        "description": "Spordivõistluste ja liikumisürituste korraldamiseks."
+      },
+      "publicEventPermit": {
+        "name": "Avaliku ürituse luba",
+        "description": "Ürituse korraldamiseks tänaval, pargis või väljakul."
+      },
+      "excavationPermit": {
+        "name": "Kaevetööde luba",
+        "description": "Kaevetöödeks avalikul maal."
+      }
+    },
+    "allServices": "Kõik teenused",
+    "dashboard": {
+      "greeting": "Tere, {{firstName}}!",
+      "loading": "Töölaud laadib",
+      "loaded": "Töölaud laaditud",
+      "error": {
+        "title": "Töölaua andmeid ei õnnestunud laadida.",
+        "text": "Proovi uuesti või tule hiljem tagasi.",
+        "retry": "Proovi uuesti"
+      },
+      "availability": {
+        "open": "Avatud",
+        "openUntil": "Avatud kuni {{date}}",
+        "opens": "Avaneb peagi",
+        "opensAt": "Avaneb {{date}}",
+        "continuous": "Pidev taotlemine"
+      },
+      "startApplying": "Alusta taotlemist",
+      "readMore": "Loe lähemalt",
+      "servicesLoading": "Teenused laadivad",
+      "servicesLoaded": "Teenused laaditud",
+      "servicesError": "Teenuseid ei õnnestunud laadida.",
+      "newUser": {
+        "lead": "Siit saad alustada esimest taotlust. Kui oled taotluse alustanud, näed siin selle seisu, tähtaegu ja menetleja küsimusi.",
+        "empty": "Sul ei ole veel ühtegi taotlust. Vali allpool sobiv teenus ja alusta.",
+        "servicesTitle": "Mida soovid taotleda?"
+      },
+      "deadline": "Tähtaeg: {{date}} kell {{time}}"
+    },
     "footer": {
       "contact": {
         "heading": "Kontakt",
         "openingHours": "Lahtiolekuajad"
       },
       "services": {
-        "heading": "Teenused",
-        "communityProject": "Kogukonna projektitoetus",
-        "hobbyEducation": "Huvihariduse toetus",
-        "culturalEvent": "Kultuurisündmuse toetus",
-        "publicEventPermit": "Avaliku ürituse luba",
-        "all": "Kõik teenused"
+        "heading": "Teenused"
       },
       "help": {
         "heading": "Abi",
