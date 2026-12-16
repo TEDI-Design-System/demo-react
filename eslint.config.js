@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import pluginQuery from '@tanstack/eslint-plugin-query';
 import pluginRouter from '@tanstack/eslint-plugin-router';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
@@ -22,6 +23,7 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
       jsxA11y.flatConfigs.recommended,
       pluginRouter.configs['flat/recommended'],
+      pluginQuery.configs['flat/recommended-strict'],
     ],
     plugins: {
       'simple-import-sort': simpleImportSort,

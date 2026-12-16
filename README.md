@@ -43,10 +43,18 @@ Every push builds the active branches and deploys them to GitHub Pages ([`deploy
 
 Each branch is built with `vite build --base=/demo-react/<branch>/`, and the router takes its base path from `import.meta.env.BASE_URL`. GitHub Pages has no SPA fallback, so [`.github/pages/404.html`](.github/pages/404.html) sends deep links to the matching branch with `?spa-path=`, and `src/main.tsx` restores the URL before the router starts. Branches created before this setup are skipped until `development` is merged into them.
 
+## Mock data
+
+Data comes from an in-memory mock backend (`src/toetused/mock-backend/`, [ADR-002](docs/adr/ADR-002-mock-data.md)). Every call waits a short delay, so loading states show.
+
+- **Empty state:** log in with the card "Taotleja, uus kasutaja". That user has no applications.
+- **Error state:** in the browser console run `sessionStorage.setItem('toetused.mockError', '1')` and reload. Every data request then fails. Remove it with `sessionStorage.removeItem('toetused.mockError')`.
+
 ## Tech stack
 
 - [Vite](https://vite.dev/), React 19, TypeScript
 - [TanStack Router](https://tanstack.com/router) with file-based routing ([ADR-001](docs/adr/ADR-001-router.md))
+- [TanStack Query](https://tanstack.com/query) over a mock api ([ADR-002](docs/adr/ADR-002-mock-data.md))
 - [i18next](https://www.i18next.com/) for Estonian (default) and English
 - SCSS modules for styles beyond TEDI components
 

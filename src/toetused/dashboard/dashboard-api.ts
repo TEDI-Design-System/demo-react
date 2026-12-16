@@ -1,0 +1,66 @@
+import { respond, store } from '../mock-backend/mock-backend';
+import type { UserId } from '../session/users';
+
+export interface Service {
+  id: 'communityProject' | 'hobbyEducation' | 'culturalEvent' | 'sportEvent' | 'publicEventPermit' | 'excavationPermit';
+  icon: string;
+  availability: 'open' | 'opens' | 'continuous';
+  opensAt?: string;
+  deadline?: string;
+}
+
+export type ApplicationStatus = 'draft' | 'in-review' | 'info-requested' | 'approved' | 'rejected';
+
+export interface Application {
+  id: string;
+  number: string;
+  userId: UserId;
+  serviceId: Service['id'];
+  title: string;
+  // Euros. Permits have no amount
+  amount?: number;
+  status: ApplicationStatus;
+  updatedAt: string;
+  submittedAt?: string;
+  draft?: { step: number; stepCount: number; expiresAt: string };
+  infoRequest?: { deadline: string; askedBy: string };
+  decisionExpectedAt?: string;
+}
+
+export interface ActivityEvent {
+  id: string;
+  userId: UserId;
+  applicationId: string;
+  type: 'info-answered' | 'review-started' | 'submitted' | 'draft-saved' | 'decision-approved' | 'decision-rejected';
+  occurredAt: string;
+  actor?: string;
+}
+
+export interface UserNotification {
+  id: string;
+  userId: UserId;
+  applicationId?: string;
+  type: 'review-started' | 'info-requested' | 'decision';
+  createdAt: string;
+  actor?: string;
+}
+
+export const getApplications = (userId: UserId, signal: AbortSignal): Promise<Application[]> =>
+  respond(
+    store.applications.filter((application) => application.userId === userId),
+    signal,
+  );
+
+export const getActivity = (userId: UserId, signal: AbortSignal): Promise<ActivityEvent[]> =>
+  respond(
+    store.activity.filter((event) => event.userId === userId),
+    signal,
+  );
+
+export const getNotifications = (userId: UserId, signal: AbortSignal): Promise<UserNotification[]> =>
+  respond(
+    store.notifications.filter((notification) => notification.userId === userId),
+    signal,
+  );
+
+export const getServices = (signal: AbortSignal): Promise<Service[]> => respond(store.services, signal);

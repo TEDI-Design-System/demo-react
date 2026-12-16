@@ -1,8 +1,10 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { Header, Separator } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../i18n/use-language';
+import { dashboardQueries } from '../dashboard/dashboard-queries';
 import type { Session } from '../session/session-store';
 import { useSession } from '../session/use-session';
 import { useUserLabels } from '../session/use-user-labels';
@@ -20,6 +22,7 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
   const { language } = useLanguage();
   const { switchRole, logout } = useSession();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const userLabels = useUserLabels();
   const { name: userName, roleId } = USERS[session.userId];
 
@@ -39,8 +42,12 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
   };
 
   const handleLogout = () => {
+    const { userId } = session;
     logout();
-    void navigate({ to: '/toetused' });
+    // Removed only after the pages using the data have unmounted, or their queries would fetch it again
+    void navigate({ to: '/toetused' }).then(() =>
+      queryClient.removeQueries({ queryKey: dashboardQueries.user(userId) }),
+    );
   };
 
   if (isMobile) {
