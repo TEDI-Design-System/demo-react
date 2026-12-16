@@ -3,10 +3,10 @@ import { Header, Separator } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../i18n/use-language';
-import { isRoleId, ROLE_IDS, type RoleId, ROLES } from '../session/roles';
 import type { Session } from '../session/session-store';
-import { useRoleLabels } from '../session/use-role-labels';
 import { useSession } from '../session/use-session';
+import { useUserLabels } from '../session/use-user-labels';
+import { isRoleId, ROLE_IDS, type RoleId, ROLES, USERS } from '../session/users';
 import { DarkModeToggle } from './dark-mode-toggle';
 import { RoleSwitch } from './role-switch';
 
@@ -20,18 +20,21 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
   const { language } = useLanguage();
   const { switchRole, logout } = useSession();
   const navigate = useNavigate();
-  const roleLabels = useRoleLabels();
+  const userLabels = useUserLabels();
+  const { name: userName, roleId } = USERS[session.userId];
 
-  const toRepresentative = (roleId: RoleId) => {
-    const { name, description } = roleLabels(roleId);
+  // Switching to a role logs in its default user, so that user describes the role
+  const toRepresentative = (id: RoleId) => ({
+    id,
+    icon: ROLES[id].icon,
+    name: t(`toetused.session.roles.${id}.name`),
+    description: userLabels[ROLES[id].defaultUserId].description,
+  });
 
-    return { id: roleId, icon: ROLES[roleId].icon, name, description };
-  };
+  const changeRole = (nextRoleId: RoleId) => {
+    if (nextRoleId === roleId) return;
 
-  const changeRole = (roleId: RoleId) => {
-    if (roleId === session.roleId) return;
-
-    switchRole(roleId);
+    switchRole(nextRoleId);
     void navigate({ to: '/toetused/toolaud' });
   };
 
@@ -46,10 +49,10 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
         {/* Header.Role has no value prop: it keeps its own selection and starts from the first item.
             So the current role goes first, and the key remounts it when the role or the translated names change */}
         <Header.Role
-          key={`${session.roleId}-${language}`}
+          key={`${roleId}-${language}`}
           label={t('toetused.session.roleLabel')}
           showDescription={false}
-          representatives={[session.roleId, ...ROLE_IDS.filter((id) => id !== session.roleId)].map(toRepresentative)}
+          representatives={[roleId, ...ROLE_IDS.filter((id) => id !== roleId)].map(toRepresentative)}
           onRepresentativeChange={({ id }) => {
             if (isRoleId(id)) changeRole(id);
           }}
@@ -62,9 +65,9 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
 
   return (
     <>
-      <RoleSwitch roleId={session.roleId} onChange={changeRole} />
+      <RoleSwitch roleId={roleId} onChange={changeRole} />
       <Separator axis="vertical" />
-      <Header.Profile showLabel label={ROLES[session.roleId].userName}>
+      <Header.Profile showLabel label={userName}>
         <Header.Logout onClick={handleLogout} />
       </Header.Profile>
     </>

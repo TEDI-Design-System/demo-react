@@ -15,9 +15,9 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ROLE_IDS, type RoleId, ROLES } from '../session/roles';
-import { useRoleLabels } from '../session/use-role-labels';
 import { useSession } from '../session/use-session';
+import { useUserLabels } from '../session/use-user-labels';
+import { ROLES, USER_IDS, type UserId, USERS } from '../session/users';
 import styles from './role-selection.module.scss';
 
 interface RoleSelectionProps {
@@ -28,11 +28,11 @@ export const RoleSelection = ({ redirect }: Readonly<RoleSelectionProps>) => {
   const { t } = useTranslation();
   const { login } = useSession();
   const router = useRouter();
-  const roleLabels = useRoleLabels();
+  const userLabels = useUserLabels();
   const [remember, setRemember] = useState(false);
 
-  const selectRole = (roleId: RoleId) => {
-    login(roleId, remember);
+  const selectUser = (userId: UserId) => {
+    login(userId, remember);
 
     if (redirect) {
       void router.navigate({ href: redirect });
@@ -47,19 +47,19 @@ export const RoleSelection = ({ redirect }: Readonly<RoleSelectionProps>) => {
         <VerticalSpacing>
           <Heading element="h1">{t('toetused.roleSelection.title')}</Heading>
           <VerticalSpacing size={0.5}>
-            {ROLE_IDS.map((roleId) => {
-              const { name, lead, details } = roleLabels(roleId);
+            {USER_IDS.map((userId) => {
+              const { title, lead, details } = userLabels[userId];
 
               // Icon card layout from TEDI's CardButton stories, so CardButton's hover and active styles apply
               return (
-                <CardButton key={roleId} onClick={() => selectRole(roleId)}>
+                <CardButton key={userId} onClick={() => selectUser(userId)}>
                   <Card>
                     <Row gutter={0} className={styles['role-selection__row']}>
                       <Col width="auto" className={styles['role-selection__col']}>
                         <StretchContent>
                           <Card borderRadius={{ right: false }} borderless>
                             <Card.Content background="secondary">
-                              <Icon name={ROLES[roleId].icon} color="secondary" />
+                              <Icon name={ROLES[USERS[userId].roleId].icon} color="secondary" />
                             </Card.Content>
                           </Card>
                         </StretchContent>
@@ -74,7 +74,7 @@ export const RoleSelection = ({ redirect }: Readonly<RoleSelectionProps>) => {
                               <span className={styles['role-selection__content']}>
                                 <span className={styles['role-selection__text']}>
                                   <Text element="span" modifiers="bold">
-                                    {name}
+                                    {title}
                                   </Text>
                                   <span className={styles['role-selection__details']}>
                                     <Text element="span" modifiers="small" color="tertiary">

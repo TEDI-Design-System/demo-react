@@ -33,17 +33,32 @@
       "roles": {
         "applicant": {
           "name": "Applicant",
-          "lead": "{{userName}}",
-          "details": "representing MTÜ Kalamaja Kogukonnaselts"
+          "lead": "{{userName}}"
         },
         "processor": {
           "name": "Processor",
-          "lead": "{{organisation}}",
-          "details": "grants department"
+          "lead": "{{organisation}}"
         },
         "signer": {
           "name": "Signer",
-          "lead": "{{organisation}}",
+          "lead": "{{organisation}}"
+        }
+      },
+      "users": {
+        "mari": {
+          "title": "Applicant",
+          "details": "representing MTÜ Kalamaja Kogukonnaselts"
+        },
+        "mari-new": {
+          "title": "Applicant, new user",
+          "details": "No applications yet"
+        },
+        "kaarel": {
+          "title": "Processor",
+          "details": "grants department"
+        },
+        "kati": {
+          "title": "Signer",
           "details": "head of department (authorised until 31.12.2027)"
         }
       }

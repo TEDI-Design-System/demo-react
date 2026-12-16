@@ -33,17 +33,32 @@
       "roles": {
         "applicant": {
           "name": "Taotleja",
-          "lead": "{{userName}}",
-          "details": "esindan MTÜ Kalamaja Kogukonnaselts"
+          "lead": "{{userName}}"
         },
         "processor": {
           "name": "Menetleja",
-          "lead": "{{organisation}}",
-          "details": "toetuste osakond"
+          "lead": "{{organisation}}"
         },
         "signer": {
           "name": "Allkirjastaja",
-          "lead": "{{organisation}}",
+          "lead": "{{organisation}}"
+        }
+      },
+      "users": {
+        "mari": {
+          "title": "Taotleja",
+          "details": "esindan MTÜ Kalamaja Kogukonnaselts"
+        },
+        "mari-new": {
+          "title": "Taotleja, uus kasutaja",
+          "details": "Pole veel ühtegi taotlust"
+        },
+        "kaarel": {
+          "title": "Menetleja",
+          "details": "toetuste osakond"
+        },
+        "kati": {
+          "title": "Allkirjastaja",
           "details": "osakonna juhataja (volitus kuni 31.12.2027)"
         }
       }

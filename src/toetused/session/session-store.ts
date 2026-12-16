@@ -1,23 +1,32 @@
-import { isRoleId, type RoleId } from './roles';
+import { isUserId, type RoleId, ROLES, type UserId } from './users';
 
 const STORAGE_KEY = 'toetused.session';
 
 export interface Session {
-  roleId: RoleId;
+  userId: UserId;
 }
 
 export interface SessionStore {
   getSession: () => Session | null;
   subscribe: (listener: () => void) => () => void;
-  login: (roleId: RoleId, remember: boolean) => void;
+  login: (userId: UserId, remember: boolean) => void;
   switchRole: (roleId: RoleId) => void;
   logout: () => void;
 }
 
 const readSession = (storage: Storage): Session | null => {
-  const roleId = storage.getItem(STORAGE_KEY);
+  const stored = storage.getItem(STORAGE_KEY);
+  if (!stored) return null;
 
-  return isRoleId(roleId) ? { roleId } : null;
+  try {
+    const value: unknown = JSON.parse(stored);
+
+    return typeof value === 'object' && value !== null && 'userId' in value && isUserId(value.userId)
+      ? { userId: value.userId }
+      : null;
+  } catch {
+    return null;
+  }
 };
 
 // Fake session. A real application replaces this with a TARA login and a session held by its backend
@@ -31,6 +40,11 @@ export const createSessionStore = (): SessionStore => {
   const setSession = (next: Session | null) => {
     session = next;
     listeners.forEach((listener) => listener());
+  };
+
+  const storeSession = (next: Session) => {
+    storage.setItem(STORAGE_KEY, JSON.stringify(next));
+    setSession(next);
   };
 
   const clearStorage = () => {
@@ -47,17 +61,15 @@ export const createSessionStore = (): SessionStore => {
         listeners.delete(listener);
       };
     },
-    login: (roleId, remember) => {
+    login: (userId, remember) => {
       clearStorage();
       storage = remember ? localStorage : sessionStorage;
-      storage.setItem(STORAGE_KEY, roleId);
-      setSession({ roleId });
+      storeSession({ userId });
     },
     switchRole: (roleId) => {
       if (!session) return;
 
-      storage.setItem(STORAGE_KEY, roleId);
-      setSession({ roleId });
+      storeSession({ userId: ROLES[roleId].defaultUserId });
     },
     logout: () => {
       clearStorage();
