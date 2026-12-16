@@ -35,7 +35,7 @@ export const RoleSelection = ({ redirect }: Readonly<RoleSelectionProps>) => {
     login(roleId, remember);
 
     if (redirect) {
-      router.history.push(redirect);
+      void router.navigate({ href: redirect });
     } else {
       void router.navigate({ to: '/toetused/toolaud' });
     }

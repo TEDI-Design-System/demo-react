@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 // Estonian groups four-digit numbers only with 'always' (1 240, 4 500 €), as in Figma
 export const formatNumber = (value: number, language: string) =>
   new Intl.NumberFormat(language, { useGrouping: 'always' }).format(value);
@@ -13,4 +15,6 @@ export const formatAmount = (value: number, language: string) =>
   }).format(value);
 
 export const formatDate = (value: string, language: string) =>
-  new Intl.DateTimeFormat(language, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(value));
+  new Intl.DateTimeFormat(language, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(
+    dayjs(value).toDate(),
+  );
