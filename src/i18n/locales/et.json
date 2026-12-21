@@ -28,6 +28,12 @@
       "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
       "text": "Sel ajal ei saa taotlusi esitada. Pooleli olevad mustandid jäävad alles."
     },
+    "sessionExpiry": {
+      "title": "Sessioon aegub 2 minuti pärast",
+      "text": "Turvalisuse huvides logime sind tegevusetuse korral välja. Salvestamata muudatused lähevad kaotsi, mustandid salvestuvad automaatselt.",
+      "logout": "Logi välja",
+      "continue": "Jätka sessiooni"
+    },
     "publicNavigation": {
       "services": "Teenused",
       "howToApply": "Kuidas taotleda",

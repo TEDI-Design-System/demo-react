@@ -72,6 +72,8 @@ Application code lives in `src/<application>/`, not under `src/routes/`. Route f
 - Guards (`beforeLoad`) read `context.session.getSession()`, components use `useSession()`. Both read the same store, so a guard never sees an old value and no `router.invalidate()` is needed.
 - Components under `_app/` read the user with `useUserId()` (`src/toetused/session/use-user-id.ts`), loaders with `context.userId`. It is the `userId` the `_app` guard puts in route context, so it stays the user the page was loaded for while a logout or role switch navigates away. Don't pass it down as a prop.
 - Every session change navigates (login to the redirect target, role switch to Töölaud, logout to Avaleht), which runs the guards again.
+- Log out with `useLogout()` (`src/toetused/session/use-logout.ts`): it also navigates to Avaleht and drops the user's cached data.
+- The fake session expires after 3 minutes without a router load. `SessionExpiry` in `AppShell` warns 2 minutes before and then logs out; the deadline is kept in memory, so a reload starts it again. Each tab has its own timer, but the stored session is shared: an idle tab that times out logs out the other tabs on their next reload.
 
 ### Translations
 

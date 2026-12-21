@@ -28,6 +28,12 @@
       "title": "Scheduled maintenance on {{date}}, 22:00–02:00",
       "text": "Applications cannot be submitted during this time. Drafts in progress are kept."
     },
+    "sessionExpiry": {
+      "title": "Your session expires in 2 minutes",
+      "text": "For security reasons we log you out when you are inactive. Unsaved changes will be lost, drafts are saved automatically.",
+      "logout": "Log out",
+      "continue": "Continue session"
+    },
     "publicNavigation": {
       "services": "Services",
       "howToApply": "How to apply",

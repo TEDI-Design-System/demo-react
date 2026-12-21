@@ -4,8 +4,10 @@ import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader } from '../app-header/app-header';
+import { useSession } from '../session/use-session';
 import styles from './app-shell.module.scss';
 import { MaintenanceBanner } from './maintenance-banner';
+import { SessionExpiry } from './session-expiry';
 import { useIsMobile } from './use-is-mobile';
 
 interface AppShellProps {
@@ -16,6 +18,7 @@ export const AppShell = ({ children }: Readonly<AppShellProps>) => {
   const { t } = useTranslation();
   const matchRoute = useMatchRoute();
   const isMobile = useIsMobile();
+  const { session } = useSession();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -53,6 +56,7 @@ export const AppShell = ({ children }: Readonly<AppShellProps>) => {
       >
         {t('shell.help')}
       </FloatingButton>
+      {session && <SessionExpiry />}
     </div>
   );
 };
