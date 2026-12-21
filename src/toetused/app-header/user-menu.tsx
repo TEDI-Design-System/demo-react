@@ -1,11 +1,10 @@
-import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { Header, Separator } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../i18n/use-language';
-import { dashboardQueries } from '../dashboard/dashboard-queries';
 import type { Session } from '../session/session-store';
+import { useLogout } from '../session/use-logout';
 import { useSession } from '../session/use-session';
 import { useUserLabels } from '../session/use-user-labels';
 import { isRoleId, ROLE_IDS, type RoleId, ROLES, USERS } from '../session/users';
@@ -20,9 +19,9 @@ interface UserMenuProps {
 export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
-  const { switchRole, logout } = useSession();
+  const { switchRole } = useSession();
+  const logout = useLogout();
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const userLabels = useUserLabels();
   const { name: userName, roleId } = USERS[session.userId];
 
@@ -41,15 +40,6 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
     void navigate({ to: '/toetused/toolaud' });
   };
 
-  const handleLogout = () => {
-    const { userId } = session;
-    logout();
-    // Removed only after the pages using the data have unmounted, or their queries would fetch it again
-    void navigate({ to: '/toetused' }).then(() =>
-      queryClient.removeQueries({ queryKey: dashboardQueries.user(userId) }),
-    );
-  };
-
   if (isMobile) {
     return (
       <Header.Profile>
@@ -65,7 +55,7 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
           }}
         />
         <DarkModeToggle id="dark-mode-mobile" />
-        <Header.Logout size="default" onClick={handleLogout} />
+        <Header.Logout size="default" onClick={logout} />
       </Header.Profile>
     );
   }
@@ -75,7 +65,7 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
       <RoleSwitch roleId={roleId} onChange={changeRole} />
       <Separator axis="vertical" />
       <Header.Profile showLabel label={userName}>
-        <Header.Logout onClick={handleLogout} />
+        <Header.Logout onClick={logout} />
       </Header.Profile>
     </>
   );
