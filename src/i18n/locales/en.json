@@ -24,6 +24,10 @@
       "label": "Main menu",
       "dashboard": "Dashboard"
     },
+    "maintenance": {
+      "title": "Scheduled maintenance on {{date}}, 22:00–02:00",
+      "text": "Applications cannot be submitted during this time. Drafts in progress are kept."
+    },
     "publicNavigation": {
       "services": "Services",
       "howToApply": "How to apply",

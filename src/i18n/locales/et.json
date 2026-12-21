@@ -24,6 +24,10 @@
       "label": "Põhimenüü",
       "dashboard": "Töölaud"
     },
+    "maintenance": {
+      "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
+      "text": "Sel ajal ei saa taotlusi esitada. Pooleli olevad mustandid jäävad alles."
+    },
     "publicNavigation": {
       "services": "Teenused",
       "howToApply": "Kuidas taotleda",
