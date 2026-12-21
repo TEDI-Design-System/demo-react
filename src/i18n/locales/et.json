@@ -226,7 +226,114 @@
         "empty": "Sul ei ole veel ühtegi taotlust. Vali allpool sobiv teenus ja alusta.",
         "servicesTitle": "Mida soovid taotleda?"
       },
-      "deadline": "Tähtaeg: {{date}} kell {{time}}"
+      "deadline": "Tähtaeg: {{date}} kell {{time}}",
+      "showAll": "Vaata kõiki",
+      "section": {
+        "loading": "Laadin: {{title}}",
+        "loaded": "Laaditud: {{title}}",
+        "error": "Andmeid ei õnnestunud laadida."
+      },
+      "summary": {
+        "text": "Sul on {{items}}.",
+        "none": "Sul ei ole pooleli ega menetluses olevaid taotlusi.",
+        "drafts_one": "{{count}} pooleli taotlus",
+        "drafts_other": "{{count}} pooleli taotlust",
+        "inReview_one": "{{count}} menetluses",
+        "inReview_other": "{{count}} menetluses",
+        "questions_one": "{{count}} küsimus, mis ootab vastust",
+        "questions_other": "{{count}} küsimust, mis ootavad vastust",
+        "short": {
+          "text": "{{items}}.",
+          "drafts_one": "{{count}} pooleli",
+          "drafts_other": "{{count}} pooleli",
+          "inReview_one": "{{count}} menetluses",
+          "inReview_other": "{{count}} menetluses",
+          "questions_one": "{{count}} küsimus ootab vastust",
+          "questions_other": "{{count}} küsimust ootavad vastust"
+        }
+      },
+      "status": {
+        "draft": "Mustand",
+        "in-review": "Menetluses",
+        "info-requested": "Lisainfo vajalik",
+        "approved": "Rahuldatud",
+        "rejected": "Rahuldamata"
+      },
+      "drafts": {
+        "title": "Pooleli taotlused",
+        "subtitle": "Jätka sealt, kus pooleli jäid",
+        "updated": "viimati muudetud {{date}}",
+        "progress": "Taotluse {{title}} täitmine",
+        "step": "Samm {{step}}/{{stepCount}}",
+        "continue": "Jätka taotlemist",
+        "titleShort": "Pooleli",
+        "continueShort": "Jätka"
+      },
+      "applications": {
+        "title": "Minu taotlused",
+        "subtitle": "{{inReview}} menetluses, {{completed}} lõpetatud",
+        "application": "Taotlus",
+        "submitted": "Esitatud",
+        "status": "Staatus",
+        "action": "Tegevus",
+        "permit": "luba",
+        "answer": "Vasta",
+        "open": "Ava"
+      },
+      "activity": {
+        "title": "Tegevuste ajalugu",
+        "withNumber": "{{title}}, {{number}}",
+        "withActor": "{{title}}, menetleja {{actor}}",
+        "types": {
+          "info-answered": "Vastasid menetleja küsimusele",
+          "review-started": "Taotlus võeti menetlusse",
+          "submitted": "Esitasid taotluse",
+          "draft-saved": "Salvestasid mustandi",
+          "decision-approved": "Otsus: rahuldatud",
+          "decision-rejected": "Otsus: rahuldamata"
+        }
+      },
+      "attention": {
+        "title": "Vajab sinu tähelepanu",
+        "count_one": "{{count}} teade",
+        "count_other": "{{count}} teadet",
+        "infoRequest": "Menetleja küsib lisainfot – {{title}}",
+        "openApplication": "Ava taotlus",
+        "draftExpiring": "Tähtaeg läheneb – {{title}}",
+        "draftExpiringText": "Mustand aegub {{date}}. Esita taotlus enne taotlusvooru lõppu.",
+        "infoRequestShort": "Menetleja küsib lisainfot",
+        "answerBy": "{{title}}, vasta hiljemalt {{date}}.",
+        "answer": "Vasta menetlejale"
+      },
+      "newApplication": {
+        "title": "Alusta uut taotlust",
+        "start": "Alusta"
+      },
+      "notifications": {
+        "title": "Viimased teavitused",
+        "types": {
+          "review-started": "Taotlus {{number}} võeti menetlusse",
+          "info-requested": "Uus küsimus taotlusele {{number}}",
+          "decision-approved": "Otsus {{number}}: rahuldatud",
+          "decision-rejected": "Otsus {{number}}: rahuldamata"
+        },
+        "all": "Kõik teavitused"
+      },
+      "deadlines": {
+        "title": "Tähtajad",
+        "action": "Vajab sinu tegevust",
+        "info": "Teadmiseks",
+        "kinds": {
+          "answer": "Vasta menetleja küsimusele: {{title}}",
+          "draft-expires": "Mustand aegub: {{title}}",
+          "decision": "Otsus: {{title}}",
+          "round-closes": "Taotlusvoor sulgub: {{title}}"
+        },
+        "noneAction": "Sinu tegevust vajavaid tähtaegu ei ole.",
+        "selectedDay": "{{date}} tähtajad",
+        "showAll": "Näita kõiki",
+        "noneOnDay": "Sel päeval tähtaegu pole."
+      }
     },
     "footer": {
       "contact": {

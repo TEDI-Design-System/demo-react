@@ -1,7 +1,7 @@
 import { queryOptions } from '@tanstack/react-query';
 
 import type { UserId } from '../session/users';
-import { getActivity, getApplications, getNotifications, getServices } from './dashboard-api';
+import { getActivity, getApplications, getDeadlines, getNotifications, getServices } from './dashboard-api';
 
 const userScope = (userId: UserId) => ['user', userId] as const;
 
@@ -21,6 +21,11 @@ export const dashboardQueries = {
     queryOptions({
       queryKey: [...userScope(userId), 'notifications'] as const,
       queryFn: ({ signal }) => getNotifications(userId, signal),
+    }),
+  deadlines: (userId: UserId) =>
+    queryOptions({
+      queryKey: [...userScope(userId), 'deadlines'] as const,
+      queryFn: ({ signal }) => getDeadlines(userId, signal),
     }),
   services: () =>
     queryOptions({

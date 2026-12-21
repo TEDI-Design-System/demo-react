@@ -21,3 +21,6 @@ export const formatDate = (value: string, language: string) =>
 
 export const formatTime = (value: string, language: string) =>
   new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit' }).format(dayjs(value).toDate());
+
+export const formatDayMonth = (value: string | Date, language: string) =>
+  new Intl.DateTimeFormat(language, { day: '2-digit', month: '2-digit' }).format(dayjs(value).toDate());

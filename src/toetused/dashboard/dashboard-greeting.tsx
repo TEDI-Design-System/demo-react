@@ -2,16 +2,17 @@ import { Heading, Text } from '@tedi-design-system/react/tedi';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type UserId, USERS } from '../session/users';
+import { useUserId } from '../session/use-user-id';
+import { USERS } from '../session/users';
 import styles from './dashboard-greeting.module.scss';
 
 interface DashboardGreetingProps {
-  userId: UserId;
   children?: ReactNode;
 }
 
-export const DashboardGreeting = ({ userId, children }: Readonly<DashboardGreetingProps>) => {
+export const DashboardGreeting = ({ children }: Readonly<DashboardGreetingProps>) => {
   const { t } = useTranslation();
+  const userId = useUserId();
   const [firstName] = USERS[userId].name.split(' ');
 
   return (

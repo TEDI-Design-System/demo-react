@@ -1,34 +1,44 @@
-import { Col, Row, Skeleton } from '@tedi-design-system/react/tedi';
+import { Skeleton } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
+import { useIsMobile } from '../app-shell/use-is-mobile';
+import layout from './dashboard-layout.module.scss';
 import styles from './dashboard-skeleton.module.scss';
+import { useIsTwoColumn } from './use-is-two-column';
 
 export const DashboardSkeleton = () => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
+  const isTwoColumn = useIsTwoColumn();
 
   return (
     <Skeleton label={t('toetused.dashboard.loading')} completedLabel={t('toetused.dashboard.loaded')}>
-      <Row gutterX={4} gutterY={4}>
-        <Col xs={12} lg={8}>
-          <div className={styles['dashboard-skeleton__column']}>
-            <div className={styles['dashboard-skeleton__greeting']}>
-              <Skeleton.Block height="h1" width={40} />
-              <Skeleton.Block width={80} />
-            </div>
-            <Skeleton.Block height={200} />
-            <Skeleton.Block height={320} />
-            <Skeleton.Block height={280} />
+      <div className={layout['dashboard-layout']}>
+        <div className={styles['dashboard-skeleton__greeting']}>
+          <Skeleton.Block height="h1" width={40} />
+          <Skeleton.Block width={80} />
+        </div>
+        {isTwoColumn ? (
+          <div className={layout['dashboard-layout__columns']}>
+            <SkeletonColumn heights={[200, 320, 280]} />
+            <SkeletonColumn heights={[200, 240, 200, 360]} />
           </div>
-        </Col>
-        <Col xs={12} lg={4}>
-          <div className={styles['dashboard-skeleton__column']}>
-            <Skeleton.Block height={200} />
-            <Skeleton.Block height={240} />
-            <Skeleton.Block height={200} />
-            <Skeleton.Block height={360} />
-          </div>
-        </Col>
-      </Row>
+        ) : (
+          <SkeletonColumn heights={isMobile ? [200, 240, 320, 400, 360, 160] : [200, 200, 320, 240, 200, 360, 280]} />
+        )}
+      </div>
     </Skeleton>
   );
 };
+
+interface SkeletonColumnProps {
+  heights: number[];
+}
+
+const SkeletonColumn = ({ heights }: Readonly<SkeletonColumnProps>) => (
+  <div className={layout['dashboard-layout__column']}>
+    {heights.map((height, index) => (
+      <Skeleton.Block key={index} height={height} />
+    ))}
+  </div>
+);

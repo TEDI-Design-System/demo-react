@@ -31,6 +31,8 @@ export interface ActivityEvent {
   id: string;
   userId: UserId;
   applicationId: string;
+  applicationNumber: string;
+  applicationTitle: string;
   type: 'info-answered' | 'review-started' | 'submitted' | 'draft-saved' | 'decision-approved' | 'decision-rejected';
   occurredAt: string;
   actor?: string;
@@ -39,11 +41,22 @@ export interface ActivityEvent {
 export interface UserNotification {
   id: string;
   userId: UserId;
-  applicationId?: string;
-  type: 'review-started' | 'info-requested' | 'decision';
+  applicationId: string;
+  applicationNumber: string;
+  type: 'review-started' | 'info-requested' | 'decision-approved' | 'decision-rejected';
   createdAt: string;
   actor?: string;
 }
+
+export type Deadline =
+  | {
+      id: string;
+      userId: UserId;
+      kind: 'answer' | 'draft-expires' | 'decision';
+      date: string;
+      applicationTitle: string;
+    }
+  | { id: string; userId: UserId; kind: 'round-closes'; date: string; serviceId: Service['id'] };
 
 export const getApplications = (userId: UserId, signal: AbortSignal): Promise<Application[]> =>
   respond(
@@ -67,3 +80,10 @@ export const getNotifications = (userId: UserId, signal: AbortSignal): Promise<U
   );
 
 export const getServices = (signal: AbortSignal): Promise<Service[]> => respond('services', store.services, signal);
+
+export const getDeadlines = (userId: UserId, signal: AbortSignal): Promise<Deadline[]> =>
+  respond(
+    'deadlines',
+    store.deadlines.filter((deadline) => deadline.userId === userId),
+    signal,
+  );

@@ -27,26 +27,6 @@ interface FooterSection {
   items: FooterItem[];
 }
 
-const FooterItemLink = ({ label, hash, href }: Readonly<FooterItem>) => {
-  if (hash) {
-    return (
-      <AppLink to="/toetused" hash={hash} color="inverted">
-        {label}
-      </AppLink>
-    );
-  }
-
-  if (href) {
-    return (
-      <Link href={href} color="inverted">
-        {label}
-      </Link>
-    );
-  }
-
-  return <Text color="white">{label}</Text>;
-};
-
 export const PublicFooter = () => {
   const { t } = useTranslation();
 
@@ -96,4 +76,24 @@ export const PublicFooter = () => {
       </Footer.Side>
     </Footer>
   );
+};
+
+const FooterItemLink = ({ label, hash, href }: Readonly<FooterItem>) => {
+  if (hash) {
+    return (
+      <AppLink to="/toetused" hash={hash} color="inverted">
+        {label}
+      </AppLink>
+    );
+  }
+
+  if (href) {
+    return (
+      <Link href={href} color="inverted">
+        {label}
+      </Link>
+    );
+  }
+
+  return <Text color="white">{label}</Text>;
 };

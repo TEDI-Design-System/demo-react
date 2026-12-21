@@ -1,5 +1,6 @@
 import { ACTIVITY } from './fixtures/activity';
 import { APPLICATIONS } from './fixtures/applications';
+import { DEADLINES } from './fixtures/deadlines';
 import { NOTIFICATIONS } from './fixtures/notifications';
 import { SERVICES } from './fixtures/services';
 
@@ -14,6 +15,7 @@ export const store = {
   applications: APPLICATIONS,
   activity: ACTIVITY,
   notifications: NOTIFICATIONS,
+  deadlines: DEADLINES,
 };
 
 // '1' fails every call, a comma-separated list of resource names fails only those (e.g. 'services')

@@ -4,22 +4,6 @@ import { type ReactNode, Suspense, useCallback } from 'react';
 
 import { RetryAlert } from './retry-alert';
 
-interface SectionErrorProps {
-  title: string;
-  reset: () => void;
-}
-
-const SectionError = ({ title, reset }: Readonly<SectionErrorProps>) => {
-  const { reset: resetQueryErrors } = useQueryErrorResetBoundary();
-
-  const retry = () => {
-    resetQueryErrors();
-    reset();
-  };
-
-  return <RetryAlert title={title} onRetry={retry} />;
-};
-
 const getResetKey = () => 'section';
 
 interface DashboardSectionProps {
@@ -40,4 +24,20 @@ export const DashboardSection = ({ fallback, errorTitle, children }: Readonly<Da
       <Suspense fallback={fallback}>{children}</Suspense>
     </CatchBoundary>
   );
+};
+
+interface SectionErrorProps {
+  title: string;
+  reset: () => void;
+}
+
+const SectionError = ({ title, reset }: Readonly<SectionErrorProps>) => {
+  const { reset: resetQueryErrors } = useQueryErrorResetBoundary();
+
+  const retry = () => {
+    resetQueryErrors();
+    reset();
+  };
+
+  return <RetryAlert title={title} onRetry={retry} />;
 };
