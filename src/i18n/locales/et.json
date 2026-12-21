@@ -1,4 +1,7 @@
 {
+  "common": {
+    "retry": "Proovi uuesti"
+  },
   "languages": {
     "et": {
       "name": "Eesti keeles",
@@ -200,8 +203,7 @@
       "loaded": "Töölaud laaditud",
       "error": {
         "title": "Töölaua andmeid ei õnnestunud laadida.",
-        "text": "Proovi uuesti või tule hiljem tagasi.",
-        "retry": "Proovi uuesti"
+        "text": "Proovi uuesti või tule hiljem tagasi."
       },
       "availability": {
         "open": "Avatud",
@@ -251,7 +253,6 @@
   },
   "serverError": {
     "title": "Teenus ei ole ajutiselt kättesaadav",
-    "description": "Meil on tehniline tõrge. Sinu andmed ja mustandid on alles. Proovi mõne minuti pärast uuesti.",
-    "retry": "Proovi uuesti"
+    "description": "Meil on tehniline tõrge. Sinu andmed ja mustandid on alles. Proovi mõne minuti pärast uuesti."
   }
 }

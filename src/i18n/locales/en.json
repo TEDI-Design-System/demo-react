@@ -1,4 +1,7 @@
 {
+  "common": {
+    "retry": "Try again"
+  },
   "languages": {
     "et": {
       "name": "Eesti keeles",
@@ -200,8 +203,7 @@
       "loaded": "Dashboard loaded",
       "error": {
         "title": "Dashboard data could not be loaded.",
-        "text": "Try again or come back later.",
-        "retry": "Try again"
+        "text": "Try again or come back later."
       },
       "availability": {
         "open": "Open",
@@ -251,7 +253,6 @@
   },
   "serverError": {
     "title": "The service is temporarily unavailable",
-    "description": "We have a technical problem. Your data and drafts are safe. Please try again in a few minutes.",
-    "retry": "Try again"
+    "description": "We have a technical problem. Your data and drafts are safe. Please try again in a few minutes."
   }
 }

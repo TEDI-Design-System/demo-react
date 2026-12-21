@@ -18,7 +18,7 @@ export const RetryAlert = ({ title, children, onRetry }: Readonly<RetryAlertProp
       title={title}
       action={
         <Button visualType="secondary" size="small" onClick={onRetry}>
-          {t('toetused.dashboard.error.retry')}
+          {t('common.retry')}
         </Button>
       }
     >
