@@ -4,21 +4,4 @@
   [role='region'] button {
     text-align: start;
   }
-
-  &__top {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: var(--layout-grid-gutters-16);
-    align-items: center;
-    width: 100%;
-  }
-
-  &__dark-mode {
-    justify-self: end;
-  }
-
-  &__languages {
-    display: flex;
-    gap: var(--layout-grid-gutters-16);
-  }
 }

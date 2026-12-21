@@ -1,0 +1,45 @@
+.dashboard-deadlines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--layout-grid-gutters-16) var(--layout-grid-gutters-24);
+  align-items: start;
+
+  &__calendar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--layout-grid-gutters-16);
+  }
+
+  &__legend-item {
+    display: inline-flex;
+    gap: var(--layout-grid-gutters-08);
+    align-items: center;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__selection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--layout-grid-gutters-08) var(--layout-grid-gutters-16);
+    align-items: center;
+    justify-content: space-between;
+
+    &:has(button) {
+      margin-bottom: var(--layout-grid-gutters-16);
+    }
+  }
+}

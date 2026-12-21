@@ -1,22 +1,12 @@
 .role-selection {
-  &__row {
-    flex: 1 0 auto;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-grid-gutters-16);
 
-  &__col {
+  &__users {
     display: flex;
-  }
-
-  &__content {
-    display: flex;
-    gap: var(--layout-grid-gutters-16);
-    align-items: center;
-  }
-
-  &__text {
-    display: flex;
-    flex: 1;
     flex-direction: column;
+    gap: var(--layout-grid-gutters-08);
   }
 
   &__details {
@@ -24,12 +14,5 @@
     flex-wrap: wrap;
     gap: var(--layout-grid-gutters-08);
     align-items: center;
-  }
-
-  &__continue {
-    display: flex;
-    gap: var(--button-md-inner-spacing);
-    align-items: center;
-    color: var(--button-main-neutral-text-default);
   }
 }

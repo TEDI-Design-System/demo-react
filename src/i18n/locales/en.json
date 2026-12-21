@@ -1,4 +1,7 @@
 {
+  "common": {
+    "retry": "Try again"
+  },
   "languages": {
     "et": {
       "name": "Eesti keeles",
@@ -21,6 +24,10 @@
       "label": "Main menu",
       "dashboard": "Dashboard"
     },
+    "maintenance": {
+      "title": "Scheduled maintenance on {{date}}, 22:00–02:00",
+      "text": "Applications cannot be submitted during this time. Drafts in progress are kept."
+    },
     "publicNavigation": {
       "services": "Services",
       "howToApply": "How to apply",
@@ -33,17 +40,32 @@
       "roles": {
         "applicant": {
           "name": "Applicant",
-          "lead": "{{userName}}",
-          "details": "representing MTÜ Kalamaja Kogukonnaselts"
+          "lead": "{{userName}}"
         },
         "processor": {
           "name": "Processor",
-          "lead": "{{organisation}}",
-          "details": "grants department"
+          "lead": "{{organisation}}"
         },
         "signer": {
           "name": "Signer",
-          "lead": "{{organisation}}",
+          "lead": "{{organisation}}"
+        }
+      },
+      "users": {
+        "mari": {
+          "title": "Applicant",
+          "details": "representing MTÜ Kalamaja Kogukonnaselts"
+        },
+        "mari-new": {
+          "title": "Applicant, new user",
+          "details": "No applications yet"
+        },
+        "kaarel": {
+          "title": "Processor",
+          "details": "grants department"
+        },
+        "kati": {
+          "title": "Signer",
           "details": "head of department (authorised until 31.12.2027)"
         }
       }
@@ -152,18 +174,174 @@
         }
       }
     },
+    "services": {
+      "communityProject": {
+        "name": "Community project grant",
+        "description": "For organising joint events, volunteer work days and community projects."
+      },
+      "hobbyEducation": {
+        "name": "Hobby education grant",
+        "description": "For covering the costs of hobby activities for children and young people."
+      },
+      "culturalEvent": {
+        "name": "Cultural event grant",
+        "description": "For organising public cultural events and festivals."
+      },
+      "sportEvent": {
+        "name": "Sports event grant",
+        "description": "For organising sports competitions and physical activity events."
+      },
+      "publicEventPermit": {
+        "name": "Public event permit",
+        "description": "For holding an event on a street, in a park or on a square."
+      },
+      "excavationPermit": {
+        "name": "Excavation permit",
+        "description": "For excavation work on public land."
+      }
+    },
+    "allServices": "All services",
+    "dashboard": {
+      "greeting": "Hello, {{firstName}}!",
+      "loading": "Loading dashboard",
+      "loaded": "Dashboard loaded",
+      "error": {
+        "title": "Dashboard data could not be loaded.",
+        "text": "Try again or come back later."
+      },
+      "availability": {
+        "open": "Open",
+        "openUntil": "Open until {{date}}",
+        "opens": "Opens soon",
+        "opensAt": "Opens {{date}}",
+        "continuous": "Continuous application"
+      },
+      "startApplying": "Start application",
+      "readMore": "Read more",
+      "servicesLoading": "Loading services",
+      "servicesLoaded": "Services loaded",
+      "servicesError": "Services could not be loaded.",
+      "newUser": {
+        "lead": "Start your first application here. Once you have started an application, you will see its status, deadlines and questions from the processor here.",
+        "empty": "You have no applications yet. Choose a suitable service below and get started.",
+        "servicesTitle": "What would you like to apply for?"
+      },
+      "deadline": "Deadline: {{date}} at {{time}}",
+      "showAll": "View all",
+      "section": {
+        "loading": "Loading: {{title}}",
+        "loaded": "Loaded: {{title}}",
+        "error": "Could not load the data."
+      },
+      "summary": {
+        "text": "You have {{items}}.",
+        "none": "You have no draft applications or applications in review.",
+        "drafts_one": "{{count}} draft application",
+        "drafts_other": "{{count}} draft applications",
+        "inReview_one": "{{count}} in review",
+        "inReview_other": "{{count}} in review",
+        "questions_one": "{{count}} question waiting for your answer",
+        "questions_other": "{{count}} questions waiting for your answer",
+        "short": {
+          "text": "{{items}}.",
+          "drafts_one": "{{count}} draft",
+          "drafts_other": "{{count}} drafts",
+          "inReview_one": "{{count}} in review",
+          "inReview_other": "{{count}} in review",
+          "questions_one": "{{count}} question awaiting your answer",
+          "questions_other": "{{count}} questions awaiting your answer"
+        }
+      },
+      "status": {
+        "draft": "Draft",
+        "in-review": "In review",
+        "info-requested": "Information needed",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "drafts": {
+        "title": "Draft applications",
+        "subtitle": "Continue where you left off",
+        "updated": "last changed {{date}}",
+        "progress": "Progress of {{title}}",
+        "step": "Step {{step}}/{{stepCount}}",
+        "continue": "Continue application",
+        "titleShort": "Drafts",
+        "continueShort": "Continue"
+      },
+      "applications": {
+        "title": "My applications",
+        "subtitle": "{{inReview}} in review, {{completed}} completed",
+        "application": "Application",
+        "submitted": "Submitted",
+        "status": "Status",
+        "action": "Action",
+        "permit": "permit",
+        "answer": "Answer",
+        "open": "Open"
+      },
+      "activity": {
+        "title": "Activity history",
+        "withNumber": "{{title}}, {{number}}",
+        "withActor": "{{title}}, reviewer {{actor}}",
+        "types": {
+          "info-answered": "You answered the reviewer's question",
+          "review-started": "Application taken into review",
+          "submitted": "You submitted the application",
+          "draft-saved": "You saved a draft",
+          "decision-approved": "Decision: approved",
+          "decision-rejected": "Decision: rejected"
+        }
+      },
+      "attention": {
+        "title": "Needs your attention",
+        "count_one": "{{count}} notice",
+        "count_other": "{{count}} notices",
+        "infoRequest": "The reviewer is asking for more information – {{title}}",
+        "openApplication": "Open application",
+        "draftExpiring": "Deadline approaching – {{title}}",
+        "draftExpiringText": "The draft expires on {{date}}. Submit the application before the round closes.",
+        "infoRequestShort": "The reviewer is asking for more information",
+        "answerBy": "{{title}}, answer by {{date}}.",
+        "answer": "Answer the reviewer"
+      },
+      "newApplication": {
+        "title": "Start a new application",
+        "start": "Start"
+      },
+      "notifications": {
+        "title": "Latest notifications",
+        "types": {
+          "review-started": "Application {{number}} taken into review",
+          "info-requested": "New question on application {{number}}",
+          "decision-approved": "Decision {{number}}: approved",
+          "decision-rejected": "Decision {{number}}: rejected"
+        },
+        "all": "All notifications"
+      },
+      "deadlines": {
+        "title": "Deadlines",
+        "action": "Needs your action",
+        "info": "For your information",
+        "kinds": {
+          "answer": "Answer the reviewer's question: {{title}}",
+          "draft-expires": "Draft expires: {{title}}",
+          "decision": "Decision: {{title}}",
+          "round-closes": "Application round closes: {{title}}"
+        },
+        "noneAction": "No deadlines need your action.",
+        "selectedDay": "Deadlines on {{date}}",
+        "showAll": "Show all",
+        "noneOnDay": "No deadlines on this day."
+      }
+    },
     "footer": {
       "contact": {
         "heading": "Contact",
         "openingHours": "Opening hours"
       },
       "services": {
-        "heading": "Services",
-        "communityProject": "Community project grant",
-        "hobbyEducation": "Hobby education grant",
-        "culturalEvent": "Cultural event grant",
-        "publicEventPermit": "Public event permit",
-        "all": "All services"
+        "heading": "Services"
       },
       "help": {
         "heading": "Help",
@@ -186,7 +364,6 @@
   },
   "serverError": {
     "title": "The service is temporarily unavailable",
-    "description": "We have a technical problem. Your data and drafts are safe. Please try again in a few minutes.",
-    "retry": "Try again"
+    "description": "We have a technical problem. Your data and drafts are safe. Please try again in a few minutes."
   }
 }

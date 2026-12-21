@@ -1,0 +1,33 @@
+.dashboard-applications {
+  &__action {
+    position: relative;
+  }
+
+  &__in-review {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-08);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__card {
+    display: flex;
+    gap: var(--layout-grid-gutters-16);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

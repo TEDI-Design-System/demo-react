@@ -1,100 +1,47 @@
-import { useNavigate } from '@tanstack/react-router';
-import { Button, Header, isBreakpointBelow, Separator, SideNav, useBreakpoint } from '@tedi-design-system/react/tedi';
-import type { ReactNode } from 'react';
+import { Button, Header, SideNav } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { LANGUAGES } from '../../i18n/i18n';
 import { useLanguage } from '../../i18n/use-language';
-import { AppLink } from '../../navigation/app-link/app-link';
-import { Logo } from '../logo/logo';
+import { useIsMobile } from '../app-shell/use-is-mobile';
 import { useSession } from '../session/use-session';
 import styles from './app-header.module.scss';
-import { ApplicationSwitch } from './application-switch';
-import { DarkModeToggle } from './dark-mode-toggle';
+import { HeaderTop } from './header-top';
+import { LanguageMenu } from './language-menu';
+import { LogoLink } from './logo-link';
 import { UserMenu } from './user-menu';
 
-interface AppHeaderProps {
-  variant?: 'app' | 'public';
-  menu?: {
-    isOpen: boolean;
-    onToggle: (isOpen: boolean) => void;
-  };
-  links?: ReactNode;
+export interface HeaderMenu {
+  isOpen: boolean;
+  onToggle: (isOpen: boolean) => void;
 }
 
-export const AppHeader = ({ variant = 'app', menu, links }: Readonly<AppHeaderProps>) => {
+interface AppHeaderProps {
+  menu: HeaderMenu;
+}
+
+export const AppHeader = ({ menu }: Readonly<AppHeaderProps>) => {
   const { t } = useTranslation();
   const { language, changeLanguage } = useLanguage();
   const { session } = useSession();
-  const navigate = useNavigate();
-  const isMobile = isBreakpointBelow(useBreakpoint(), 'lg');
-  const isPublic = variant === 'public';
+  const isMobile = useIsMobile();
 
-  // Header.Logo's own `href` renders a plain <a>, so the link is inside the logo instead
-  const logo = (inverted: boolean) => (
-    <AppLink to={isPublic ? '/toetused' : '/toetused/toolaud'} activeOptions={{ exact: true }} underline={false}>
-      <Logo inverted={inverted} />
-    </AppLink>
-  );
-
-  const top = (
-    <div className={styles['app-header__top']}>
-      <div className={styles['app-header__languages']}>
-        {!isPublic &&
-          LANGUAGES.filter((other) => other !== language).map((other) => (
-            <Button
-              key={other}
-              visualType="link"
-              underline
-              size="small"
-              lang={other}
-              onClick={() => changeLanguage(other)}
-            >
-              {t(`languages.${other}.name`)}
-            </Button>
-          ))}
-      </div>
-      <ApplicationSwitch />
-      <div className={styles['app-header__dark-mode']}>
-        <DarkModeToggle id="dark-mode" />
-      </div>
-    </div>
-  );
-
-  const languageMenu = (
-    <Header.Language
-      currentLanguage={t(`languages.${language}.short`)}
-      languages={LANGUAGES.map((option) => ({
-        label: t(`languages.${option}.short`),
-        'aria-label': t(`languages.${option}.name`),
-        isSelected: option === language,
-        onClick: ({ onToggle }) => {
-          onToggle(false);
-          changeLanguage(option);
-        },
-      }))}
-    />
-  );
+  const languageLinks = LANGUAGES.filter((other) => other !== language).map((other) => (
+    <Button key={other} visualType="link" underline size="small" lang={other} onClick={() => changeLanguage(other)}>
+      {t(`languages.${other}.name`)}
+    </Button>
+  ));
 
   return (
     <Header
       className={styles['app-header']}
-      top={isMobile ? undefined : top}
-      toggle={isMobile && menu ? <SideNav.Toggle menuOpen={menu.isOpen} toggleMenu={menu.onToggle} /> : undefined}
+      top={isMobile ? undefined : <HeaderTop start={languageLinks} />}
+      toggle={isMobile ? <SideNav.Toggle menuOpen={menu.isOpen} toggleMenu={menu.onToggle} /> : undefined}
     >
-      <Header.Logo logo={logo(false)} logoDark={logo(true)} />
-      {!isMobile && links && <Header.Center>{links}</Header.Center>}
+      <Header.Logo logo={<LogoLink to="/toetused/toolaud" />} logoDark={<LogoLink to="/toetused/toolaud" inverted />} />
       <Header.Actions>
-        {(isMobile || isPublic) && languageMenu}
-        {isPublic && !isMobile && <Separator axis="vertical" />}
-        {isPublic ? (
-          <Header.Login
-            md={{ label: t('toetused.session.login') }}
-            onClick={() => void navigate({ to: '/toetused/login' })}
-          />
-        ) : (
-          session && <UserMenu session={session} isMobile={isMobile} />
-        )}
+        {isMobile && <LanguageMenu />}
+        {session && <UserMenu session={session} isMobile={isMobile} />}
       </Header.Actions>
     </Header>
   );

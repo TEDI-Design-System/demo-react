@@ -1,4 +1,7 @@
 {
+  "common": {
+    "retry": "Proovi uuesti"
+  },
   "languages": {
     "et": {
       "name": "Eesti keeles",
@@ -21,6 +24,10 @@
       "label": "Põhimenüü",
       "dashboard": "Töölaud"
     },
+    "maintenance": {
+      "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
+      "text": "Sel ajal ei saa taotlusi esitada. Pooleli olevad mustandid jäävad alles."
+    },
     "publicNavigation": {
       "services": "Teenused",
       "howToApply": "Kuidas taotleda",
@@ -33,17 +40,32 @@
       "roles": {
         "applicant": {
           "name": "Taotleja",
-          "lead": "{{userName}}",
-          "details": "esindan MTÜ Kalamaja Kogukonnaselts"
+          "lead": "{{userName}}"
         },
         "processor": {
           "name": "Menetleja",
-          "lead": "{{organisation}}",
-          "details": "toetuste osakond"
+          "lead": "{{organisation}}"
         },
         "signer": {
           "name": "Allkirjastaja",
-          "lead": "{{organisation}}",
+          "lead": "{{organisation}}"
+        }
+      },
+      "users": {
+        "mari": {
+          "title": "Taotleja",
+          "details": "esindan MTÜ Kalamaja Kogukonnaselts"
+        },
+        "mari-new": {
+          "title": "Taotleja, uus kasutaja",
+          "details": "Pole veel ühtegi taotlust"
+        },
+        "kaarel": {
+          "title": "Menetleja",
+          "details": "toetuste osakond"
+        },
+        "kati": {
+          "title": "Allkirjastaja",
           "details": "osakonna juhataja (volitus kuni 31.12.2027)"
         }
       }
@@ -152,18 +174,174 @@
         }
       }
     },
+    "services": {
+      "communityProject": {
+        "name": "Kogukonna projektitoetus",
+        "description": "Ühisürituste, talgute ja kogukonnaprojektide korraldamiseks."
+      },
+      "hobbyEducation": {
+        "name": "Huvihariduse toetus",
+        "description": "Laste ja noorte huvitegevuse kulude hüvitamiseks."
+      },
+      "culturalEvent": {
+        "name": "Kultuurisündmuse toetus",
+        "description": "Avalike kultuurisündmuste ja festivalide korraldamiseks."
+      },
+      "sportEvent": {
+        "name": "Spordiürituse toetus",
+        "description": "Spordivõistluste ja liikumisürituste korraldamiseks."
+      },
+      "publicEventPermit": {
+        "name": "Avaliku ürituse luba",
+        "description": "Ürituse korraldamiseks tänaval, pargis või väljakul."
+      },
+      "excavationPermit": {
+        "name": "Kaevetööde luba",
+        "description": "Kaevetöödeks avalikul maal."
+      }
+    },
+    "allServices": "Kõik teenused",
+    "dashboard": {
+      "greeting": "Tere, {{firstName}}!",
+      "loading": "Töölaud laadib",
+      "loaded": "Töölaud laaditud",
+      "error": {
+        "title": "Töölaua andmeid ei õnnestunud laadida.",
+        "text": "Proovi uuesti või tule hiljem tagasi."
+      },
+      "availability": {
+        "open": "Avatud",
+        "openUntil": "Avatud kuni {{date}}",
+        "opens": "Avaneb peagi",
+        "opensAt": "Avaneb {{date}}",
+        "continuous": "Pidev taotlemine"
+      },
+      "startApplying": "Alusta taotlemist",
+      "readMore": "Loe lähemalt",
+      "servicesLoading": "Teenused laadivad",
+      "servicesLoaded": "Teenused laaditud",
+      "servicesError": "Teenuseid ei õnnestunud laadida.",
+      "newUser": {
+        "lead": "Siit saad alustada esimest taotlust. Kui oled taotluse alustanud, näed siin selle seisu, tähtaegu ja menetleja küsimusi.",
+        "empty": "Sul ei ole veel ühtegi taotlust. Vali allpool sobiv teenus ja alusta.",
+        "servicesTitle": "Mida soovid taotleda?"
+      },
+      "deadline": "Tähtaeg: {{date}} kell {{time}}",
+      "showAll": "Vaata kõiki",
+      "section": {
+        "loading": "Laadin: {{title}}",
+        "loaded": "Laaditud: {{title}}",
+        "error": "Andmeid ei õnnestunud laadida."
+      },
+      "summary": {
+        "text": "Sul on {{items}}.",
+        "none": "Sul ei ole pooleli ega menetluses olevaid taotlusi.",
+        "drafts_one": "{{count}} pooleli taotlus",
+        "drafts_other": "{{count}} pooleli taotlust",
+        "inReview_one": "{{count}} menetluses",
+        "inReview_other": "{{count}} menetluses",
+        "questions_one": "{{count}} küsimus, mis ootab vastust",
+        "questions_other": "{{count}} küsimust, mis ootavad vastust",
+        "short": {
+          "text": "{{items}}.",
+          "drafts_one": "{{count}} pooleli",
+          "drafts_other": "{{count}} pooleli",
+          "inReview_one": "{{count}} menetluses",
+          "inReview_other": "{{count}} menetluses",
+          "questions_one": "{{count}} küsimus ootab vastust",
+          "questions_other": "{{count}} küsimust ootavad vastust"
+        }
+      },
+      "status": {
+        "draft": "Mustand",
+        "in-review": "Menetluses",
+        "info-requested": "Lisainfo vajalik",
+        "approved": "Rahuldatud",
+        "rejected": "Rahuldamata"
+      },
+      "drafts": {
+        "title": "Pooleli taotlused",
+        "subtitle": "Jätka sealt, kus pooleli jäid",
+        "updated": "viimati muudetud {{date}}",
+        "progress": "Taotluse {{title}} täitmine",
+        "step": "Samm {{step}}/{{stepCount}}",
+        "continue": "Jätka taotlemist",
+        "titleShort": "Pooleli",
+        "continueShort": "Jätka"
+      },
+      "applications": {
+        "title": "Minu taotlused",
+        "subtitle": "{{inReview}} menetluses, {{completed}} lõpetatud",
+        "application": "Taotlus",
+        "submitted": "Esitatud",
+        "status": "Staatus",
+        "action": "Tegevus",
+        "permit": "luba",
+        "answer": "Vasta",
+        "open": "Ava"
+      },
+      "activity": {
+        "title": "Tegevuste ajalugu",
+        "withNumber": "{{title}}, {{number}}",
+        "withActor": "{{title}}, menetleja {{actor}}",
+        "types": {
+          "info-answered": "Vastasid menetleja küsimusele",
+          "review-started": "Taotlus võeti menetlusse",
+          "submitted": "Esitasid taotluse",
+          "draft-saved": "Salvestasid mustandi",
+          "decision-approved": "Otsus: rahuldatud",
+          "decision-rejected": "Otsus: rahuldamata"
+        }
+      },
+      "attention": {
+        "title": "Vajab sinu tähelepanu",
+        "count_one": "{{count}} teade",
+        "count_other": "{{count}} teadet",
+        "infoRequest": "Menetleja küsib lisainfot – {{title}}",
+        "openApplication": "Ava taotlus",
+        "draftExpiring": "Tähtaeg läheneb – {{title}}",
+        "draftExpiringText": "Mustand aegub {{date}}. Esita taotlus enne taotlusvooru lõppu.",
+        "infoRequestShort": "Menetleja küsib lisainfot",
+        "answerBy": "{{title}}, vasta hiljemalt {{date}}.",
+        "answer": "Vasta menetlejale"
+      },
+      "newApplication": {
+        "title": "Alusta uut taotlust",
+        "start": "Alusta"
+      },
+      "notifications": {
+        "title": "Viimased teavitused",
+        "types": {
+          "review-started": "Taotlus {{number}} võeti menetlusse",
+          "info-requested": "Uus küsimus taotlusele {{number}}",
+          "decision-approved": "Otsus {{number}}: rahuldatud",
+          "decision-rejected": "Otsus {{number}}: rahuldamata"
+        },
+        "all": "Kõik teavitused"
+      },
+      "deadlines": {
+        "title": "Tähtajad",
+        "action": "Vajab sinu tegevust",
+        "info": "Teadmiseks",
+        "kinds": {
+          "answer": "Vasta menetleja küsimusele: {{title}}",
+          "draft-expires": "Mustand aegub: {{title}}",
+          "decision": "Otsus: {{title}}",
+          "round-closes": "Taotlusvoor sulgub: {{title}}"
+        },
+        "noneAction": "Sinu tegevust vajavaid tähtaegu ei ole.",
+        "selectedDay": "{{date}} tähtajad",
+        "showAll": "Näita kõiki",
+        "noneOnDay": "Sel päeval tähtaegu pole."
+      }
+    },
     "footer": {
       "contact": {
         "heading": "Kontakt",
         "openingHours": "Lahtiolekuajad"
       },
       "services": {
-        "heading": "Teenused",
-        "communityProject": "Kogukonna projektitoetus",
-        "hobbyEducation": "Huvihariduse toetus",
-        "culturalEvent": "Kultuurisündmuse toetus",
-        "publicEventPermit": "Avaliku ürituse luba",
-        "all": "Kõik teenused"
+        "heading": "Teenused"
       },
       "help": {
         "heading": "Abi",
@@ -186,7 +364,6 @@
   },
   "serverError": {
     "title": "Teenus ei ole ajutiselt kättesaadav",
-    "description": "Meil on tehniline tõrge. Sinu andmed ja mustandid on alles. Proovi mõne minuti pärast uuesti.",
-    "retry": "Proovi uuesti"
+    "description": "Meil on tehniline tõrge. Sinu andmed ja mustandid on alles. Proovi mõne minuti pärast uuesti."
   }
 }

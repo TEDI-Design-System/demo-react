@@ -70,6 +70,7 @@ Application code lives in `src/<application>/`, not under `src/routes/`. Route f
 
 - Login and roles are fake. The session store (`src/toetused/session/session-store.ts`) is created once in `main.tsx` and passed to the router context. A real application replaces it with a TARA login and a session held by its backend.
 - Guards (`beforeLoad`) read `context.session.getSession()`, components use `useSession()`. Both read the same store, so a guard never sees an old value and no `router.invalidate()` is needed.
+- Components under `_app/` read the user with `useUserId()` (`src/toetused/session/use-user-id.ts`), loaders with `context.userId`. It is the `userId` the `_app` guard puts in route context, so it stays the user the page was loaded for while a logout or role switch navigates away. Don't pass it down as a prop.
 - Every session change navigates (login to the redirect target, role switch to Töölaud, logout to Avaleht), which runs the guards again.
 
 ### Translations
@@ -83,6 +84,7 @@ Application code lives in `src/<application>/`, not under `src/routes/`. Route f
 - No unnecessary code comments. Don't comment what the code already says; write a comment only for a non-obvious reason or constraint (why, not what).
 - File and folder names in kebab-case (`app-link/app-link.tsx`). Named exports. No barrel `index.ts` files.
 - Props as an `interface XxxProps`, used as `Readonly<XxxProps>`.
+- In a component file, the exported component comes first, after constants and helpers; file-local components go below it. Exception: anything used while the module loads (a route's `component`, `createLink`) stays above its use.
 - Styles in SCSS modules next to the component (`component-name.module.scss`), BEM class names. No inline styles, no CSS-in-JS, no Tailwind.
 - Prettier: single quotes, semicolons, print width 120. Imports sorted by `simple-import-sort` (packages, relative, side effects).
 

@@ -1,3 +1,4 @@
+import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 
 import { NotFound } from '../not-found/not-found';
@@ -8,6 +9,7 @@ import { useSession } from '../toetused/session/use-session';
 
 interface RouterContext {
   session: SessionStore;
+  queryClient: QueryClient;
 }
 
 const RootNotFound = () => {

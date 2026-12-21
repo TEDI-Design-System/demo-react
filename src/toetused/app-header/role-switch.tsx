@@ -2,7 +2,7 @@ import { Button, Dropdown, Text } from '@tedi-design-system/react/tedi';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ROLE_IDS, type RoleId } from '../session/roles';
+import { ROLE_IDS, type RoleId } from '../session/users';
 import styles from './role-switch.module.scss';
 
 interface RoleSwitchProps {

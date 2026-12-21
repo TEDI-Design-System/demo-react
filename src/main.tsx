@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -5,6 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { AppProviders } from './providers/app-providers';
 import { routeTree } from './routeTree.gen';
 import { ServerError } from './server-error/server-error';
+import { PENDING_MS } from './toetused/mock-backend/mock-backend';
 import { createSessionStore } from './toetused/session/session-store';
 
 import '@tedi-design-system/react/index.css';
@@ -17,13 +19,18 @@ if (spaPath?.startsWith('/') && !spaPath.startsWith('//')) {
   window.history.replaceState(null, '', import.meta.env.BASE_URL.replace(/\/$/, '') + spaPath);
 }
 
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+
 const router = createRouter({
   routeTree,
   basepath: import.meta.env.BASE_URL,
   defaultPreload: 'intent',
+  defaultPreloadStaleTime: 0,
+  // The default (1 s) is longer than the mock api delay, so the pending skeleton would never show
+  defaultPendingMs: PENDING_MS,
   scrollRestoration: true,
   defaultErrorComponent: ServerError,
-  context: { session: createSessionStore() },
+  context: { session: createSessionStore(), queryClient },
 });
 
 declare module '@tanstack/react-router' {
@@ -46,7 +53,9 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <StrictMode>
     <AppProviders>
-      <RouterProvider router={router} />
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
     </AppProviders>
   </StrictMode>,
 );
