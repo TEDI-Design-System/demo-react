@@ -1,15 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Card, StatusBadge, Text } from '@tedi-design-system/react/tedi';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
 import { useIsMobile } from '../../app-shell/use-is-mobile';
 import { useUserId } from '../../session/use-user-id';
+import layout from '../queue-layout.module.scss';
+import { SummaryCard } from '../summary-card';
 import { STATUS_COLORS } from './decision-status';
-import type { Decision, DecisionStatus } from './signer-api';
-import layout from './signer-layout.module.scss';
+import type { Decision } from './signer-api';
 import { signerQueries } from './signer-queries';
-import styles from './signer-summary.module.scss';
 
 const MONTHS = [
   'january',
@@ -45,7 +44,7 @@ export const SignerSummary = () => {
 
   if (isMobile) {
     return (
-      <ul className={layout['signer-layout__summary']}>
+      <ul className={layout['queue-layout__summary']}>
         <SummaryCard count={summary.pending} label={t('toetused.signerDashboard.summary.pending')} />
         <SummaryCard count={summary.signed} label={t('toetused.signerDashboard.summary.signed')} />
       </ul>
@@ -55,11 +54,11 @@ export const SignerSummary = () => {
   const month = t(`toetused.signerDashboard.months.${MONTHS[dayjs().month()]}`);
 
   return (
-    <ul className={layout['signer-layout__summary']}>
+    <ul className={`${layout['queue-layout__summary']} ${layout['queue-layout__summary--three-columns']}`}>
       <SummaryCard
         count={summary.pending}
         label={t('toetused.signerDashboard.summary.pending')}
-        badge={{ status: 'pending', text: t('toetused.signerDashboard.summary.pendingBadge') }}
+        badge={{ color: STATUS_COLORS.pending, text: t('toetused.signerDashboard.summary.pendingBadge') }}
       />
       <SummaryCard
         count={summary.signedThisMonth}
@@ -68,30 +67,8 @@ export const SignerSummary = () => {
       <SummaryCard
         count={summary.returned}
         label={t('toetused.signerDashboard.summary.returned')}
-        badge={{ status: 'returned', text: t('toetused.signerDashboard.summary.returnedBadge') }}
+        badge={{ color: STATUS_COLORS.returned, text: t('toetused.signerDashboard.summary.returnedBadge') }}
       />
     </ul>
   );
 };
-
-interface SummaryCardProps {
-  count: number;
-  label: string;
-  badge?: { status: DecisionStatus; text: string };
-}
-
-const SummaryCard = ({ count, label, badge }: Readonly<SummaryCardProps>) => (
-  <li>
-    <Card className={styles['summary-card']}>
-      <Card.Content className={styles['summary-card__content']}>
-        <Text element="span" modifiers="h2">
-          {count}
-        </Text>
-        <Text element="span" color="secondary" lg={{ modifiers: 'small' }} className={styles['summary-card__label']}>
-          {label}
-        </Text>
-        {badge && <StatusBadge color={STATUS_COLORS[badge.status]}>{badge.text}</StatusBadge>}
-      </Card.Content>
-    </Card>
-  </li>
-);

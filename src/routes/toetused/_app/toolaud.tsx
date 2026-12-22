@@ -5,11 +5,10 @@ import { Dashboard } from '../../../toetused/dashboard/dashboard';
 import { DashboardError } from '../../../toetused/dashboard/dashboard-error';
 import { DashboardSkeleton } from '../../../toetused/dashboard/dashboard-skeleton';
 import { signerQueries } from '../../../toetused/dashboard/signer/signer-queries';
-import { validateSignerSearch } from '../../../toetused/dashboard/signer/signer-search';
 import { USERS } from '../../../toetused/session/users';
 
 export const Route = createFileRoute('/toetused/_app/toolaud')({
-  validateSearch: validateSignerSearch,
+  validateSearch: (search: Record<string, unknown>) => search,
   loader: async ({ context: { userId, queryClient } }) => {
     const { roleId } = USERS[userId];
 

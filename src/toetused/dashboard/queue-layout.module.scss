@@ -1,6 +1,6 @@
 @use '@tedi-design-system/core/bootstrap-utility/breakpoints';
 
-.signer-layout {
+.queue-layout {
   display: flex;
   flex-direction: column;
   gap: var(--layout-grid-gutters-16);
@@ -20,8 +20,21 @@
     list-style: none;
 
     @include breakpoints.media-breakpoint-up(lg) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--layout-grid-gutters-16);
     }
+
+    &--three-columns {
+      @include breakpoints.media-breakpoint-up(lg) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+    padding: var(--card-padding-md-default);
+    border-radius: 0 0 var(--card-radius-rounded) var(--card-radius-rounded);
   }
 }

@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../../i18n/use-language';
 import { formatAmount } from '../../format/format';
+import { PAGE_SIZES } from '../page-search';
 import styles from './decision-cards.module.scss';
 import { STATUS_COLORS } from './decision-status';
 import type { Decision, DecisionStatus } from './signer-api';
-import { PAGE_SIZES } from './signer-search';
 
 interface DecisionCardsProps {
   decisions: Decision[];

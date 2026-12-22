@@ -1,4 +1,4 @@
-import type { Applicant } from '../../dashboard/signer/signer-api';
+import type { Applicant } from '../../dashboard/applicant-type';
 
 export const APPLICANTS = {
   kalamaja: { name: 'MTÜ Kalamaja Kogukonnaselts', registryCode: '80123456' },

@@ -1,14 +1,10 @@
 import { respond, store } from '../../mock-backend/mock-backend';
 import type { UserId } from '../../session/users';
+import type { Applicant } from '../applicant-type';
 
 export type DecisionStatus = 'pending' | 'signed' | 'returned';
 
 export type DecisionOutcome = 'approve' | 'approve-partially' | 'reject';
-
-export interface Applicant {
-  name: string;
-  registryCode: string;
-}
 
 export interface Decision {
   id: string;

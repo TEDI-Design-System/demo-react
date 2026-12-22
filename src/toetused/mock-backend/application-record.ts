@@ -1,5 +1,6 @@
 import type { Application } from '../dashboard/applicant/dashboard-api';
-import type { Applicant, Decision } from '../dashboard/signer/signer-api';
+import type { Applicant } from '../dashboard/applicant-type';
+import type { Decision } from '../dashboard/signer/signer-api';
 import type { UserId } from '../session/users';
 
 export type DecisionRecord = Omit<Decision, 'applicationNumber' | 'projectTitle' | 'applicant' | 'requestedAmount'> & {

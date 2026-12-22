@@ -13,11 +13,11 @@ import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../../i18n/use-language';
 import { formatAmount, formatDate } from '../../format/format';
+import { PAGE_SIZES } from '../page-search';
 import { DecisionDetails } from './decision-details';
 import { OUTCOME_COLORS, statusDate } from './decision-status';
 import styles from './decision-table.module.scss';
 import type { Decision, DecisionStatus } from './signer-api';
-import { PAGE_SIZES } from './signer-search';
 
 type DecisionTableOptions = TableProps<Decision>;
 

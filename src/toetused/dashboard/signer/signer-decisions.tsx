@@ -6,13 +6,14 @@ import { useTranslation } from 'react-i18next';
 
 import { useIsMobile } from '../../app-shell/use-is-mobile';
 import { useUserId } from '../../session/use-user-id';
+import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '../page-search';
+import layout from '../queue-layout.module.scss';
 import { DecisionCards } from './decision-cards';
 import { DECISION_STATUSES, isDecisionStatus, newestFirst } from './decision-status';
 import { DecisionTable } from './decision-table';
 import type { Decision } from './signer-api';
-import styles from './signer-decisions.module.scss';
 import { signerQueries } from './signer-queries';
-import { DEFAULT_SEARCH, type SignerSearch } from './signer-search';
+import { DEFAULT_TAB, type SignerSearch, validateSignerSearch } from './signer-search';
 
 const ALL_PROCESSORS = '';
 
@@ -26,11 +27,11 @@ export const SignerDecisions = () => {
   const isMobile = useIsMobile();
   const userId = useUserId();
   const { data: decisions } = useSuspenseQuery(signerQueries.decisions(userId));
-  const search = route.useSearch();
+  const search = route.useSearch({ select: validateSignerSearch });
   const navigate = route.useNavigate();
   const [searchText, setSearchText] = useState('');
 
-  const { tab = DEFAULT_SEARCH.tab, pageSize = DEFAULT_SEARCH.pageSize } = search;
+  const { tab = DEFAULT_TAB, pageSize = DEFAULT_PAGE_SIZE } = search;
   const processors = useMemo(
     () => [...new Set(decisions.map(({ processor }) => processor))].toSorted((a, b) => a.localeCompare(b, 'et')),
     [decisions],
@@ -52,10 +53,14 @@ export const SignerDecisions = () => {
   );
 
   const pageCount = Math.max(1, Math.ceil(shown.length / pageSize));
-  const page = Math.min(search.page ?? DEFAULT_SEARCH.page, pageCount);
+  const page = Math.min(search.page ?? DEFAULT_PAGE, pageCount);
 
   const updateSearch = (next: SignerSearch) => {
-    void navigate({ search: (previous) => ({ ...previous, ...next }), replace: true, resetScroll: false });
+    void navigate({
+      search: (previous) => ({ ...validateSignerSearch({ ...previous, ...next }) }),
+      replace: true,
+      resetScroll: false,
+    });
   };
 
   const changeSearchText = (value: string) => {
@@ -92,7 +97,7 @@ export const SignerDecisions = () => {
         ))}
       </Tabs.List>
       {/* The key resets the tab's own state (selected and open rows) */}
-      <Tabs.Content key={tab} id={tab} className={styles['signer-decisions__panel']}>
+      <Tabs.Content key={tab} id={tab} className={layout['queue-layout__panel']}>
         {isMobile ? (
           <DecisionCards decisions={shown} status={tab} {...paging} />
         ) : (
