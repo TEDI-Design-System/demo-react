@@ -30,17 +30,28 @@ export const getDecisions = (signerId: UserId, signal: AbortSignal): Promise<Dec
   respond(
     'applications',
     store.applications.flatMap((application) => {
-      if (!application.decision || application.decision.signerId !== signerId) return [];
+      const { decision, applicant, processing } = application;
 
-      const { signerId: _signerId, ...decision } = application.decision;
+      if (!decision || decision.signerId !== signerId) return [];
 
+      // Lists what the signer may see: TypeScript does not report a leaked field
       return [
         {
-          ...decision,
+          id: decision.id,
+          number: decision.number,
+          status: decision.status,
+          outcome: decision.outcome,
           applicationNumber: application.number,
           projectTitle: application.title,
-          applicant: application.applicant,
+          applicant: { name: applicant.name, registryCode: applicant.registryCode },
           requestedAmount: application.amount,
+          allocatedAmount: decision.allocatedAmount,
+          reasoning: decision.reasoning,
+          processor: processing.processor.name,
+          receivedAt: decision.receivedAt,
+          signedAt: decision.signedAt,
+          returnedAt: decision.returnedAt,
+          document: decision.document,
         },
       ];
     }),
