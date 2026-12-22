@@ -140,9 +140,10 @@ Use **option 3**: **TanStack Query** (`@tanstack/react-query`) over an async **m
 ### Data
 
 - The fake server (fixtures, store, delay, error switch) lives in the application's `mock-backend/` folder, for example `src/toetused/mock-backend/fixtures/applications.ts`. A real application deletes this folder and nothing else changes shape.
-- The typed fetchers (`<screen>-api.ts`, which also own the resource interfaces, because they are the api contract) and their query factories (`<screen>-queries.ts`) live in the vertical that uses them, for example `src/toetused/dashboard/`. They move to their own vertical (for example `src/toetused/applications/`) when a second screen needs them.
+- The typed fetchers (`<screen>-api.ts`, which also own the resource interfaces, because they are the api contract) and their query factories (`<screen>-queries.ts`) live in the vertical that uses them, for example `src/toetused/dashboard/applicant/`. They move to their own vertical (for example `src/toetused/applications/`) when a second screen needs them.
 - Each resource has a plain `interface`, and fixtures are written as `[...] satisfies Application[]`. A wrong value is a type error, shown in the editor while typing and failing `npm run build` and CI.
 - Dates are computed relative to today with `dayjs` (a `fromToday(-5, '14:21')` helper), so the demo never shows stale dates, and the offsets show which rule a record triggers (a draft expiring in 12 days falls inside the 14-day notice window). Shared records (users, organizations) are defined once and referenced, so data stays consistent across screens.
+- All roles share one application store. A record (`ApplicationRecord` in `mock-backend/application-record.ts`) holds the application, its applicant and, once prepared, its decision. Each api function returns only what its role may see: `getApplications` leaves out the decision, `getDecisions` returns only the signer's own.
 - Fixtures hold only JSON-serializable values (dates as ISO strings), so the store can be saved as-is.
 - The store is built in memory from the fixtures when the app loads. The fixture files are never written to, and a reload starts again from the fixtures. While nothing changes data, a stored copy would always equal the fixtures, so persisting the store in `sessionStorage` (changes survive navigation and reload, reset when the tab is closed) comes with the first mutation.
 
@@ -158,7 +159,7 @@ Use **option 3**: **TanStack Query** (`@tanstack/react-query`) over an async **m
 ### TanStack Query
 
 - One `QueryClient` is created in `main.tsx`, provided with `QueryClientProvider` and passed into the router context (`createRootRouteWithContext<{ queryClient: QueryClient }>()`). The router sets `defaultPreloadStaleTime: 0`, so Query, not the router, decides when data is fresh.
-- Each screen has one query factory (for example `dashboardQueries`), so the query key and function are written once and reused by loaders, components and invalidation. Keys of user data start with `['user', userId]`, and the factory exposes that scope, so logout removes the user's cached data with one `removeQueries` call.
+- Each screen has one query factory (for example `dashboardQueries`), so the query key and function are written once and reused by loaders, components and invalidation. Keys of user data start with `userQueryScope(userId)` (`src/toetused/session/user-query-scope.ts`), so logout removes the user's cached data with one `removeQueries` call.
 - Routes call `queryClient.query` in `loader` (`ensureQueryData` is deprecated since Query 5.102); components read with `useSuspenseQuery`.
 - `staleTime: Infinity`: mock data changes only through the demo's own mutations, so cached data stays fresh until a mutation invalidates it. (`'static'` would also ignore invalidation.)
 - Query `retry` is turned off: the mock fails only on purpose, and the default (3 retries with backoff, about 7 seconds) would delay the error state.

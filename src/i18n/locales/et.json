@@ -17,7 +17,8 @@
     "toetused": "Rakendus 1: Toetused"
   },
   "toetused": {
-    "title": "Toetuste iseteenindus",
+    "title": "Toetuste menetlus",
+    "applicantTitle": "Toetuste iseteenindus",
     "intro": "Näidisrakendus, mis on ehitatud TEDI disainisüsteemi komponentidest.",
     "organisation": "Näidisamet",
     "navigation": {
@@ -339,6 +340,99 @@
         "selectedDay": "{{date}} tähtajad",
         "showAll": "Näita kõiki",
         "noneOnDay": "Sel päeval tähtaegu pole."
+      }
+    },
+    "signerDashboard": {
+      "title": "Töölaud",
+      "pending_zero": "Tere, {{firstName}}! Sinu allkirja ei oota ükski otsus.",
+      "pending_one": "Tere, {{firstName}}! Sinu allkirja ootab {{count}} otsus.",
+      "pending_other": "Tere, {{firstName}}! Sinu allkirja ootab {{count}} otsust.",
+      "pendingShort_zero": "Ükski otsus ei oota sinu allkirja",
+      "pendingShort_one": "{{count}} otsus ootab sinu allkirja",
+      "pendingShort_other": "{{count}} otsust ootab sinu allkirja",
+      "summary": {
+        "pending": "ootab allkirja",
+        "pendingBadge": "Ootel",
+        "signed": "allkirjastatud",
+        "signedInMonth": "allkirjastatud {{month}}",
+        "returned": "saadetud menetlejale tagasi",
+        "returnedBadge": "Tagasi"
+      },
+      "months": {
+        "january": "jaanuaris",
+        "february": "veebruaris",
+        "march": "märtsis",
+        "april": "aprillis",
+        "may": "mais",
+        "june": "juunis",
+        "july": "juulis",
+        "august": "augustis",
+        "september": "septembris",
+        "october": "oktoobris",
+        "november": "novembris",
+        "december": "detsembris"
+      },
+      "tabs": {
+        "label": "Otsused",
+        "pending": "Allkirjastamiseks ({{total}})",
+        "signed": "Allkirjastatud ({{total}})",
+        "returned": "Tagasi saadetud ({{total}})",
+        "short": {
+          "pending": "Ootel ({{total}})",
+          "signed": "Tehtud ({{total}})",
+          "returned": "Tagasi saadetud ({{total}})"
+        }
+      },
+      "filter": {
+        "search": "Otsi otsust või taotlejat",
+        "processor": "Menetleja",
+        "allProcessors": "Kõik menetlejad"
+      },
+      "selection": {
+        "count_one": "Valitud {{count}} otsus",
+        "count_other": "Valitud {{count}} otsust",
+        "sign": "Allkirjasta valitud ({{total}})",
+        "signHint": "Allkirjastad kõik valitud otsused ühe PIN2-ga",
+        "clear": "Tühista valik",
+        "row": "Vali otsus {{number}}, {{applicant}}"
+      },
+      "fields": {
+        "number": "Otsuse nr",
+        "applicantAndProject": "Taotleja ja projekt",
+        "outcome": "Otsus",
+        "amount": "Summa",
+        "allocatedAmount": "Eraldatav summa",
+        "processor": "Menetleja",
+        "applicant": "Taotleja",
+        "project": "Projekt",
+        "reasoning": "Põhjendus",
+        "action": "Tegevus"
+      },
+      "date": {
+        "pending": "Saabunud",
+        "signed": "Allkirjastatud",
+        "returned": "Tagasi saadetud"
+      },
+      "status": {
+        "pending": "Ootab allkirja",
+        "signed": "Allkirjastatud",
+        "returned": "Tagasi saadetud"
+      },
+      "outcome": {
+        "approve": "Rahuldada",
+        "approve-partially": "Rahuldada osaliselt",
+        "reject": "Jätta rahuldamata"
+      },
+      "allocatedOfRequested": "{{allocated}} (taotletud {{requested}})",
+      "download": "Laadi alla {{name}}",
+      "sign": "Allkirjasta",
+      "signAll": "Allkirjasta kõik ({{total}})",
+      "open": "Ava",
+      "empty": {
+        "pending": "Allkirjastamist ootavaid otsuseid ei ole.",
+        "signed": "Allkirjastatud otsuseid ei ole.",
+        "returned": "Tagasi saadetud otsuseid ei ole.",
+        "filtered": "Otsingule ja filtrile vastavaid otsuseid ei leitud."
       }
     },
     "footer": {

@@ -1,22 +1,20 @@
-import { useSuspenseQuery } from '@tanstack/react-query';
 import { Heading, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { useUserId } from '../session/use-user-id';
 import { USERS } from '../session/users';
+import { ApplicantDashboard } from './applicant/applicant-dashboard';
 import styles from './dashboard.module.scss';
-import { DashboardActive } from './dashboard-active';
-import type { Application } from './dashboard-api';
-import { DashboardNewUser } from './dashboard-new-user';
-import { dashboardQueries } from './dashboard-queries';
-
-const hasNoApplications = (applications: Application[]) => applications.length === 0;
+import { SignerDashboard } from './signer/signer-dashboard';
 
 export const Dashboard = () => {
   const { t } = useTranslation();
   const userId = useUserId();
 
-  if (USERS[userId].roleId === 'applicant') return <ApplicantDashboard />;
+  const { roleId } = USERS[userId];
+
+  if (roleId === 'applicant') return <ApplicantDashboard />;
+  if (roleId === 'signer') return <SignerDashboard />;
 
   return (
     <div className={styles['dashboard-placeholder']}>
@@ -24,14 +22,4 @@ export const Dashboard = () => {
       <Text>{t('toetused.intro')}</Text>
     </div>
   );
-};
-
-const ApplicantDashboard = () => {
-  const userId = useUserId();
-  const { data: isNewUser } = useSuspenseQuery({
-    ...dashboardQueries.applications(userId),
-    select: hasNoApplications,
-  });
-
-  return isNewUser ? <DashboardNewUser /> : <DashboardActive />;
 };
