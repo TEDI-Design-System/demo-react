@@ -342,6 +342,99 @@
         "noneOnDay": "No deadlines on this day."
       }
     },
+    "signerDashboard": {
+      "title": "Dashboard",
+      "pending_zero": "Hello, {{firstName}}! No decisions are waiting for your signature.",
+      "pending_one": "Hello, {{firstName}}! {{count}} decision is waiting for your signature.",
+      "pending_other": "Hello, {{firstName}}! {{count}} decisions are waiting for your signature.",
+      "pendingShort_zero": "No decisions are waiting for your signature",
+      "pendingShort_one": "{{count}} decision is waiting for your signature",
+      "pendingShort_other": "{{count}} decisions are waiting for your signature",
+      "summary": {
+        "pending": "waiting for signature",
+        "pendingBadge": "Pending",
+        "signed": "signed",
+        "signedInMonth": "signed in {{month}}",
+        "returned": "sent back to the processor",
+        "returnedBadge": "Returned"
+      },
+      "months": {
+        "january": "January",
+        "february": "February",
+        "march": "March",
+        "april": "April",
+        "may": "May",
+        "june": "June",
+        "july": "July",
+        "august": "August",
+        "september": "September",
+        "october": "October",
+        "november": "November",
+        "december": "December"
+      },
+      "tabs": {
+        "label": "Decisions",
+        "pending": "To sign ({{total}})",
+        "signed": "Signed ({{total}})",
+        "returned": "Sent back ({{total}})",
+        "short": {
+          "pending": "Pending ({{total}})",
+          "signed": "Done ({{total}})",
+          "returned": "Sent back ({{total}})"
+        }
+      },
+      "filter": {
+        "search": "Search by decision or applicant",
+        "processor": "Processor",
+        "allProcessors": "All processors"
+      },
+      "selection": {
+        "count_one": "{{count}} decision selected",
+        "count_other": "{{count}} decisions selected",
+        "sign": "Sign selected ({{total}})",
+        "signHint": "You sign all selected decisions with one PIN2",
+        "clear": "Clear selection",
+        "row": "Select decision {{number}}, {{applicant}}"
+      },
+      "fields": {
+        "number": "Decision no.",
+        "applicantAndProject": "Applicant and project",
+        "outcome": "Decision",
+        "amount": "Amount",
+        "allocatedAmount": "Allocated amount",
+        "processor": "Processor",
+        "applicant": "Applicant",
+        "project": "Project",
+        "reasoning": "Reasoning",
+        "action": "Action"
+      },
+      "date": {
+        "pending": "Received",
+        "signed": "Signed",
+        "returned": "Sent back"
+      },
+      "status": {
+        "pending": "Waiting for signature",
+        "signed": "Signed",
+        "returned": "Sent back"
+      },
+      "outcome": {
+        "approve": "Approve",
+        "approve-partially": "Approve partially",
+        "reject": "Reject"
+      },
+      "allocatedOfRequested": "{{allocated}} (requested {{requested}})",
+      "download": "Download {{name}}",
+      "sign": "Sign",
+      "signAll": "Sign all ({{total}})",
+      "open": "Open",
+      "empty": {
+        "pending": "There are no decisions waiting for your signature.",
+        "signed": "There are no signed decisions.",
+        "returned": "There are no decisions sent back.",
+        "filtered": "No decisions match your search and filter."
+      }
+    },
     "footer": {
       "contact": {
         "heading": "Contact",

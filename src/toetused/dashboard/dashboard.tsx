@@ -5,12 +5,16 @@ import { useUserId } from '../session/use-user-id';
 import { USERS } from '../session/users';
 import { ApplicantDashboard } from './applicant/applicant-dashboard';
 import styles from './dashboard.module.scss';
+import { SignerDashboard } from './signer/signer-dashboard';
 
 export const Dashboard = () => {
   const { t } = useTranslation();
   const userId = useUserId();
 
-  if (USERS[userId].roleId === 'applicant') return <ApplicantDashboard />;
+  const { roleId } = USERS[userId];
+
+  if (roleId === 'applicant') return <ApplicantDashboard />;
+  if (roleId === 'signer') return <SignerDashboard />;
 
   return (
     <div className={styles['dashboard-placeholder']}>

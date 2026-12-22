@@ -1,0 +1,20 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.summary-card {
+  height: 100%;
+
+  &__content {
+    display: flex;
+    gap: var(--layout-grid-gutters-08);
+    align-items: center;
+
+    @include breakpoints.media-breakpoint-up(lg) {
+      gap: var(--layout-grid-gutters-12);
+    }
+  }
+
+  &__label {
+    flex: 1;
+    min-width: 0;
+  }
+}

@@ -1,14 +1,20 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { ApplicantSkeleton } from '../../../toetused/dashboard/applicant/applicant-skeleton';
 import { dashboardQueries } from '../../../toetused/dashboard/applicant/dashboard-queries';
 import { Dashboard } from '../../../toetused/dashboard/dashboard';
 import { DashboardError } from '../../../toetused/dashboard/dashboard-error';
+import { DashboardSkeleton } from '../../../toetused/dashboard/dashboard-skeleton';
+import { signerQueries } from '../../../toetused/dashboard/signer/signer-queries';
+import { validateSignerSearch } from '../../../toetused/dashboard/signer/signer-search';
 import { USERS } from '../../../toetused/session/users';
 
 export const Route = createFileRoute('/toetused/_app/toolaud')({
+  validateSearch: validateSignerSearch,
   loader: async ({ context: { userId, queryClient } }) => {
-    if (USERS[userId].roleId !== 'applicant') return;
+    const { roleId } = USERS[userId];
+
+    if (roleId === 'signer') await queryClient.query(signerQueries.decisions(userId));
+    if (roleId !== 'applicant') return;
 
     void queryClient.query(dashboardQueries.activity(userId)).catch(() => undefined);
     void queryClient.query(dashboardQueries.notifications(userId)).catch(() => undefined);
@@ -16,7 +22,7 @@ export const Route = createFileRoute('/toetused/_app/toolaud')({
     void queryClient.query(dashboardQueries.services()).catch(() => undefined);
     await queryClient.query(dashboardQueries.applications(userId));
   },
-  pendingComponent: ApplicantSkeleton,
+  pendingComponent: DashboardSkeleton,
   errorComponent: DashboardError,
   component: Dashboard,
 });

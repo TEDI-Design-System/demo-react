@@ -1,0 +1,22 @@
+.decision-table {
+  &__selection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--layout-grid-gutters-16);
+    align-items: center;
+  }
+
+  &__tooltip {
+    font-size: var(--body-small-regular-size);
+    line-height: var(--body-small-regular-line-height);
+  }
+
+  &__number {
+    white-space: nowrap;
+  }
+
+  // Contains the visually hidden header text, which would otherwise make the page scroll sideways
+  &__hidden-header {
+    position: relative;
+  }
+}
