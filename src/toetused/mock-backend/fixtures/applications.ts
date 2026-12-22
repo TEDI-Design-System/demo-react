@@ -1,4 +1,5 @@
-import type { Application } from '../../dashboard/applicant/dashboard-api';
+import type { ApplicationRecord } from '../application-record';
+import { APPLICANTS } from './applicants';
 import { fromToday } from './from-today';
 
 export const APPLICATIONS = [
@@ -6,6 +7,7 @@ export const APPLICATIONS = [
     id: 'app-0151',
     number: 'T-2026-0151',
     userId: 'mari',
+    applicant: APPLICANTS.kalamaja,
     serviceId: 'hobbyEducation',
     title: 'Laste robootikaring',
     amount: 1500,
@@ -17,6 +19,7 @@ export const APPLICATIONS = [
     id: 'app-0142',
     number: 'T-2026-0142',
     userId: 'mari',
+    applicant: APPLICANTS.kalamaja,
     serviceId: 'culturalEvent',
     title: 'Kalamaja suvefestival 2027',
     amount: 4500,
@@ -24,11 +27,24 @@ export const APPLICATIONS = [
     updatedAt: fromToday(-4, '09:05'),
     submittedAt: fromToday(-5, '14:21'),
     decisionExpectedAt: fromToday(37),
+    decision: {
+      id: 'decision-0142',
+      number: '1-3/2026/412',
+      signerId: 'kati',
+      status: 'pending',
+      outcome: 'approve-partially',
+      allocatedAmount: 4000,
+      reasoning: 'Turvatöötajate kulu vähendatakse 400 € võrra, sest osa turvalisusest tagab linna korrakaitse.',
+      processor: 'Jaan Tamm',
+      receivedAt: fromToday(-1, '10:00'),
+      document: { name: 'Otsus_T-2026-0142.pdf', size: 92_000 },
+    },
   },
   {
     id: 'app-0098',
     number: 'T-2026-0098',
     userId: 'mari',
+    applicant: APPLICANTS.kalamaja,
     serviceId: 'communityProject',
     title: 'Pelgulinna talgupäev',
     amount: 1200,
@@ -41,6 +57,7 @@ export const APPLICATIONS = [
     id: 'app-0087',
     number: 'T-2026-0087',
     userId: 'mari',
+    applicant: APPLICANTS.kalamaja,
     serviceId: 'publicEventPermit',
     title: 'Kalamaja tänavafestival',
     status: 'in-review',
@@ -51,6 +68,7 @@ export const APPLICATIONS = [
     id: 'app-0311',
     number: 'T-2025-0311',
     userId: 'mari',
+    applicant: APPLICANTS.kalamaja,
     serviceId: 'sportEvent',
     title: 'Kalamaja rannavolle',
     amount: 2000,
@@ -62,6 +80,7 @@ export const APPLICATIONS = [
     id: 'app-0199',
     number: 'T-2025-0199',
     userId: 'mari',
+    applicant: APPLICANTS.kalamaja,
     serviceId: 'communityProject',
     title: 'Kopli kevadlaat',
     amount: 3000,
@@ -69,4 +88,4 @@ export const APPLICATIONS = [
     updatedAt: fromToday(-608, '14:00'),
     submittedAt: fromToday(-626, '09:40'),
   },
-] satisfies Application[];
+] satisfies ApplicationRecord[];

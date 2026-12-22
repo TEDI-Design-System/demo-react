@@ -61,7 +61,9 @@ export type Deadline =
 export const getApplications = (userId: UserId, signal: AbortSignal): Promise<Application[]> =>
   respond(
     'applications',
-    store.applications.filter((application) => application.userId === userId),
+    store.applications.flatMap(({ applicant: _applicant, decision: _decision, ...application }) =>
+      application.userId === userId ? [{ ...application, userId }] : [],
+    ),
     signal,
   );
 
