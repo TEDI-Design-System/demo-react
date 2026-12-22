@@ -17,8 +17,6 @@ const selectOpen = (services: Service[]) =>
 export const DashboardNewApplication = () => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
-  const { statusWithDeadline } = useServiceAvailability();
-  const { data: services } = useSuspenseQuery({ ...dashboardQueries.services(), select: selectOpen });
 
   return (
     <DashboardSectionCard
@@ -27,17 +25,28 @@ export const DashboardNewApplication = () => {
       showAll={!isMobile}
       footerAction={isMobile ? t('toetused.allServices') : undefined}
     >
-      <div className={styles['dashboard-new-application']}>
-        {services.map((service) => (
-          <IconCardButton
-            key={service.id}
-            icon={service.icon}
-            title={t(`toetused.services.${service.id}.name`)}
-            description={statusWithDeadline(service)}
-            actionLabel={isMobile ? undefined : t('toetused.dashboard.newApplication.start')}
-          />
-        ))}
-      </div>
+      <NewApplicationList />
     </DashboardSectionCard>
+  );
+};
+
+const NewApplicationList = () => {
+  const { t } = useTranslation();
+  const isMobile = useIsMobile();
+  const { statusWithDeadline } = useServiceAvailability();
+  const { data: services } = useSuspenseQuery({ ...dashboardQueries.services(), select: selectOpen });
+
+  return (
+    <div className={styles['dashboard-new-application']}>
+      {services.map((service) => (
+        <IconCardButton
+          key={service.id}
+          icon={service.icon}
+          title={t(`toetused.services.${service.id}.name`)}
+          description={statusWithDeadline(service)}
+          actionLabel={isMobile ? undefined : t('toetused.dashboard.newApplication.start')}
+        />
+      ))}
+    </div>
   );
 };
