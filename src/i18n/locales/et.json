@@ -17,7 +17,8 @@
     "toetused": "Rakendus 1: Toetused"
   },
   "toetused": {
-    "title": "Toetuste iseteenindus",
+    "title": "Toetuste menetlus",
+    "applicantTitle": "Toetuste iseteenindus",
     "intro": "Näidisrakendus, mis on ehitatud TEDI disainisüsteemi komponentidest.",
     "organisation": "Näidisamet",
     "navigation": {

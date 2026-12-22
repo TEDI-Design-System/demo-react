@@ -17,7 +17,8 @@
     "toetused": "App 1: Grants"
   },
   "toetused": {
-    "title": "Grants self-service",
+    "title": "Grants processing",
+    "applicantTitle": "Grants self-service",
     "intro": "A demo application built with TEDI Design System components.",
     "organisation": "Demo Agency",
     "navigation": {
