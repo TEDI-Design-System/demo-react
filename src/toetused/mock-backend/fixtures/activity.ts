@@ -1,4 +1,4 @@
-import type { ActivityEvent } from '../../dashboard/dashboard-api';
+import type { ActivityEvent } from '../../dashboard/applicant/dashboard-api';
 import { fromToday } from './from-today';
 
 export const ACTIVITY = [

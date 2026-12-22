@@ -3,10 +3,10 @@ import { Button, Card, Heading, Icon, StatusBadge, Table, type TableProps, Text 
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../i18n/use-language';
-import { useIsMobile } from '../../app-shell/use-is-mobile';
-import { formatAmount, formatDate } from '../../format/format';
-import { useUserId } from '../../session/use-user-id';
+import { useLanguage } from '../../../../i18n/use-language';
+import { useIsMobile } from '../../../app-shell/use-is-mobile';
+import { formatAmount, formatDate } from '../../../format/format';
+import { useUserId } from '../../../session/use-user-id';
 import { isCompleted, isInReview, STATUS_COLORS } from '../application-status';
 import type { Application } from '../dashboard-api';
 import { DashboardCard } from '../dashboard-card';

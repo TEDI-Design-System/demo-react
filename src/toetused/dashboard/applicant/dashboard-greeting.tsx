@@ -2,8 +2,8 @@ import { Heading, Text } from '@tedi-design-system/react/tedi';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useUserId } from '../session/use-user-id';
-import { USERS } from '../session/users';
+import { useUserId } from '../../session/use-user-id';
+import { USERS } from '../../session/users';
 import styles from './dashboard-greeting.module.scss';
 
 interface DashboardGreetingProps {

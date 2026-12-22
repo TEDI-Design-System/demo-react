@@ -3,10 +3,10 @@ import { Button, ProgressBar, Separator, StatusBadge, Text } from '@tedi-design-
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../i18n/use-language';
-import { useIsMobile } from '../../app-shell/use-is-mobile';
-import { formatDate } from '../../format/format';
-import { useUserId } from '../../session/use-user-id';
+import { useLanguage } from '../../../../i18n/use-language';
+import { useIsMobile } from '../../../app-shell/use-is-mobile';
+import { formatDate } from '../../../format/format';
+import { useUserId } from '../../../session/use-user-id';
 import { STATUS_COLORS } from '../application-status';
 import { DashboardCard } from '../dashboard-card';
 import { dashboardQueries } from '../dashboard-queries';

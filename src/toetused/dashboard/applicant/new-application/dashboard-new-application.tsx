@@ -1,8 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
-import { useIsMobile } from '../../app-shell/use-is-mobile';
-import { IconCardButton } from '../../icon-card-button/icon-card-button';
+import { useIsMobile } from '../../../app-shell/use-is-mobile';
+import { IconCardButton } from '../../../icon-card-button/icon-card-button';
 import type { Service } from '../dashboard-api';
 import { dashboardQueries } from '../dashboard-queries';
 import { DashboardSectionCard } from '../dashboard-section-card';

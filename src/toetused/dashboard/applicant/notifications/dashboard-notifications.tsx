@@ -4,10 +4,10 @@ import dayjs from 'dayjs';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../i18n/use-language';
-import { useIsMobile } from '../../app-shell/use-is-mobile';
-import { formatDate } from '../../format/format';
-import { useUserId } from '../../session/use-user-id';
+import { useLanguage } from '../../../../i18n/use-language';
+import { useIsMobile } from '../../../app-shell/use-is-mobile';
+import { formatDate } from '../../../format/format';
+import { useUserId } from '../../../session/use-user-id';
 import type { UserNotification } from '../dashboard-api';
 import { dashboardQueries } from '../dashboard-queries';
 import { DashboardSectionCard } from '../dashboard-section-card';

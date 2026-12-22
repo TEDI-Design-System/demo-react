@@ -2,7 +2,7 @@ import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 import { CatchBoundary } from '@tanstack/react-router';
 import { type ReactNode, Suspense, useCallback } from 'react';
 
-import { RetryAlert } from './retry-alert';
+import { RetryAlert } from '../retry-alert';
 
 const getResetKey = () => 'section';
 

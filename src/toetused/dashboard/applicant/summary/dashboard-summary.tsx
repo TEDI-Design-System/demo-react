@@ -1,9 +1,9 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../i18n/use-language';
-import { useIsMobile } from '../../app-shell/use-is-mobile';
-import { useUserId } from '../../session/use-user-id';
+import { useLanguage } from '../../../../i18n/use-language';
+import { useIsMobile } from '../../../app-shell/use-is-mobile';
+import { useUserId } from '../../../session/use-user-id';
 import { isInReview } from '../application-status';
 import type { Application } from '../dashboard-api';
 import { dashboardQueries } from '../dashboard-queries';

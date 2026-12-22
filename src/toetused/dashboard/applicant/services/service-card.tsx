@@ -1,8 +1,8 @@
 import { Button, Card, HeadingWithIcon, Separator, StatusBadge, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../i18n/use-language';
-import { formatDate, formatTime } from '../../format/format';
+import { useLanguage } from '../../../../i18n/use-language';
+import { formatDate, formatTime } from '../../../format/format';
 import type { Service } from '../dashboard-api';
 import { AVAILABILITY_COLORS, useServiceAvailability } from './service-availability';
 import styles from './service-card.module.scss';

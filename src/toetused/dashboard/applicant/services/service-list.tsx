@@ -2,8 +2,8 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { Button, Col, Row } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { useIsMobile } from '../../app-shell/use-is-mobile';
-import { IconCardButton } from '../../icon-card-button/icon-card-button';
+import { useIsMobile } from '../../../app-shell/use-is-mobile';
+import { IconCardButton } from '../../../icon-card-button/icon-card-button';
 import { dashboardQueries } from '../dashboard-queries';
 import { useServiceAvailability } from './service-availability';
 import { ServiceCard } from './service-card';

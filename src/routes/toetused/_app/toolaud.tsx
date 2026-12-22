@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 
+import { ApplicantSkeleton } from '../../../toetused/dashboard/applicant/applicant-skeleton';
+import { dashboardQueries } from '../../../toetused/dashboard/applicant/dashboard-queries';
 import { Dashboard } from '../../../toetused/dashboard/dashboard';
 import { DashboardError } from '../../../toetused/dashboard/dashboard-error';
-import { dashboardQueries } from '../../../toetused/dashboard/dashboard-queries';
-import { DashboardSkeleton } from '../../../toetused/dashboard/dashboard-skeleton';
 import { USERS } from '../../../toetused/session/users';
 
 export const Route = createFileRoute('/toetused/_app/toolaud')({
@@ -16,7 +16,7 @@ export const Route = createFileRoute('/toetused/_app/toolaud')({
     void queryClient.query(dashboardQueries.services()).catch(() => undefined);
     await queryClient.query(dashboardQueries.applications(userId));
   },
-  pendingComponent: DashboardSkeleton,
+  pendingComponent: ApplicantSkeleton,
   errorComponent: DashboardError,
   component: Dashboard,
 });

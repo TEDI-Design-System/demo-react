@@ -1,7 +1,7 @@
 import { Col, Row, Skeleton } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { useIsMobile } from '../../app-shell/use-is-mobile';
+import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { MOBILE_SERVICE_COUNT, SERVICE_COLUMNS } from './service-list';
 import styles from './service-list-skeleton.module.scss';
 

@@ -1,7 +1,7 @@
 import { Card, EmptyState, Heading } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { useIsMobile } from '../app-shell/use-is-mobile';
+import { useIsMobile } from '../../app-shell/use-is-mobile';
 import { DashboardGreeting } from './dashboard-greeting';
 import styles from './dashboard-new-user.module.scss';
 import { DashboardSection } from './dashboard-section';

@@ -1,12 +1,12 @@
 import { Skeleton } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { useIsMobile } from '../app-shell/use-is-mobile';
+import { useIsMobile } from '../../app-shell/use-is-mobile';
+import styles from './applicant-skeleton.module.scss';
 import layout from './dashboard-layout.module.scss';
-import styles from './dashboard-skeleton.module.scss';
 import { useIsTwoColumn } from './use-is-two-column';
 
-export const DashboardSkeleton = () => {
+export const ApplicantSkeleton = () => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const isTwoColumn = useIsTwoColumn();
@@ -14,7 +14,7 @@ export const DashboardSkeleton = () => {
   return (
     <Skeleton label={t('toetused.dashboard.loading')} completedLabel={t('toetused.dashboard.loaded')}>
       <div className={layout['dashboard-layout']}>
-        <div className={styles['dashboard-skeleton__greeting']}>
+        <div className={styles['applicant-skeleton__greeting']}>
           <Skeleton.Block height="h1" width={40} />
           <Skeleton.Block width={80} />
         </div>

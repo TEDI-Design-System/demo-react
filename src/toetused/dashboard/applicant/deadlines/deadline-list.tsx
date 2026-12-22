@@ -1,8 +1,8 @@
 import { StatusBadge, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../i18n/use-language';
-import { formatDayMonth } from '../../format/format';
+import { useLanguage } from '../../../../i18n/use-language';
+import { formatDayMonth } from '../../../format/format';
 import type { Deadline } from '../dashboard-api';
 import styles from './deadline-list.module.scss';
 

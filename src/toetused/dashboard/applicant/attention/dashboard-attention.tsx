@@ -3,10 +3,10 @@ import { Alert, Button } from '@tedi-design-system/react/tedi';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../i18n/use-language';
-import { useIsMobile } from '../../app-shell/use-is-mobile';
-import { formatDate } from '../../format/format';
-import { useUserId } from '../../session/use-user-id';
+import { useLanguage } from '../../../../i18n/use-language';
+import { useIsMobile } from '../../../app-shell/use-is-mobile';
+import { formatDate } from '../../../format/format';
+import { useUserId } from '../../../session/use-user-id';
 import type { Application } from '../dashboard-api';
 import { DashboardCard } from '../dashboard-card';
 import { dashboardQueries } from '../dashboard-queries';

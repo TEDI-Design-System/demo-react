@@ -1,4 +1,4 @@
-import type { Application } from '../../dashboard/dashboard-api';
+import type { Application } from '../../dashboard/applicant/dashboard-api';
 import { fromToday } from './from-today';
 
 export const APPLICATIONS = [

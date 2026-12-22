@@ -1,5 +1,5 @@
-import { respond, store } from '../mock-backend/mock-backend';
-import type { UserId } from '../session/users';
+import { respond, store } from '../../mock-backend/mock-backend';
+import type { UserId } from '../../session/users';
 
 export interface Service {
   id: 'communityProject' | 'hobbyEducation' | 'culturalEvent' | 'sportEvent' | 'publicEventPermit' | 'excavationPermit';
