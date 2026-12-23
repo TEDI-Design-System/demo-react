@@ -12,6 +12,7 @@ import { DecisionCards } from './decision-cards';
 import { DECISION_STATUSES, isDecisionStatus, newestFirst } from './decision-status';
 import { DecisionTable } from './decision-table';
 import type { Decision } from './signer-api';
+import styles from './signer-decisions.module.scss';
 import { signerQueries } from './signer-queries';
 import { DEFAULT_TAB, type SignerSearch, validateSignerSearch } from './signer-search';
 
@@ -82,12 +83,13 @@ export const SignerDecisions = () => {
 
   return (
     <Tabs
+      className={layout['queue-layout__tabs']}
       value={tab}
       onChange={(next) => {
         if (isDecisionStatus(next)) updateSearch({ tab: next, page: undefined });
       }}
     >
-      <Tabs.List aria-label={t('toetused.signerDashboard.tabs.label')}>
+      <Tabs.List className={layout['queue-layout__tab-list']} aria-label={t('toetused.signerDashboard.tabs.label')}>
         {DECISION_STATUSES.map((status) => (
           <Tabs.Trigger key={status} id={status}>
             {t(`toetused.signerDashboard.${isMobile ? 'tabs.short' : 'tabs'}.${status}`, {
@@ -112,9 +114,10 @@ export const SignerDecisions = () => {
                   onChange={changeSearchText}
                 />
               </Col>
-              <Col lg={4} xxl={2}>
+              <Col lg={4} xxl="auto">
                 <Select
                   id="decision-processor"
+                  className={styles['signer-decisions__processor']}
                   label={t('toetused.signerDashboard.filter.processor')}
                   size="small"
                   options={processorOptions}

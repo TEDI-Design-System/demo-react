@@ -1,0 +1,9 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.signer-decisions {
+  &__processor {
+    @include breakpoints.media-breakpoint-up(xxl) {
+      width: 17.5rem;
+    }
+  }
+}

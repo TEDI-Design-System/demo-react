@@ -1,4 +1,7 @@
 .decision-table {
+  // TEDI's expanded row is darker than in Figma
+  --table-striped: var(--general-surface-secondary);
+
   &__selection {
     display: flex;
     flex-wrap: wrap;
