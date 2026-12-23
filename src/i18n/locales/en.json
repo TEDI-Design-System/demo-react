@@ -19,7 +19,6 @@
   "toetused": {
     "title": "Grants processing",
     "applicantTitle": "Grants self-service",
-    "intro": "A demo application built with TEDI Design System components.",
     "organisation": "Demo Agency",
     "navigation": {
       "label": "Main menu",
@@ -433,6 +432,138 @@
         "signed": "There are no signed decisions.",
         "returned": "There are no decisions sent back.",
         "filtered": "No decisions match your search and filter."
+      }
+    },
+    "processorDashboard": {
+      "title": "Dashboard",
+      "lead_zero": "Hello, {{firstName}}! You have no applications to process.",
+      "lead_one": "Hello, {{firstName}}! You are processing {{count}} application{{urgent}}.",
+      "lead_other": "Hello, {{firstName}}! You are processing {{count}} applications{{urgent}}.",
+      "leadUrgent": ", {{total}} of them due within the next 7 days",
+      "summary": {
+        "new_one": "new application",
+        "new_other": "new applications",
+        "newBadge": "New",
+        "mine": "in progress",
+        "infoRequested": "waiting for information",
+        "infoRequestedBadge": "Pending",
+        "urgent": "due within 7 days",
+        "urgentBadge": "Urgent"
+      },
+      "tabs": {
+        "label": "Applications",
+        "mine": "Assigned to me ({{total}})",
+        "unassigned": "Unassigned ({{total}})",
+        "all": "All ({{total}})",
+        "completed": "Completed ({{total}})"
+      },
+      "filter": {
+        "search": "Search by applicant or number",
+        "service": "Grant round",
+        "status": "Status",
+        "amount": "Amount",
+        "urgent": "Due soon"
+      },
+      "amounts": {
+        "up-to-1000": "up to €1000",
+        "1001-3000": "€1001–3000",
+        "3001-5000": "€3001–5000",
+        "over-5000": "over €5000"
+      },
+      "selection": {
+        "count_one": "{{count}} application selected",
+        "count_other": "{{count}} applications selected",
+        "assign": "Assign to a processor",
+        "exportCsv": "Export CSV",
+        "row": "Select application {{number}}, {{applicant}}"
+      },
+      "fields": {
+        "number": "No.",
+        "applicantAndProject": "Applicant and project",
+        "amount": "Amount",
+        "submitted": "Submitted",
+        "deadline": "Deadline",
+        "status": "Status",
+        "action": "Action",
+        "conversation": "Conversation",
+        "menu": "More actions",
+        "representative": "Main representative",
+        "project": "Project",
+        "eventDates": "Event dates",
+        "requestedAmount": "Requested amount",
+        "processor": "Processor",
+        "processingDeadline": "Processing deadline",
+        "assessment": "Assessment",
+        "infoRequests": "Information requests",
+        "lastActivity": "Last activity"
+      },
+      "status": {
+        "new": "New",
+        "in-progress": "In progress",
+        "info-requested": "Information requested",
+        "signing": "Being signed",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "urgent": {
+        "badge": "Deadline approaching",
+        "title_zero": "Deadline is today",
+        "title_one": "Deadline in {{count}} day",
+        "title_other": "Deadline in {{count}} days",
+        "text": "The decision must be made by {{date}}. If needed, ask the grant round manager to extend the deadline."
+      },
+      "actions": {
+        "take": "Start processing",
+        "process": "Process",
+        "open": "Open",
+        "openConversation": "Open conversation, {{number}}"
+      },
+      "menu": {
+        "label": "More actions, {{number}}",
+        "reassign": "Reassign",
+        "requestInfo": "Request information",
+        "addNote": "Add note",
+        "exportPdf": "Export PDF"
+      },
+      "details": {
+        "processorAssigned": "{{name}} (assigned {{date}})",
+        "unassigned": "Unassigned",
+        "deadline_zero": "{{date}}, last day",
+        "deadline_one": "{{date}}, {{count}} day left",
+        "deadline_other": "{{date}}, {{count}} days left",
+        "assessment_one": "{{count}} of {{total}} assessors has assessed, average {{average}} / 10",
+        "assessment_other": "{{count}} of {{total}} assessors have assessed, average {{average}} / 10",
+        "notAssessed": "Not assessed yet",
+        "infoRequests_zero": "None",
+        "infoRequests_one": "{{count}} request",
+        "infoRequests_other": "{{count}} requests",
+        "progress": "Processing progress",
+        "stage": "Processing: stage {{stage}} of {{total}} – {{name}}"
+      },
+      "stages": {
+        "new": "eligibility check",
+        "in-progress": "content assessment",
+        "info-requested": "content assessment",
+        "signing": "signing",
+        "approved": "decision",
+        "rejected": "decision"
+      },
+      "activity": {
+        "submitted": "{{date}} – {{actor}} submitted the application",
+        "assigned": "{{date}} – {{actor}} was assigned as processor",
+        "assessed": "{{date}} – {{actor}} added an assessment",
+        "info-requested": "{{date}} – {{actor}} requested information",
+        "info-answered": "{{date}} – {{actor}} answered the information request",
+        "decision-sent": "{{date}} – {{actor}} sent the decision for signing",
+        "decision-returned": "{{date}} – {{actor}} sent the decision back",
+        "decision-signed": "{{date}} – {{actor}} signed the decision"
+      },
+      "empty": {
+        "mine": "You have no applications to process.",
+        "unassigned": "There are no unassigned applications.",
+        "all": "There are no applications.",
+        "completed": "There are no completed applications.",
+        "filtered": "No applications match your search and filters."
       }
     },
     "footer": {

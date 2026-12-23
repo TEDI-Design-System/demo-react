@@ -28,6 +28,24 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
+
+    &--four-columns {
+      @include breakpoints.media-breakpoint-up(xl) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  }
+
+  &__tabs {
+    @include breakpoints.media-breakpoint-up(lg) {
+      --tab-background: var(--general-surface-tertiary);
+    }
+  }
+
+  &__tab-list {
+    @include breakpoints.media-breakpoint-up(lg) {
+      --body-regular-size: var(--body-small-regular-size);
+    }
   }
 
   &__panel {
@@ -36,5 +54,24 @@
     gap: var(--layout-grid-gutters-16);
     padding: var(--card-padding-md-default);
     border-radius: 0 0 var(--card-radius-rounded) var(--card-radius-rounded);
+
+    &--dense {
+      gap: var(--layout-grid-gutters-12);
+    }
+  }
+
+  // With these two, the widths add up to Figma's 1552px, so the table does not rescale the other columns
+  &__select-column {
+    width: var(--tedi-dimensions-19);
+  }
+
+  &__expand-column {
+    width: var(--tedi-dimensions-21);
+  }
+
+  &__pagination {
+    --pagination-padding-x: 0;
+
+    margin-top: var(--layout-grid-gutters-16);
   }
 }

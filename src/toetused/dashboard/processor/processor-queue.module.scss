@@ -1,0 +1,22 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.processor-queue {
+  &__search {
+    max-width: 27.5rem;
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--layout-grid-gutters-12);
+    align-items: center;
+  }
+
+  // TEDI's filter has no small text size
+  &__filter {
+    @include breakpoints.media-breakpoint-up(lg) {
+      --body-regular-size: var(--body-small-regular-size);
+      --body-regular-line-height: var(--body-small-regular-line-height);
+    }
+  }
+}

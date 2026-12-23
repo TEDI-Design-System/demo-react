@@ -4,6 +4,7 @@ import { dashboardQueries } from '../../../toetused/dashboard/applicant/dashboar
 import { Dashboard } from '../../../toetused/dashboard/dashboard';
 import { DashboardError } from '../../../toetused/dashboard/dashboard-error';
 import { DashboardSkeleton } from '../../../toetused/dashboard/dashboard-skeleton';
+import { processorQueries } from '../../../toetused/dashboard/processor/processor-queries';
 import { signerQueries } from '../../../toetused/dashboard/signer/signer-queries';
 import { USERS } from '../../../toetused/session/users';
 
@@ -12,6 +13,7 @@ export const Route = createFileRoute('/toetused/_app/toolaud')({
   loader: async ({ context: { userId, queryClient } }) => {
     const { roleId } = USERS[userId];
 
+    if (roleId === 'processor') await queryClient.query(processorQueries.queue(userId));
     if (roleId === 'signer') await queryClient.query(signerQueries.decisions(userId));
     if (roleId !== 'applicant') return;
 
