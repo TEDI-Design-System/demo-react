@@ -10,4 +10,16 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 26.25rem);
     gap: var(--layout-grid-gutters-48);
   }
+
+  // TEDI's attachment name has no small text size
+  &__attachment {
+    min-height: var(--tedi-dimensions-16);
+    font-size: var(--body-small-regular-size);
+    line-height: var(--body-small-regular-line-height);
+
+    // TEDI keeps a small action button at the top
+    [data-name='attachment-actions'] {
+      align-self: center;
+    }
+  }
 }

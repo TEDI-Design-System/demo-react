@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '../../app-shell/use-is-mobile';
 import { useUserId } from '../../session/use-user-id';
 import { USERS } from '../../session/users';
+import layout from '../queue-layout.module.scss';
 import type { Decision } from './signer-api';
 import { SignerDecisions } from './signer-decisions';
-import layout from './signer-layout.module.scss';
 import { signerQueries } from './signer-queries';
 import { SignerSummary } from './signer-summary';
 
@@ -21,8 +21,8 @@ export const SignerDashboard = () => {
   const [firstName] = USERS[userId].name.split(' ');
 
   return (
-    <div className={layout['signer-layout']}>
-      <div className={layout['signer-layout__heading']}>
+    <div className={layout['queue-layout']}>
+      <div className={layout['queue-layout__heading']}>
         <Heading element="h1">{t('toetused.signerDashboard.title')}</Heading>
         <Text color="secondary" lg={{ modifiers: 'small' }}>
           {isMobile

@@ -19,7 +19,6 @@
   "toetused": {
     "title": "Toetuste menetlus",
     "applicantTitle": "Toetuste iseteenindus",
-    "intro": "Näidisrakendus, mis on ehitatud TEDI disainisüsteemi komponentidest.",
     "organisation": "Näidisamet",
     "navigation": {
       "label": "Põhimenüü",
@@ -433,6 +432,156 @@
         "signed": "Allkirjastatud otsuseid ei ole.",
         "returned": "Tagasi saadetud otsuseid ei ole.",
         "filtered": "Otsingule ja filtrile vastavaid otsuseid ei leitud."
+      }
+    },
+    "processorDashboard": {
+      "title": "Töölaud",
+      "lead_zero": "Tere, {{firstName}}! Sinu menetluses ei ole ühtegi taotlust.",
+      "lead_one": "Tere, {{firstName}}! Sinu menetluses on {{count}} taotlus{{urgent}}.",
+      "lead_other": "Tere, {{firstName}}! Sinu menetluses on {{count}} taotlust{{urgent}}.",
+      "leadUrgent": ", neist {{total}} tähtajaga lähima 7 päeva jooksul",
+      "leadShort_zero": "Sinu menetluses ei ole taotlusi",
+      "leadShort_one": "{{count}} taotlus sinu menetluses",
+      "leadShort_other": "{{count}} taotlust sinu menetluses",
+      "summary": {
+        "new_one": "uus taotlus",
+        "new_other": "uut taotlust",
+        "newBadge": "Uus",
+        "mine": "menetluses",
+        "infoRequested": "ootab lisainfot",
+        "infoRequestedBadge": "Ootel",
+        "urgent": "tähtaeg 7 päeva jooksul",
+        "urgentBadge": "Kiire",
+        "short": {
+          "new_one": "uus",
+          "new_other": "uut",
+          "urgent": "kiire tähtaeg"
+        }
+      },
+      "tabs": {
+        "label": "Taotlused",
+        "mine": "Minule määratud ({{total}})",
+        "unassigned": "Määramata ({{total}})",
+        "all": "Kõik ({{total}})",
+        "completed": "Lõpetatud ({{total}})",
+        "short": {
+          "mine": "Minule ({{total}})",
+          "unassigned": "Uued ({{total}})",
+          "all": "Kõik ({{total}})",
+          "completed": "Lõpetatud ({{total}})"
+        }
+      },
+      "filter": {
+        "search": "Otsi taotlejat või numbrit",
+        "service": "Taotlusvoor",
+        "status": "Staatus",
+        "amount": "Summa",
+        "urgent": "Kiire tähtaeg",
+        "short": {
+          "search": "Otsi taotlust",
+          "urgent": "Kiire"
+        }
+      },
+      "amounts": {
+        "up-to-1000": "kuni 1000 €",
+        "1001-3000": "1001–3000 €",
+        "3001-5000": "3001–5000 €",
+        "over-5000": "üle 5000 €"
+      },
+      "selection": {
+        "count_one": "Valitud {{count}} taotlus",
+        "count_other": "Valitud {{count}} taotlust",
+        "assign": "Määra menetlejale",
+        "exportCsv": "Ekspordi CSV",
+        "row": "Vali taotlus {{number}}, {{applicant}}"
+      },
+      "fields": {
+        "number": "Nr",
+        "applicantAndProject": "Taotleja ja projekt",
+        "amount": "Summa",
+        "submitted": "Esitatud",
+        "deadline": "Tähtaeg",
+        "status": "Staatus",
+        "action": "Tegevus",
+        "conversation": "Vestlus",
+        "menu": "Rohkem tegevusi",
+        "representative": "Peamine esindaja",
+        "project": "Projekt",
+        "eventDates": "Toimumisaeg",
+        "requestedAmount": "Taotletav summa",
+        "processor": "Menetleja",
+        "processingDeadline": "Menetluse tähtaeg",
+        "assessment": "Hindamine",
+        "infoRequests": "Lisainfo päringud",
+        "lastActivity": "Viimane tegevus"
+      },
+      "status": {
+        "new": "Uus",
+        "in-progress": "Menetluses",
+        "info-requested": "Lisainfo ootel",
+        "signing": "Allkirjastamisel",
+        "approved": "Rahuldatud",
+        "rejected": "Rahuldamata"
+      },
+      "urgent": {
+        "badge": "Tähtaeg läheneb",
+        "title_zero": "Tähtaeg on täna",
+        "title_one": "Tähtaeg {{count}} päeva pärast",
+        "title_other": "Tähtaeg {{count}} päeva pärast",
+        "text": "Otsus tuleb teha hiljemalt {{date}}. Vajadusel pikenda tähtaega taotlusvooru juhi kaudu."
+      },
+      "actions": {
+        "take": "Võta menetlusse",
+        "process": "Menetle",
+        "open": "Ava",
+        "openConversation": "Ava vestlus, {{number}}"
+      },
+      "menu": {
+        "label": "Rohkem tegevusi, {{number}}",
+        "reassign": "Määra teisele",
+        "requestInfo": "Küsi lisainfot",
+        "addNote": "Lisa märkus",
+        "exportPdf": "Ekspordi PDF"
+      },
+      "details": {
+        "processorAssigned": "{{name}} (määratud {{date}})",
+        "unassigned": "Määramata",
+        "deadline_zero": "{{date}}, viimane päev",
+        "deadline_one": "{{date}}, jäänud {{count}} päev",
+        "deadline_other": "{{date}}, jäänud {{count}} päeva",
+        "assessment_one": "{{count}} hindaja {{total}}-st on hinnanud, keskmine {{average}} / 10",
+        "assessment_other": "{{count}} hindajat {{total}}-st on hinnanud, keskmine {{average}} / 10",
+        "notAssessed": "Ei ole veel hinnatud",
+        "infoRequests_zero": "Puuduvad",
+        "infoRequests_one": "{{count}} päring",
+        "infoRequests_other": "{{count}} päringut",
+        "progress": "Menetluse edenemine",
+        "stage": "Menetlus: {{stage}}. etapp {{total}}-st – {{name}}"
+      },
+      "stages": {
+        "new": "nõuete kontroll",
+        "in-progress": "sisuline hindamine",
+        "info-requested": "sisuline hindamine",
+        "signing": "allkirjastamine",
+        "approved": "otsus",
+        "rejected": "otsus"
+      },
+      "activity": {
+        "submitted": "{{date}} – {{actor}} esitas taotluse",
+        "assigned": "{{date}} – {{actor}} määrati menetlejaks",
+        "assessed": "{{date}} – {{actor}} lisas hindamise",
+        "info-requested": "{{date}} – {{actor}} küsis lisainfot",
+        "info-answered": "{{date}} – {{actor}} vastas lisainfo küsimusele",
+        "decision-sent": "{{date}} – {{actor}} saatis otsuse allkirjastamisele",
+        "decision-returned": "{{date}} – {{actor}} saatis otsuse tagasi",
+        "decision-signed": "{{date}} – {{actor}} allkirjastas otsuse"
+      },
+      "empty": {
+        "mine": "Sinu menetluses ei ole ühtegi taotlust.",
+        "unassigned": "Määramata taotlusi ei ole.",
+        "all": "Taotlusi ei ole.",
+        "completed": "Lõpetatud taotlusi ei ole.",
+        "filtered": "Otsingule ja filtritele vastavaid taotlusi ei leitud."
       }
     },
     "footer": {

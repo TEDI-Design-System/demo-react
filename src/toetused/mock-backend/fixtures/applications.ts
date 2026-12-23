@@ -1,6 +1,8 @@
+import { USERS } from '../../session/users';
 import type { ApplicationRecord } from '../application-record';
 import { APPLICANTS } from './applicants';
 import { fromToday } from './from-today';
+import { PROCESSORS } from './processing';
 
 export const APPLICATIONS = [
   {
@@ -27,6 +29,18 @@ export const APPLICATIONS = [
     updatedAt: fromToday(-4, '09:05'),
     submittedAt: fromToday(-5, '14:21'),
     decisionExpectedAt: fromToday(37),
+    processing: {
+      status: 'in-progress',
+      deadline: fromToday(37),
+      processor: { ...PROCESSORS.kaarel, assignedAt: fromToday(-4, '09:05') },
+      projectCost: 5700,
+      eventStart: fromToday(209),
+      eventEnd: fromToday(211),
+      assessment: { assessed: 2, total: 3, average: 8.5 },
+      infoRequestCount: 0,
+      lastActivity: { type: 'assessed', occurredAt: fromToday(-1, '09:30'), actor: PROCESSORS.jaan.name },
+      hasConversation: true,
+    },
     decision: {
       id: 'decision-0142',
       number: '1-3/2026/412',
@@ -35,7 +49,6 @@ export const APPLICATIONS = [
       outcome: 'approve-partially',
       allocatedAmount: 4000,
       reasoning: 'Turvatöötajate kulu vähendatakse 400 € võrra, sest osa turvalisusest tagab linna korrakaitse.',
-      processor: 'Jaan Tamm',
       receivedAt: fromToday(-1, '10:00'),
       document: { name: 'Otsus_T-2026-0142.pdf', size: 92_000 },
     },
@@ -51,7 +64,19 @@ export const APPLICATIONS = [
     status: 'info-requested',
     updatedAt: fromToday(-1, '10:12'),
     submittedAt: fromToday(-47, '11:30'),
-    infoRequest: { deadline: fromToday(1), askedBy: 'Jaan Tamm' },
+    infoRequest: { deadline: fromToday(1), askedBy: PROCESSORS.kaarel.name },
+    processing: {
+      status: 'info-requested',
+      deadline: fromToday(10),
+      processor: { ...PROCESSORS.kaarel, assignedAt: fromToday(-45, '09:30') },
+      projectCost: 1600,
+      eventStart: fromToday(150),
+      eventEnd: fromToday(150),
+      assessment: { assessed: 1, total: 3, average: 7.5 },
+      infoRequestCount: 1,
+      lastActivity: { type: 'info-answered', occurredAt: fromToday(-1, '10:12'), actor: USERS.mari.name },
+      hasConversation: true,
+    },
   },
   {
     id: 'app-0087',

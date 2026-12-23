@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../../i18n/use-language';
 import { formatAmount } from '../../format/format';
-import styles from './decision-cards.module.scss';
+import { PAGE_SIZES } from '../page-search';
+import layout from '../queue-layout.module.scss';
 import { STATUS_COLORS } from './decision-status';
 import type { Decision, DecisionStatus } from './signer-api';
-import { PAGE_SIZES } from './signer-search';
 
 interface DecisionCardsProps {
   decisions: Decision[];
@@ -35,7 +35,7 @@ export const DecisionCards = ({
 
   return (
     <>
-      <ul className={styles['decision-cards']}>
+      <ul className={layout['queue-layout__cards']}>
         {decisions.slice(start, start + pageSize).map((decision, index) => (
           <li key={decision.id}>
             <DecisionCard decision={decision} defaultOpen={index === 0} />
