@@ -1,12 +1,14 @@
 import { Skeleton } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
+import { useIsMobile } from '../../app-shell/use-is-mobile';
 import layout from '../queue-layout.module.scss';
 
 const CARD_COUNT = 4;
 
 export const ProcessorSkeleton = () => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
 
   return (
     <Skeleton label={t('toetused.dashboard.loading')} completedLabel={t('toetused.dashboard.loaded')}>
@@ -20,7 +22,7 @@ export const ProcessorSkeleton = () => {
             <Skeleton.Block key={index} height={68} />
           ))}
         </div>
-        <Skeleton.Block height={800} />
+        <Skeleton.Block height={isMobile ? 1650 : 800} />
       </div>
     </Skeleton>
   );

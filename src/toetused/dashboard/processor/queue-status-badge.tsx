@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../i18n/use-language';
 import { formatDate } from '../../format/format';
 import type { QueueApplication } from './processor-api';
-import { daysLeft, isUrgent, STATUS_COLORS } from './queue-status';
+import { daysLeft, hasDeadlineBadge, STATUS_COLORS, statusLabelKey } from './queue-status';
 import styles from './queue-status-badge.module.scss';
 
 interface QueueStatusBadgeProps {
@@ -15,16 +15,17 @@ export const QueueStatusBadge = ({ application }: Readonly<QueueStatusBadgeProps
   const { t } = useTranslation();
   const { language } = useLanguage();
   const { status, deadline } = application;
+  const label = t(statusLabelKey(application));
 
-  if (status !== 'in-progress' || !isUrgent(application)) {
-    return <StatusBadge color={STATUS_COLORS[status]}>{t(`toetused.processorDashboard.status.${status}`)}</StatusBadge>;
+  if (!hasDeadlineBadge(application)) {
+    return <StatusBadge color={STATUS_COLORS[status]}>{label}</StatusBadge>;
   }
 
   return (
     <Popover>
       <Popover.Trigger>
         <StatusBadge color="danger" role="button" className={styles['queue-status-badge']}>
-          {t('toetused.processorDashboard.urgent.badge')}
+          {label}
         </StatusBadge>
       </Popover.Trigger>
       <Popover.Content

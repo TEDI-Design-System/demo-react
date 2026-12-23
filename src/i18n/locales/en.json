@@ -440,6 +440,9 @@
       "lead_one": "Hello, {{firstName}}! You are processing {{count}} application{{urgent}}.",
       "lead_other": "Hello, {{firstName}}! You are processing {{count}} applications{{urgent}}.",
       "leadUrgent": ", {{total}} of them due within the next 7 days",
+      "leadShort_zero": "No applications to process",
+      "leadShort_one": "{{count}} application to process",
+      "leadShort_other": "{{count}} applications to process",
       "summary": {
         "new_one": "new application",
         "new_other": "new applications",
@@ -448,21 +451,36 @@
         "infoRequested": "waiting for information",
         "infoRequestedBadge": "Pending",
         "urgent": "due within 7 days",
-        "urgentBadge": "Urgent"
+        "urgentBadge": "Urgent",
+        "short": {
+          "new_one": "new",
+          "new_other": "new",
+          "urgent": "due soon"
+        }
       },
       "tabs": {
         "label": "Applications",
         "mine": "Assigned to me ({{total}})",
         "unassigned": "Unassigned ({{total}})",
         "all": "All ({{total}})",
-        "completed": "Completed ({{total}})"
+        "completed": "Completed ({{total}})",
+        "short": {
+          "mine": "Mine ({{total}})",
+          "unassigned": "New ({{total}})",
+          "all": "All ({{total}})",
+          "completed": "Completed ({{total}})"
+        }
       },
       "filter": {
         "search": "Search by applicant or number",
         "service": "Grant round",
         "status": "Status",
         "amount": "Amount",
-        "urgent": "Due soon"
+        "urgent": "Due soon",
+        "short": {
+          "search": "Search applications",
+          "urgent": "Urgent"
+        }
       },
       "amounts": {
         "up-to-1000": "up to €1000",

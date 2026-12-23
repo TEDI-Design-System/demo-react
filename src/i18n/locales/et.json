@@ -440,6 +440,9 @@
       "lead_one": "Tere, {{firstName}}! Sinu menetluses on {{count}} taotlus{{urgent}}.",
       "lead_other": "Tere, {{firstName}}! Sinu menetluses on {{count}} taotlust{{urgent}}.",
       "leadUrgent": ", neist {{total}} tähtajaga lähima 7 päeva jooksul",
+      "leadShort_zero": "Sinu menetluses ei ole taotlusi",
+      "leadShort_one": "{{count}} taotlus sinu menetluses",
+      "leadShort_other": "{{count}} taotlust sinu menetluses",
       "summary": {
         "new_one": "uus taotlus",
         "new_other": "uut taotlust",
@@ -448,21 +451,36 @@
         "infoRequested": "ootab lisainfot",
         "infoRequestedBadge": "Ootel",
         "urgent": "tähtaeg 7 päeva jooksul",
-        "urgentBadge": "Kiire"
+        "urgentBadge": "Kiire",
+        "short": {
+          "new_one": "uus",
+          "new_other": "uut",
+          "urgent": "kiire tähtaeg"
+        }
       },
       "tabs": {
         "label": "Taotlused",
         "mine": "Minule määratud ({{total}})",
         "unassigned": "Määramata ({{total}})",
         "all": "Kõik ({{total}})",
-        "completed": "Lõpetatud ({{total}})"
+        "completed": "Lõpetatud ({{total}})",
+        "short": {
+          "mine": "Minule ({{total}})",
+          "unassigned": "Uued ({{total}})",
+          "all": "Kõik ({{total}})",
+          "completed": "Lõpetatud ({{total}})"
+        }
       },
       "filter": {
         "search": "Otsi taotlejat või numbrit",
         "service": "Taotlusvoor",
         "status": "Staatus",
         "amount": "Summa",
-        "urgent": "Kiire tähtaeg"
+        "urgent": "Kiire tähtaeg",
+        "short": {
+          "search": "Otsi taotlust",
+          "urgent": "Kiire"
+        }
       },
       "amounts": {
         "up-to-1000": "kuni 1000 €",

@@ -2,6 +2,7 @@ import { useSuspenseQuery } from '@tanstack/react-query';
 import { Heading, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
+import { useIsMobile } from '../../app-shell/use-is-mobile';
 import { useUserId } from '../../session/use-user-id';
 import { USERS } from '../../session/users';
 import layout from '../queue-layout.module.scss';
@@ -12,6 +13,7 @@ import { summarizeQueue } from './queue-status';
 
 export const ProcessorDashboard = () => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
   const userId = useUserId();
   const { data: queue } = useSuspenseQuery(processorQueries.queue(userId));
   const summary = summarizeQueue(queue, userId);
@@ -23,7 +25,9 @@ export const ProcessorDashboard = () => {
       <div className={layout['queue-layout__heading']}>
         <Heading element="h1">{t('toetused.processorDashboard.title')}</Heading>
         <Text color="secondary" lg={{ modifiers: 'small' }}>
-          {t('toetused.processorDashboard.lead', { count: summary.mine, firstName, urgent })}
+          {isMobile
+            ? t('toetused.processorDashboard.leadShort', { count: summary.mine })
+            : t('toetused.processorDashboard.lead', { count: summary.mine, firstName, urgent })}
         </Text>
       </div>
       <ProcessorSummary {...summary} />

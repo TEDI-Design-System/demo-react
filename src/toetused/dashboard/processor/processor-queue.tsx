@@ -4,12 +4,14 @@ import { Filter, Search, Tabs } from '@tedi-design-system/react/tedi';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useIsMobile } from '../../app-shell/use-is-mobile';
 import { useUserId } from '../../session/use-user-id';
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from '../page-search';
 import layout from '../queue-layout.module.scss';
 import { processorQueries } from './processor-queries';
 import styles from './processor-queue.module.scss';
 import { DEFAULT_TAB, validateProcessorSearch } from './processor-search';
+import { QueueCards } from './queue-cards';
 import { AMOUNT_RANGES, isEmptyFilter, matchesFilter, type QueueFilter } from './queue-filter';
 import { isInTab, isQueueTab, newestFirst, PROCESSING_STATUSES, QUEUE_TABS } from './queue-status';
 import { QueueTable } from './queue-table';
@@ -18,6 +20,7 @@ const route = getRouteApi('/toetused/_app/toolaud');
 
 export const ProcessorQueue = () => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
   const userId = useUserId();
   const { data: queue } = useSuspenseQuery(processorQueries.queue(userId));
   const search = route.useSearch({ select: validateProcessorSearch });
@@ -35,9 +38,10 @@ export const ProcessorQueue = () => {
 
   const filter: QueueFilter = {
     query: searchText.trim().toLowerCase(),
-    services: services.map(({ value }) => value).filter((id) => search.service?.includes(id)),
+    // Mobile has no service and amount filters, so values in the URL could not be seen or cleared there
+    services: isMobile ? [] : services.map(({ value }) => value).filter((id) => search.service?.includes(id)),
     statuses: search.status ?? [],
-    amounts: search.amount ?? [],
+    amounts: isMobile ? [] : (search.amount ?? []),
     urgent: search.urgent ?? false,
   };
 
@@ -61,6 +65,16 @@ export const ProcessorQueue = () => {
     if (search.page) updateSearch({ page: undefined });
   };
 
+  const list = {
+    applications: shown,
+    tab,
+    isFiltered: !isEmptyFilter(filter),
+    page,
+    pageSize,
+    onPageChange: (next: number) => updateSearch({ page: next }),
+    onPageSizeChange: (next: number) => updateSearch({ pageSize: next, page: undefined }),
+  };
+
   return (
     <Tabs
       className={layout['queue-layout__tabs']}
@@ -72,7 +86,7 @@ export const ProcessorQueue = () => {
       <Tabs.List className={layout['queue-layout__tab-list']} aria-label={t('toetused.processorDashboard.tabs.label')}>
         {QUEUE_TABS.map((id) => (
           <Tabs.Trigger key={id} id={id}>
-            {t(`toetused.processorDashboard.tabs.${id}`, {
+            {t(`toetused.processorDashboard.${isMobile ? 'tabs.short' : 'tabs'}.${id}`, {
               total: queue.filter((application) => isInTab(application, id, userId)).length,
             })}
           </Tabs.Trigger>
@@ -82,26 +96,30 @@ export const ProcessorQueue = () => {
         <div className={styles['processor-queue__search']}>
           <Search
             id="queue-search"
-            label={t('toetused.processorDashboard.filter.search')}
-            size="small"
+            label={t(`toetused.processorDashboard.${isMobile ? 'filter.short' : 'filter'}.search`)}
+            lg={{ size: 'small' }}
             value={searchText}
             onChange={changeSearchText}
           />
         </div>
         <div className={styles['processor-queue__filters']}>
+          {!isMobile && (
+            <Filter
+              className={styles['processor-queue__filter']}
+              variant="secondary"
+              text={t('toetused.processorDashboard.filter.service')}
+              multiselect
+              showClear
+              options={services}
+              selectedValues={filter.services}
+              onSelectedValuesChange={(service) => updateSearch({ service, page: undefined })}
+            />
+          )}
           <Filter
             className={styles['processor-queue__filter']}
             variant="secondary"
-            text={t('toetused.processorDashboard.filter.service')}
-            multiselect
-            showClear
-            options={services}
-            selectedValues={filter.services}
-            onSelectedValuesChange={(service) => updateSearch({ service, page: undefined })}
-          />
-          <Filter
-            className={styles['processor-queue__filter']}
-            variant="secondary"
+            size="large"
+            lg={{ size: 'default' }}
             text={t('toetused.processorDashboard.filter.status')}
             multiselect
             showClear
@@ -112,38 +130,33 @@ export const ProcessorQueue = () => {
             selectedValues={filter.statuses}
             onSelectedValuesChange={(status) => updateSearch({ status, page: undefined })}
           />
+          {!isMobile && (
+            <Filter
+              className={styles['processor-queue__filter']}
+              variant="secondary"
+              text={t('toetused.processorDashboard.filter.amount')}
+              multiselect
+              showClear
+              options={AMOUNT_RANGES.map((range) => ({
+                value: range,
+                label: t(`toetused.processorDashboard.amounts.${range}`),
+              }))}
+              selectedValues={filter.amounts}
+              onSelectedValuesChange={(amount) => updateSearch({ amount, page: undefined })}
+            />
+          )}
           <Filter
             className={styles['processor-queue__filter']}
             variant="secondary"
-            text={t('toetused.processorDashboard.filter.amount')}
-            multiselect
-            showClear
-            options={AMOUNT_RANGES.map((range) => ({
-              value: range,
-              label: t(`toetused.processorDashboard.amounts.${range}`),
-            }))}
-            selectedValues={filter.amounts}
-            onSelectedValuesChange={(amount) => updateSearch({ amount, page: undefined })}
-          />
-          <Filter
-            className={styles['processor-queue__filter']}
-            variant="secondary"
-            text={t('toetused.processorDashboard.filter.urgent')}
+            size="large"
+            lg={{ size: 'default' }}
+            text={t(`toetused.processorDashboard.${isMobile ? 'filter.short' : 'filter'}.urgent`)}
             selected={filter.urgent}
             onSelectedChange={(urgent) => updateSearch({ urgent, page: undefined })}
           />
         </div>
         {/* The key resets the tab's own state (selected and open rows) */}
-        <QueueTable
-          key={tab}
-          applications={shown}
-          tab={tab}
-          isFiltered={!isEmptyFilter(filter)}
-          page={page}
-          pageSize={pageSize}
-          onPageChange={(next) => updateSearch({ page: next })}
-          onPageSizeChange={(next) => updateSearch({ pageSize: next, page: undefined })}
-        />
+        {isMobile ? <QueueCards key={tab} {...list} /> : <QueueTable key={tab} {...list} />}
       </Tabs.Content>
     </Tabs>
   );

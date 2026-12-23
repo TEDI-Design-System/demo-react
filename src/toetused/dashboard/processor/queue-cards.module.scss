@@ -1,0 +1,9 @@
+.queue-cards {
+  &__actions {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--layout-grid-gutters-08);
+    justify-content: center;
+  }
+}

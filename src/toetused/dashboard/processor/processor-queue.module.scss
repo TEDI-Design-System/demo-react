@@ -8,8 +8,12 @@
   &__filters {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--layout-grid-gutters-12);
+    gap: var(--layout-grid-gutters-08);
     align-items: center;
+
+    @include breakpoints.media-breakpoint-up(lg) {
+      gap: var(--layout-grid-gutters-12);
+    }
   }
 
   // TEDI's filter has no small text size

@@ -56,8 +56,19 @@
     border-radius: 0 0 var(--card-radius-rounded) var(--card-radius-rounded);
 
     &--dense {
-      gap: var(--layout-grid-gutters-12);
+      @include breakpoints.media-breakpoint-up(lg) {
+        gap: var(--layout-grid-gutters-12);
+      }
     }
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+    padding: 0;
+    margin: 0;
+    list-style: none;
   }
 
   // With these two, the widths add up to Figma's 1552px, so the table does not rescale the other columns
