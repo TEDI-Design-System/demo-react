@@ -69,9 +69,9 @@ export const QueueDetails = ({ application }: Readonly<QueueDetailsProps>) => {
     },
     {
       label: t('toetused.processorDashboard.fields.lastActivity'),
-      value: t(`toetused.processorDashboard.activity.${lastActivity.type}`, {
+      value: t('toetused.processorDashboard.details.lastActivity', {
         date: formatDate(lastActivity.occurredAt),
-        actor: lastActivity.actor,
+        activity: t(`toetused.processorDashboard.activity.${lastActivity.type}`, { actor: lastActivity.actor }),
       }),
     },
   ];

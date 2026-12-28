@@ -27,6 +27,7 @@ export const ProcessorSkeleton = () => {
         {!isMobile && (
           <div className={styles['processor-layout__lower']}>
             <Skeleton.Block height={560} />
+            <Skeleton.Block height={224} />
           </div>
         )}
       </div>

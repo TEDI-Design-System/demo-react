@@ -556,6 +556,7 @@
         "infoRequests_zero": "Puuduvad",
         "infoRequests_one": "{{count}} päring",
         "infoRequests_other": "{{count}} päringut",
+        "lastActivity": "{{date}} – {{activity}}",
         "progress": "Menetluse edenemine",
         "stage": "Menetlus: {{stage}}. etapp {{total}}-st – {{name}}"
       },
@@ -568,14 +569,20 @@
         "rejected": "otsus"
       },
       "activity": {
-        "submitted": "{{date}} – {{actor}} esitas taotluse",
-        "assigned": "{{date}} – {{actor}} määrati menetlejaks",
-        "assessed": "{{date}} – {{actor}} lisas hindamise",
-        "info-requested": "{{date}} – {{actor}} küsis lisainfot",
-        "info-answered": "{{date}} – {{actor}} vastas lisainfo küsimusele",
-        "decision-sent": "{{date}} – {{actor}} saatis otsuse allkirjastamisele",
-        "decision-returned": "{{date}} – {{actor}} saatis otsuse tagasi",
-        "decision-signed": "{{date}} – {{actor}} allkirjastas otsuse"
+        "submitted": "{{actor}} esitas taotluse",
+        "assigned": "{{actor}} määrati menetlejaks",
+        "assessed": "{{actor}} lisas hindamise",
+        "info-requested": "{{actor}} küsis lisainfot",
+        "info-answered": "{{actor}} vastas lisainfo küsimusele",
+        "decision-sent": "{{actor}} saatis otsuse allkirjastamisele",
+        "decision-returned": "{{actor}} saatis otsuse tagasi",
+        "decision-signed": "{{actor}} allkirjastas otsuse"
+      },
+      "recentActivity": {
+        "title": "Viimased tegevused",
+        "today": "täna {{time}}",
+        "yesterday": "eile {{time}}",
+        "none": "Tegevusi veel ei ole."
       },
       "nextStep": {
         "take": "Menetlusse võtmine",
