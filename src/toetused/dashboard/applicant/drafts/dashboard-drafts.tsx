@@ -7,10 +7,10 @@ import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
+import { DashboardCard } from '../../dashboard-card';
+import { MetaLine } from '../../meta-line';
 import { STATUS_COLORS } from '../application-status';
-import { DashboardCard } from '../dashboard-card';
 import { dashboardQueries } from '../dashboard-queries';
-import { MetaLine } from '../meta-line';
 import styles from './dashboard-drafts.module.scss';
 import { type Draft, draftProgress, selectDrafts } from './select-drafts';
 

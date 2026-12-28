@@ -8,10 +8,10 @@ import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
+import { DashboardSectionCard } from '../../dashboard-section-card';
+import { MetaLine } from '../../meta-line';
 import type { UserNotification } from '../dashboard-api';
 import { dashboardQueries } from '../dashboard-queries';
-import { DashboardSectionCard } from '../dashboard-section-card';
-import { MetaLine } from '../meta-line';
 import styles from './dashboard-notifications.module.scss';
 
 const LATEST_COUNT = 3;

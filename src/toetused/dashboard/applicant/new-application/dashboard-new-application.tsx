@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { IconCardButton } from '../../../icon-card-button/icon-card-button';
+import { DashboardSectionCard } from '../../dashboard-section-card';
 import type { Service } from '../dashboard-api';
 import { dashboardQueries } from '../dashboard-queries';
-import { DashboardSectionCard } from '../dashboard-section-card';
 import { useServiceAvailability } from '../services/service-availability';
 import styles from './dashboard-new-application.module.scss';
 

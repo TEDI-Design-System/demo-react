@@ -1,4 +1,4 @@
-.dashboard-deadlines {
+.deadline-calendar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: var(--layout-grid-gutters-16) var(--layout-grid-gutters-24);

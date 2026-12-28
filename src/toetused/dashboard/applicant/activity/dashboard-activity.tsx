@@ -7,9 +7,9 @@ import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate, formatTime } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
+import { DashboardSectionCard } from '../../dashboard-section-card';
 import type { ActivityEvent } from '../dashboard-api';
 import { dashboardQueries } from '../dashboard-queries';
-import { DashboardSectionCard } from '../dashboard-section-card';
 
 const LATEST_COUNT = 5;
 
