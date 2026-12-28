@@ -2,7 +2,7 @@ import type { StatusBadgeColor } from '@tedi-design-system/react/tedi';
 import dayjs from 'dayjs';
 
 import type { UserId } from '../../session/users';
-import type { ProcessingStatus, QueueApplication } from './processor-api';
+import type { ApplicationDeadline, ProcessingStatus, ProcessorDeadline, QueueApplication } from './processor-api';
 
 const URGENT_DAYS = 7;
 
@@ -38,13 +38,38 @@ export const STAGES: Record<ProcessingStatus, number> = {
   rejected: 5,
 };
 
-export const isCompleted = ({ status }: QueueApplication) => status === 'approved' || status === 'rejected';
+export const isCompleted = ({ status }: Pick<QueueApplication, 'status'>) =>
+  status === 'approved' || status === 'rejected';
 
-export const daysLeft = ({ deadline }: QueueApplication) =>
+export const daysLeft = ({ deadline }: Pick<QueueApplication, 'deadline'>) =>
   dayjs(deadline).startOf('day').diff(dayjs().startOf('day'), 'day');
 
-export const isUrgent = (application: QueueApplication) =>
+export const isUrgent = (application: Pick<QueueApplication, 'status' | 'deadline'>) =>
   !isCompleted(application) && application.status !== 'signing' && daysLeft(application) <= URGENT_DAYS;
+
+export const deadlineColor = (deadline: ProcessorDeadline): StatusBadgeColor => {
+  if (deadline.kind === 'round-closes') return 'neutral';
+  if (isUrgent(deadline)) return 'danger';
+  if (deadline.status === 'signing') return 'brand';
+
+  return deadline.status === 'info-requested' ? 'neutral' : 'warning';
+};
+
+export type NextStep = 'take' | 'wait-for-info' | 'assess' | 'decide';
+
+// Undefined when the processor has nothing to do: the application waits for the signer or is completed
+export const nextStep = ({ status, assessment }: ApplicationDeadline): NextStep | undefined => {
+  switch (status) {
+    case 'new':
+      return 'take';
+    case 'info-requested':
+      return 'wait-for-info';
+    case 'in-progress':
+      return assessment && assessment.assessed === assessment.total ? 'decide' : 'assess';
+    default:
+      return undefined;
+  }
+};
 
 export const hasDeadlineBadge = (application: QueueApplication) =>
   application.status === 'in-progress' && isUrgent(application);
