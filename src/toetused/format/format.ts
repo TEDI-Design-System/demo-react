@@ -17,13 +17,16 @@ export const formatAmount = (value: number, language: string) =>
 export const formatFileSize = (bytes: number, language: string) =>
   `${formatNumber(Math.round(bytes / 1000), language)} KB`;
 
-export const formatDate = (value: string, language: string) =>
-  new Intl.DateTimeFormat(language, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(
+// Dates use the Estonian format in every language, as in Figma
+const DATE_LOCALE = 'et';
+
+export const formatDate = (value: string) =>
+  new Intl.DateTimeFormat(DATE_LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(
     dayjs(value).toDate(),
   );
 
-export const formatTime = (value: string, language: string) =>
-  new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit' }).format(dayjs(value).toDate());
+export const formatTime = (value: string) =>
+  new Intl.DateTimeFormat(DATE_LOCALE, { hour: '2-digit', minute: '2-digit' }).format(dayjs(value).toDate());
 
-export const formatDayMonth = (value: string | Date, language: string) =>
-  new Intl.DateTimeFormat(language, { day: '2-digit', month: '2-digit' }).format(dayjs(value).toDate());
+export const formatDayMonth = (value: string | Date) =>
+  new Intl.DateTimeFormat(DATE_LOCALE, { day: '2-digit', month: '2-digit' }).format(dayjs(value).toDate());

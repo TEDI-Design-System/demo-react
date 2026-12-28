@@ -4,7 +4,6 @@ import dayjs from 'dayjs';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
@@ -38,7 +37,6 @@ export const DashboardNotifications = () => {
 const NotificationList = () => {
   const userId = useUserId();
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const { data: notifications } = useSuspenseQuery({ ...dashboardQueries.notifications(userId), select: selectLatest });
 
   return (
@@ -50,7 +48,7 @@ const NotificationList = () => {
             <Text modifiers="bold">
               {t(`toetused.dashboard.notifications.types.${type}`, { number: applicationNumber })}
             </Text>
-            <MetaLine items={actor ? [formatDate(createdAt, language), actor] : [formatDate(createdAt, language)]} />
+            <MetaLine items={actor ? [formatDate(createdAt), actor] : [formatDate(createdAt)]} />
           </div>
         </Fragment>
       ))}

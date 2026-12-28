@@ -97,13 +97,13 @@ export const QueueTable = ({
         id: 'submitted',
         size: 120,
         header: () => <Text modifiers="small">{t('toetused.processorDashboard.fields.submitted')}</Text>,
-        cell: ({ row: { original } }) => <Text modifiers="small">{formatDate(original.submittedAt, language)}</Text>,
+        cell: ({ row: { original } }) => <Text modifiers="small">{formatDate(original.submittedAt)}</Text>,
       },
       {
         id: 'deadline',
         size: 120,
         header: () => <Text modifiers="small">{t('toetused.processorDashboard.fields.deadline')}</Text>,
-        cell: ({ row: { original } }) => <Text modifiers="small">{formatDate(original.deadline, language)}</Text>,
+        cell: ({ row: { original } }) => <Text modifiers="small">{formatDate(original.deadline)}</Text>,
       },
       {
         id: 'status',

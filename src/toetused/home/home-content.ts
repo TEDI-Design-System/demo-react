@@ -20,8 +20,6 @@ export interface SuccessStory {
   pattern: 1 | 2 | 3 | 4 | 5;
 }
 
-export const APPLICATION_DEADLINE = '2027-01-15';
-
 export const KEY_FIGURES = [
   { id: 'projects', value: 1240 },
   { id: 'amount', value: 3_200_000 },

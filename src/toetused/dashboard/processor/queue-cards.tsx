@@ -91,7 +91,7 @@ const QueueCard = ({ application, defaultOpen }: Readonly<QueueCardProps>) => {
         { label: <QueueStatusBadge application={application} />, value: null },
         { label: t('toetused.processorDashboard.fields.project'), value: title },
         { label: t('toetused.processorDashboard.fields.amount'), value: formatAmount(requestedAmount, language) },
-        { label: t('toetused.processorDashboard.fields.deadline'), value: formatDate(deadline, language) },
+        { label: t('toetused.processorDashboard.fields.deadline'), value: formatDate(deadline) },
       ]}
       actions={
         isOpen && (

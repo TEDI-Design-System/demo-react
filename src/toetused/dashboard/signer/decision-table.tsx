@@ -120,7 +120,7 @@ export const DecisionTable = ({
         id: 'date',
         size: 130,
         header: () => <Text modifiers="small">{t(`toetused.signerDashboard.date.${status}`)}</Text>,
-        cell: ({ row: { original } }) => <Text modifiers="small">{formatDate(statusDate(original), language)}</Text>,
+        cell: ({ row: { original } }) => <Text modifiers="small">{formatDate(statusDate(original))}</Text>,
       },
       ...(isPending
         ? [

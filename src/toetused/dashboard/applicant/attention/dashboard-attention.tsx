@@ -3,7 +3,6 @@ import { Alert, Button } from '@tedi-design-system/react/tedi';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
@@ -75,7 +74,6 @@ interface InfoRequestAlertProps extends AttentionAlertProps {
 
 const InfoRequestAlert = ({ title, date, isMobile }: Readonly<InfoRequestAlertProps>) => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
 
   if (isMobile) {
     return (
@@ -85,7 +83,7 @@ const InfoRequestAlert = ({ title, date, isMobile }: Readonly<InfoRequestAlertPr
         title={t('toetused.dashboard.attention.infoRequestShort')}
         action={<Button>{t('toetused.dashboard.attention.answer')}</Button>}
       >
-        {t('toetused.dashboard.attention.answerBy', { title, date: formatDate(date, language) })}
+        {t('toetused.dashboard.attention.answerBy', { title, date: formatDate(date) })}
       </Alert>
     );
   }
@@ -106,11 +104,10 @@ const InfoRequestAlert = ({ title, date, isMobile }: Readonly<InfoRequestAlertPr
 
 const DraftExpiringAlert = ({ title, date }: Readonly<AttentionAlertProps>) => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
 
   return (
     <Alert type="info" role="none" title={t('toetused.dashboard.attention.draftExpiring', { title })}>
-      {t('toetused.dashboard.attention.draftExpiringText', { date: formatDate(date, language) })}
+      {t('toetused.dashboard.attention.draftExpiringText', { date: formatDate(date) })}
     </Alert>
   );
 };

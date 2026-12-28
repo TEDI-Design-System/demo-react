@@ -3,7 +3,6 @@ import dayjs from 'dayjs';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../i18n/use-language';
 import { formatDayMonth } from '../format/format';
 import styles from './deadline-calendar.module.scss';
 import { type DeadlineItem, DeadlineList } from './deadline-list';
@@ -22,7 +21,6 @@ interface DeadlineCalendarProps {
 
 export const DeadlineCalendar = ({ deadlines, statuses }: Readonly<DeadlineCalendarProps>) => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const [currentMonth, setCurrentMonth] = useState(() => dayjs().startOf('month').toDate());
   const [selectedDay, setSelectedDay] = useState<Date>();
   const listRef = useRef<HTMLDivElement>(null);
@@ -72,7 +70,7 @@ export const DeadlineCalendar = ({ deadlines, statuses }: Readonly<DeadlineCalen
           <span role="status">
             {selectedDay && (
               <Text element="span">
-                {t('toetused.dashboard.deadlines.selectedDay', { date: formatDayMonth(selectedDay, language) })}
+                {t('toetused.dashboard.deadlines.selectedDay', { date: formatDayMonth(selectedDay) })}
               </Text>
             )}
           </span>

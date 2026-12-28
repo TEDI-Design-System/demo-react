@@ -1,6 +1,6 @@
 import { respond, store } from '../../mock-backend/mock-backend';
+import type { Service } from '../../services/service';
 import type { UserId } from '../../session/users';
-import type { Service } from '../applicant/dashboard-api';
 import type { RepresentedApplicant } from '../applicant-type';
 
 export type ProcessingStatus = 'new' | 'in-progress' | 'info-requested' | 'signing' | 'approved' | 'rejected';

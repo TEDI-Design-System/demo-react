@@ -1,7 +1,6 @@
 import { Popover, StatusBadge, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../i18n/use-language';
 import { formatDate } from '../../format/format';
 import type { QueueApplication } from './processor-api';
 import { daysLeft, hasDeadlineBadge, STATUS_COLORS, statusLabelKey } from './queue-status';
@@ -13,7 +12,6 @@ interface QueueStatusBadgeProps {
 
 export const QueueStatusBadge = ({ application }: Readonly<QueueStatusBadgeProps>) => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const { status, deadline } = application;
   const label = t(statusLabelKey(application));
 
@@ -33,9 +31,7 @@ export const QueueStatusBadge = ({ application }: Readonly<QueueStatusBadgeProps
         titleProps={{ element: 'h4', modifiers: 'h5' }}
         close
       >
-        <Text modifiers="small">
-          {t('toetused.processorDashboard.urgent.text', { date: formatDate(deadline, language) })}
-        </Text>
+        <Text modifiers="small">{t('toetused.processorDashboard.urgent.text', { date: formatDate(deadline) })}</Text>
       </Popover.Content>
     </Popover>
   );
