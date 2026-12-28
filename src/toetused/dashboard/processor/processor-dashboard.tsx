@@ -6,6 +6,8 @@ import { useIsMobile } from '../../app-shell/use-is-mobile';
 import { useUserId } from '../../session/use-user-id';
 import { USERS } from '../../session/users';
 import layout from '../queue-layout.module.scss';
+import { ProcessorDeadlines } from './processor-deadlines';
+import styles from './processor-layout.module.scss';
 import { processorQueries } from './processor-queries';
 import { ProcessorQueue } from './processor-queue';
 import { ProcessorSummary } from './processor-summary';
@@ -32,6 +34,11 @@ export const ProcessorDashboard = () => {
       </div>
       <ProcessorSummary {...summary} />
       <ProcessorQueue />
+      {!isMobile && (
+        <div className={styles['processor-layout__lower']}>
+          <ProcessorDeadlines />
+        </div>
+      )}
     </div>
   );
 };

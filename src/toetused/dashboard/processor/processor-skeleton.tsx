@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useIsMobile } from '../../app-shell/use-is-mobile';
 import layout from '../queue-layout.module.scss';
+import styles from './processor-layout.module.scss';
 
 const CARD_COUNT = 4;
 
@@ -23,6 +24,11 @@ export const ProcessorSkeleton = () => {
           ))}
         </div>
         <Skeleton.Block height={isMobile ? 1650 : 800} />
+        {!isMobile && (
+          <div className={styles['processor-layout__lower']}>
+            <Skeleton.Block height={560} />
+          </div>
+        )}
       </div>
     </Skeleton>
   );

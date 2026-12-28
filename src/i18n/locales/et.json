@@ -497,6 +497,7 @@
       },
       "fields": {
         "number": "Nr",
+        "application": "Taotlus",
         "applicantAndProject": "Taotleja ja projekt",
         "amount": "Summa",
         "submitted": "Esitatud",
@@ -575,6 +576,22 @@
         "decision-sent": "{{date}} – {{actor}} saatis otsuse allkirjastamisele",
         "decision-returned": "{{date}} – {{actor}} saatis otsuse tagasi",
         "decision-signed": "{{date}} – {{actor}} allkirjastas otsuse"
+      },
+      "nextStep": {
+        "take": "Menetlusse võtmine",
+        "wait-for-info": "Lisainfo ootel",
+        "assess": "Hindamine",
+        "decide": "Otsus"
+      },
+      "deadlines": {
+        "title": "Tähtaegade kalender",
+        "subtitle": "Taotlusvooru ja menetluste olulised kuupäevad",
+        "nearest": "Lähimad tähtajad",
+        "decision": "{{number}} otsuse tähtaeg",
+        "signing": "{{number}} allkirjastamine",
+        "roundCloses": "Taotlusvooru lõpp",
+        "attention": "Lahendamist vajavad taotlused",
+        "noneAttention": "Lahendamist vajavaid taotlusi ei ole."
       },
       "empty": {
         "mine": "Sinu menetluses ei ole ühtegi taotlust.",

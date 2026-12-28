@@ -85,7 +85,6 @@ export const getQueue = (signal: AbortSignal): Promise<QueueApplication[]> =>
     signal,
   );
 
-// The user's own and unassigned open applications, and the end of the community project round. Nearest first
 export const getDeadlines = (userId: UserId, signal: AbortSignal): Promise<ProcessorDeadline[]> => {
   const applicationDeadlines = store.applications.flatMap(({ id, number, applicant, processing }) => {
     if (!processing || isCompleted(processing)) return [];

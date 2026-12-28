@@ -4,10 +4,11 @@ import { Fragment } from 'react';
 interface MetaLineProps {
   items: string[];
   modifiers?: TextProps['modifiers'];
+  color?: TextProps['color'];
 }
 
-export const MetaLine = ({ items, modifiers }: Readonly<MetaLineProps>) => (
-  <Text color="secondary" modifiers={modifiers}>
+export const MetaLine = ({ items, modifiers, color = 'secondary' }: Readonly<MetaLineProps>) => (
+  <Text color={color} modifiers={modifiers}>
     {items.map((item, index) => (
       <Fragment key={item}>
         {index > 0 && (

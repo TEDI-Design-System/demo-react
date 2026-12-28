@@ -1,6 +1,13 @@
-import { Button, Calendar, StatusIndicator, type StatusIndicatorType, Text } from '@tedi-design-system/react/tedi';
+import {
+  Button,
+  Calendar,
+  Heading,
+  StatusIndicator,
+  type StatusIndicatorType,
+  Text,
+} from '@tedi-design-system/react/tedi';
 import dayjs from 'dayjs';
-import { useRef, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { formatDayMonth } from '../format/format';
@@ -17,16 +24,32 @@ interface DeadlineCalendarProps {
   deadlines: CalendarDeadline[];
   // Most important first: a day with several deadlines shows the first status that applies
   statuses: { type: StatusIndicatorType; label: string }[];
+  hideLegend?: boolean;
+  title?: string;
+  nearest?: DeadlineItem[];
+  small?: boolean;
+  children?: ReactNode;
 }
 
-export const DeadlineCalendar = ({ deadlines, statuses }: Readonly<DeadlineCalendarProps>) => {
+export const DeadlineCalendar = ({
+  deadlines,
+  statuses,
+  hideLegend,
+  title,
+  nearest = deadlines,
+  small,
+  children,
+}: Readonly<DeadlineCalendarProps>) => {
   const { t } = useTranslation();
   const [currentMonth, setCurrentMonth] = useState(() => dayjs().startOf('month').toDate());
   const [selectedDay, setSelectedDay] = useState<Date>();
   const listRef = useRef<HTMLDivElement>(null);
 
   const deadlinesOn = (day: Date) => deadlines.filter(({ date }) => dayjs(date).isSame(day, 'day'));
-  const shownDeadlines = selectedDay ? deadlinesOn(selectedDay) : deadlines;
+  const shownDeadlines = selectedDay ? deadlinesOn(selectedDay) : nearest;
+  const heading = selectedDay
+    ? t('toetused.dashboard.deadlines.selectedDay', { date: formatDayMonth(selectedDay) })
+    : title;
 
   const dayStatus = (day: Date) => {
     const dayDeadlines = deadlinesOn(day);
@@ -41,7 +64,7 @@ export const DeadlineCalendar = ({ deadlines, statuses }: Readonly<DeadlineCalen
   };
 
   return (
-    <div className={styles['deadline-calendar']}>
+    <div className={`${styles['deadline-calendar']} ${small ? styles['deadline-calendar--small'] : ''}`}>
       <div className={styles['deadline-calendar__calendar']}>
         <Calendar
           value={selectedDay}
@@ -53,38 +76,45 @@ export const DeadlineCalendar = ({ deadlines, statuses }: Readonly<DeadlineCalen
           dayStatus={dayStatus}
           fullWidth
         />
-        <div className={styles['deadline-calendar__legend']}>
-          {statuses.map(({ type, label }) => (
-            <span key={type} className={styles['deadline-calendar__legend-item']}>
-              <StatusIndicator type={type} />
-              <Text element="span" modifiers="small">
-                {label}
-              </Text>
-            </span>
-          ))}
-        </div>
+        {!hideLegend && (
+          <div className={styles['deadline-calendar__legend']}>
+            {statuses.map(({ type, label }) => (
+              <span key={type} className={styles['deadline-calendar__legend-item']}>
+                <StatusIndicator type={type} />
+                <Text element="span" modifiers="small">
+                  {label}
+                </Text>
+              </span>
+            ))}
+          </div>
+        )}
       </div>
       <div ref={listRef} tabIndex={-1} className={styles['deadline-calendar__list']}>
         {/* The status region stays mounted so screen readers announce the line when a day is selected */}
         <div className={styles['deadline-calendar__selection']}>
           <span role="status">
-            {selectedDay && (
-              <Text element="span">
-                {t('toetused.dashboard.deadlines.selectedDay', { date: formatDayMonth(selectedDay) })}
-              </Text>
+            {title ? (
+              <Heading element="h3" modifiers={['small', 'bold']}>
+                {heading}
+              </Heading>
+            ) : (
+              heading && <Text element="span">{heading}</Text>
             )}
           </span>
           {selectedDay && (
-            <Button visualType="link" onClick={showAll}>
+            <Button visualType="link" size={small ? 'small' : undefined} onClick={showAll}>
               {t('toetused.dashboard.deadlines.showAll')}
             </Button>
           )}
         </div>
         {selectedDay && shownDeadlines.length === 0 ? (
-          <Text color="secondary">{t('toetused.dashboard.deadlines.noneOnDay')}</Text>
+          <Text color="secondary" modifiers={small ? 'small' : undefined}>
+            {t('toetused.dashboard.deadlines.noneOnDay')}
+          </Text>
         ) : (
-          <DeadlineList deadlines={shownDeadlines} />
+          <DeadlineList deadlines={shownDeadlines} small={small} />
         )}
+        {children}
       </div>
     </div>
   );

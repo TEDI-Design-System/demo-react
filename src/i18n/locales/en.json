@@ -497,6 +497,7 @@
       },
       "fields": {
         "number": "No.",
+        "application": "Application",
         "applicantAndProject": "Applicant and project",
         "amount": "Amount",
         "submitted": "Submitted",
@@ -575,6 +576,22 @@
         "decision-sent": "{{date}} – {{actor}} sent the decision for signing",
         "decision-returned": "{{date}} – {{actor}} sent the decision back",
         "decision-signed": "{{date}} – {{actor}} signed the decision"
+      },
+      "nextStep": {
+        "take": "Take on",
+        "wait-for-info": "Waiting for information",
+        "assess": "Assessment",
+        "decide": "Decision"
+      },
+      "deadlines": {
+        "title": "Deadline calendar",
+        "subtitle": "Important dates of the application round and processing",
+        "nearest": "Nearest deadlines",
+        "decision": "{{number}} decision deadline",
+        "signing": "{{number}} signing",
+        "roundCloses": "End of the application round",
+        "attention": "Applications to resolve",
+        "noneAttention": "There are no applications to resolve."
       },
       "empty": {
         "mine": "You have no applications to process.",

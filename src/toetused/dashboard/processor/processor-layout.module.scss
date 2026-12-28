@@ -1,0 +1,14 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.processor-layout {
+  &__lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--layout-grid-gutters-16);
+    align-items: start;
+
+    @include breakpoints.media-breakpoint-up(xxl) {
+      grid-template-columns: minmax(0, 9fr) minmax(0, 5fr);
+    }
+  }
+}

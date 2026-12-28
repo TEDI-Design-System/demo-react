@@ -57,7 +57,6 @@ export const deadlineColor = (deadline: ProcessorDeadline): StatusBadgeColor => 
 
 export type NextStep = 'take' | 'wait-for-info' | 'assess' | 'decide';
 
-// Undefined when the processor has nothing to do: the application waits for the signer or is completed
 export const nextStep = ({ status, assessment }: ApplicationDeadline): NextStep | undefined => {
   switch (status) {
     case 'new':

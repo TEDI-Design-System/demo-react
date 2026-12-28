@@ -1,0 +1,6 @@
+.attention-table {
+  // Contains the visually hidden text, which would otherwise make the page scroll sideways
+  &__action {
+    position: relative;
+  }
+}
