@@ -59,6 +59,12 @@ export const AppShell = ({ children }: Readonly<AppShellProps>) => {
                     isActive: !!matchRoute({ to: '/toetused/aruandlus' }),
                     children: t('toetused.navigation.reports'),
                   },
+                  {
+                    to: '/toetused/organisatsioon',
+                    icon: 'person',
+                    isActive: !!matchRoute({ to: '/toetused/organisatsioon' }),
+                    children: t('toetused.navigation.organisation'),
+                  },
                 ]
               : []),
           ]}

@@ -24,7 +24,8 @@
       "label": "Main menu",
       "dashboard": "Dashboard",
       "services": "Services",
-      "reports": "Reports"
+      "reports": "Reports",
+      "organisation": "Organisation"
     },
     "maintenance": {
       "title": "Scheduled maintenance on {{date}}, 22:00–02:00",
@@ -265,6 +266,75 @@
         "submission": {
           "title": "Submission",
           "text": "Confirm the details and sign. The processor reviews the report within 20 working days."
+        }
+      }
+    },
+    "organisationPage": {
+      "title": "Organisation",
+      "intro": "Details of the organisation you represent from the business register, and the people who act on its behalf.",
+      "loading": "Loading organisation details",
+      "loaded": "Organisation details loaded",
+      "error": "Organisation details could not be loaded.",
+      "details": {
+        "updated": "Data from the business register, updated {{date}}"
+      },
+      "fields": {
+        "registryCode": "Registry code",
+        "legalForm": "Legal form",
+        "address": "Address",
+        "activityAreas": "Field of activity",
+        "boardMembers": "Board members",
+        "bankAccount": "Bank account"
+      },
+      "legalForm": {
+        "nonProfit": "Non-profit association"
+      },
+      "activityArea": {
+        "culture": "culture",
+        "community": "community"
+      },
+      "grantOverview": {
+        "title": "Grant overview",
+        "applications": "Total applications",
+        "approved": "Approved",
+        "receivedAmount": "Grants received",
+        "missingReports": "Reports not submitted",
+        "empty": "The overview appears here after you submit your first application."
+      },
+      "representatives": {
+        "title": "Representatives",
+        "add": "Add representative",
+        "open": "Open",
+        "fields": {
+          "name": "Name",
+          "role": "Role",
+          "rights": "Rights",
+          "action": "Action"
+        },
+        "role": {
+          "board-member": "Board member",
+          "authorised": "Authorised person"
+        },
+        "rights": {
+          "board-member": "Submits and signs",
+          "authorised": "Prepares applications"
+        },
+        "details": {
+          "personalCode": "Personal code",
+          "validity": "Authorisation valid",
+          "grantedBy": "Authorised by",
+          "email": "Email",
+          "edit": "Edit",
+          "rights": {
+            "board-member": "Submits and signs",
+            "authorised": "Prepares and edits applications, does not sign"
+          }
+        },
+        "removal": {
+          "remove": "Remove representative",
+          "title": "Remove representative?",
+          "text": "{{name}} will no longer be able to prepare applications on behalf of the organisation.",
+          "cancel": "Cancel"
         }
       }
     },

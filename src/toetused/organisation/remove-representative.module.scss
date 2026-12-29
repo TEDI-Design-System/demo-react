@@ -1,0 +1,8 @@
+.remove-representative {
+  &__actions {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-08);
+  }
+}

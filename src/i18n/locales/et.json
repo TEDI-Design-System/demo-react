@@ -24,7 +24,8 @@
       "label": "Põhimenüü",
       "dashboard": "Töölaud",
       "services": "Teenused",
-      "reports": "Aruandlus"
+      "reports": "Aruandlus",
+      "organisation": "Organisatsioon"
     },
     "maintenance": {
       "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
@@ -265,6 +266,75 @@
         "submission": {
           "title": "Esitamine",
           "text": "Kinnita andmed ja allkirjasta. Menetleja vaatab aruande üle 20 tööpäeva jooksul."
+        }
+      }
+    },
+    "organisationPage": {
+      "title": "Organisatsioon",
+      "intro": "Esindatava organisatsiooni andmed äriregistrist ja organisatsiooni nimel tegutsevad isikud.",
+      "loading": "Organisatsiooni andmed laadivad",
+      "loaded": "Organisatsiooni andmed laaditud",
+      "error": "Organisatsiooni andmeid ei õnnestunud laadida.",
+      "details": {
+        "updated": "Andmed äriregistrist, uuendatud {{date}}"
+      },
+      "fields": {
+        "registryCode": "Registrikood",
+        "legalForm": "Õiguslik vorm",
+        "address": "Aadress",
+        "activityAreas": "Tegevusala",
+        "boardMembers": "Juhatuse liikmed",
+        "bankAccount": "Pangakonto"
+      },
+      "legalForm": {
+        "nonProfit": "Mittetulundusühing"
+      },
+      "activityArea": {
+        "culture": "kultuur",
+        "community": "kogukond"
+      },
+      "grantOverview": {
+        "title": "Toetuste ülevaade",
+        "applications": "Taotlusi kokku",
+        "approved": "Rahuldatud",
+        "receivedAmount": "Saadud toetus",
+        "missingReports": "Esitamata aruandeid",
+        "empty": "Ülevaade tekib siia pärast esimese taotluse esitamist."
+      },
+      "representatives": {
+        "title": "Esindajad",
+        "add": "Lisa esindaja",
+        "open": "Ava",
+        "fields": {
+          "name": "Nimi",
+          "role": "Roll",
+          "rights": "Õigused",
+          "action": "Tegevus"
+        },
+        "role": {
+          "board-member": "Juhatuse liige",
+          "authorised": "Volitatud isik"
+        },
+        "rights": {
+          "board-member": "Esitab ja allkirjastab",
+          "authorised": "Koostab taotlusi"
+        },
+        "details": {
+          "personalCode": "Isikukood",
+          "validity": "Volitus kehtib",
+          "grantedBy": "Volituse andis",
+          "email": "E-post",
+          "edit": "Muuda",
+          "rights": {
+            "board-member": "Esitab ja allkirjastab",
+            "authorised": "Koostab ja muudab taotlusi, ei allkirjasta"
+          }
+        },
+        "removal": {
+          "remove": "Eemalda esindaja",
+          "title": "Eemalda esindaja?",
+          "text": "{{name}} ei saa enam organisatsiooni nimel taotlusi koostada.",
+          "cancel": "Katkesta"
         }
       }
     },
