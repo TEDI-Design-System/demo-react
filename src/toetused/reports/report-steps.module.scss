@@ -10,20 +10,16 @@
   margin: 0;
   list-style: none;
 
-  @include breakpoints.media-breakpoint-up(lg) {
+  @include breakpoints.media-breakpoint-up(xl) {
     grid-template-columns:
       minmax(0, var(--step-max-width))
       repeat(3, minmax(var(--separator-min-width), 1fr) minmax(0, var(--step-max-width)));
-    gap: var(--layout-grid-gutters-08);
+    gap: var(--layout-grid-gutters-24);
     align-items: center;
   }
 
-  @include breakpoints.media-breakpoint-up(xl) {
-    gap: var(--layout-grid-gutters-24);
-  }
-
   &__item {
-    @include breakpoints.media-breakpoint-up(lg) {
+    @include breakpoints.media-breakpoint-up(xl) {
       display: grid;
       grid-template-columns: subgrid;
       align-items: center;
