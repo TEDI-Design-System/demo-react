@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ToetusedAppRouteRouteImport } from './routes/toetused/_app/route'
 import { Route as ToetusedPublicRouteRouteImport } from './routes/toetused/_public/route'
+import { Route as ToetusedAppAruandlusRouteImport } from './routes/toetused/_app/aruandlus'
 import { Route as ToetusedAppTeenusedRouteImport } from './routes/toetused/_app/teenused'
 import { Route as ToetusedAppToolaudRouteImport } from './routes/toetused/_app/toolaud'
 import { Route as ToetusedPublicIndexRouteImport } from './routes/toetused/_public/index'
@@ -31,6 +32,11 @@ const ToetusedPublicRouteRoute = ToetusedPublicRouteRouteImport.update({
   id: '/toetused/_public',
   path: '/toetused',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ToetusedAppAruandlusRoute = ToetusedAppAruandlusRouteImport.update({
+  id: '/aruandlus',
+  path: '/aruandlus',
+  getParentRoute: () => ToetusedAppRouteRoute,
 } as any)
 const ToetusedAppTeenusedRoute = ToetusedAppTeenusedRouteImport.update({
   id: '/teenused',
@@ -56,6 +62,7 @@ const ToetusedPublicLoginRoute = ToetusedPublicLoginRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/toetused': typeof ToetusedPublicRouteRouteWithChildren
+  '/toetused/aruandlus': typeof ToetusedAppAruandlusRoute
   '/toetused/teenused': typeof ToetusedAppTeenusedRoute
   '/toetused/toolaud': typeof ToetusedAppToolaudRoute
   '/toetused/login': typeof ToetusedPublicLoginRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/toetused': typeof ToetusedPublicIndexRoute
+  '/toetused/aruandlus': typeof ToetusedAppAruandlusRoute
   '/toetused/teenused': typeof ToetusedAppTeenusedRoute
   '/toetused/toolaud': typeof ToetusedAppToolaudRoute
   '/toetused/login': typeof ToetusedPublicLoginRoute
@@ -73,6 +81,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/toetused/_app': typeof ToetusedAppRouteRouteWithChildren
   '/toetused/_public': typeof ToetusedPublicRouteRouteWithChildren
+  '/toetused/_app/aruandlus': typeof ToetusedAppAruandlusRoute
   '/toetused/_app/teenused': typeof ToetusedAppTeenusedRoute
   '/toetused/_app/toolaud': typeof ToetusedAppToolaudRoute
   '/toetused/_public/login': typeof ToetusedPublicLoginRoute
@@ -83,6 +92,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/toetused'
+    | '/toetused/aruandlus'
     | '/toetused/teenused'
     | '/toetused/toolaud'
     | '/toetused/login'
@@ -91,6 +101,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/toetused'
+    | '/toetused/aruandlus'
     | '/toetused/teenused'
     | '/toetused/toolaud'
     | '/toetused/login'
@@ -99,6 +110,7 @@ export interface FileRouteTypes {
     | '/'
     | '/toetused/_app'
     | '/toetused/_public'
+    | '/toetused/_app/aruandlus'
     | '/toetused/_app/teenused'
     | '/toetused/_app/toolaud'
     | '/toetused/_public/login'
@@ -134,6 +146,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToetusedPublicRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/toetused/_app/aruandlus': {
+      id: '/toetused/_app/aruandlus'
+      path: '/aruandlus'
+      fullPath: '/toetused/aruandlus'
+      preLoaderRoute: typeof ToetusedAppAruandlusRouteImport
+      parentRoute: typeof ToetusedAppRouteRoute
+    }
     '/toetused/_app/teenused': {
       id: '/toetused/_app/teenused'
       path: '/teenused'
@@ -166,11 +185,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface ToetusedAppRouteRouteChildren {
+  ToetusedAppAruandlusRoute: typeof ToetusedAppAruandlusRoute
   ToetusedAppTeenusedRoute: typeof ToetusedAppTeenusedRoute
   ToetusedAppToolaudRoute: typeof ToetusedAppToolaudRoute
 }
 
 const ToetusedAppRouteRouteChildren: ToetusedAppRouteRouteChildren = {
+  ToetusedAppAruandlusRoute: ToetusedAppAruandlusRoute,
   ToetusedAppTeenusedRoute: ToetusedAppTeenusedRoute,
   ToetusedAppToolaudRoute: ToetusedAppToolaudRoute,
 }

@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
-import { DashboardCard } from '../../dashboard-card';
+import { TitledCard } from '../../../titled-card/titled-card';
 import type { Application } from '../dashboard-api';
 import { dashboardQueries } from '../dashboard-queries';
 import { selectDrafts } from '../drafts/select-drafts';
@@ -54,12 +54,12 @@ export const DashboardAttention = () => {
   if (isMobile) return alerts;
 
   return (
-    <DashboardCard
+    <TitledCard
       title={t('toetused.dashboard.attention.title')}
       subtitle={t('toetused.dashboard.attention.count', { count: alerts.length })}
     >
       <div className={styles['dashboard-attention']}>{alerts}</div>
-    </DashboardCard>
+    </TitledCard>
   );
 };
 

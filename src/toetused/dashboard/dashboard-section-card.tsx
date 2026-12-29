@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncSection } from '../async-section/async-section';
-import { DashboardCard } from './dashboard-card';
+import { TitledCard } from '../titled-card/titled-card';
 import { SectionSkeleton } from './section-skeleton';
 
 interface DashboardSectionCardProps {
@@ -25,13 +25,13 @@ export const DashboardSectionCard = ({
   const { t } = useTranslation();
 
   return (
-    <DashboardCard title={title} subtitle={subtitle} action={action} small={small}>
+    <TitledCard title={title} subtitle={subtitle} action={action} small={small}>
       <AsyncSection
         fallback={<SectionSkeleton title={title} height={skeletonHeight} />}
         errorTitle={t('toetused.dashboard.section.error')}
       >
         {children}
       </AsyncSection>
-    </DashboardCard>
+    </TitledCard>
   );
 };

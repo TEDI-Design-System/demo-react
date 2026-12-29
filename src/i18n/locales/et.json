@@ -23,7 +23,8 @@
     "navigation": {
       "label": "Põhimenüü",
       "dashboard": "Töölaud",
-      "services": "Teenused"
+      "services": "Teenused",
+      "reports": "Aruandlus"
     },
     "maintenance": {
       "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
@@ -215,6 +216,56 @@
       "noResults": "Otsingule ei vasta ükski teenus.",
       "short": {
         "intro": "Vali teenus, mida soovid taotleda."
+      }
+    },
+    "reports": {
+      "title": "Aruandlus",
+      "intro": "Saadud toetuste lepingud ja aruanded. Esita aruanne hiljemalt lepingus märgitud tähtajaks.",
+      "missing": {
+        "title": "Aruanne tähtajaga {{date}}",
+        "text": "{{title}} ({{number}}) lõpparuanne on esitamata."
+      },
+      "contracts": {
+        "title": "Toetuselepingud",
+        "empty": "Sul ei ole veel ühtegi toetuselepingut.",
+        "loading": "Toetuselepingud laadivad",
+        "loaded": "Toetuselepingud laaditud",
+        "error": "Toetuselepinguid ei õnnestunud laadida."
+      },
+      "fields": {
+        "project": "Projekt",
+        "contract": "Leping",
+        "amount": "Toetus",
+        "deadline": "Aruande tähtaeg",
+        "status": "Staatus",
+        "action": "Tegevus"
+      },
+      "status": {
+        "missing": "Aruanne esitamata",
+        "approved": "Aruanne kinnitatud"
+      },
+      "action": {
+        "missing": "Alusta",
+        "approved": "Ava"
+      },
+      "steps": {
+        "title": "Aruande koostamine",
+        "overview": {
+          "title": "Tegevuste ülevaade",
+          "text": "Kirjelda, kas projekt toimus plaanipäraselt, osalejate tegelik arv ja peamised tulemused."
+        },
+        "costs": {
+          "title": "Tegelikud kulud",
+          "text": "Võrdle iga kulurida eelarvega. Selgita üle 10% erinevusi."
+        },
+        "documents": {
+          "title": "Kuludokumendid",
+          "text": "Lisa arved, maksekorraldused ja vabatahtliku töö tabel."
+        },
+        "submission": {
+          "title": "Esitamine",
+          "text": "Kinnita andmed ja allkirjasta. Menetleja vaatab aruande üle 20 tööpäeva jooksul."
+        }
       }
     },
     "dashboard": {

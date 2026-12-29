@@ -1,0 +1,25 @@
+.report-contracts {
+  // Contains the visually hidden header text, which would otherwise make the page scroll sideways
+  &__action {
+    position: relative;
+  }
+
+  &__nowrap {
+    white-space: nowrap;
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+}
