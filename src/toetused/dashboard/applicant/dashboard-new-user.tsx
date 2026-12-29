@@ -2,7 +2,7 @@ import { Card, EmptyState, Heading } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { useIsMobile } from '../../app-shell/use-is-mobile';
-import { DashboardSection } from '../dashboard-section';
+import { AsyncSection } from '../../async-section/async-section';
 import { DashboardGreeting } from './dashboard-greeting';
 import styles from './dashboard-new-user.module.scss';
 import { ServiceList } from './services/service-list';
@@ -29,9 +29,9 @@ export const DashboardNewUser = () => {
       <Heading element="h2" modifiers="h3">
         {t('toetused.dashboard.newUser.servicesTitle')}
       </Heading>
-      <DashboardSection fallback={<ServiceListSkeleton />} errorTitle={t('toetused.dashboard.servicesError')}>
+      <AsyncSection fallback={<ServiceListSkeleton />} errorTitle={t('toetused.dashboard.servicesError')}>
         <ServiceList />
-      </DashboardSection>
+      </AsyncSection>
     </div>
   );
 };

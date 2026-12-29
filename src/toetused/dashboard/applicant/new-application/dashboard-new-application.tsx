@@ -1,12 +1,13 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
+import { AppLink } from '../../../../navigation/app-link/app-link';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { IconCardButton } from '../../../icon-card-button/icon-card-button';
 import type { Service } from '../../../services/service';
+import { useServiceAvailability } from '../../../services/service-availability';
+import { serviceQueries } from '../../../services/service-queries';
 import { DashboardSectionCard } from '../../dashboard-section-card';
-import { dashboardQueries } from '../dashboard-queries';
-import { useServiceAvailability } from '../services/service-availability';
 import styles from './dashboard-new-application.module.scss';
 
 const SHOWN_COUNT = 3;
@@ -22,8 +23,11 @@ export const DashboardNewApplication = () => {
     <DashboardSectionCard
       title={t('toetused.dashboard.newApplication.title')}
       skeletonHeight={240}
-      showAll={!isMobile}
-      footerAction={isMobile ? t('toetused.allServices') : undefined}
+      action={
+        <AppLink to="/toetused/teenused" underline={false} iconRight={isMobile ? undefined : 'arrow_forward'}>
+          {t(isMobile ? 'toetused.allServices' : 'toetused.dashboard.showAll')}
+        </AppLink>
+      }
     >
       <NewApplicationList />
     </DashboardSectionCard>
@@ -34,7 +38,7 @@ const NewApplicationList = () => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const { statusWithDeadline } = useServiceAvailability();
-  const { data: services } = useSuspenseQuery({ ...dashboardQueries.services(), select: selectOpen });
+  const { data: services } = useSuspenseQuery({ ...serviceQueries.list(), select: selectOpen });
 
   return (
     <div className={styles['dashboard-new-application']}>

@@ -1,8 +1,8 @@
 import type { StatusBadgeColor } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { formatDate } from '../../../format/format';
-import type { Service } from '../../../services/service';
+import { formatDate } from '../format/format';
+import type { Service } from './service';
 
 export const AVAILABILITY_COLORS: Record<Service['availability'], StatusBadgeColor> = {
   open: 'success',

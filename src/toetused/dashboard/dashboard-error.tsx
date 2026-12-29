@@ -3,7 +3,7 @@ import { useRouter } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { RetryAlert } from './retry-alert';
+import { RetryAlert } from '../async-section/retry-alert';
 
 export const DashboardError = () => {
   const { t } = useTranslation();

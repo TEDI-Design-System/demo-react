@@ -22,7 +22,8 @@
     "organisation": "Demo Agency",
     "navigation": {
       "label": "Main menu",
-      "dashboard": "Dashboard"
+      "dashboard": "Dashboard",
+      "services": "Services"
     },
     "maintenance": {
       "title": "Scheduled maintenance on {{date}}, 22:00–02:00",
@@ -207,6 +208,15 @@
       }
     },
     "allServices": "All services",
+    "servicesPage": {
+      "title": "Services",
+      "intro": "Choose the service you want to apply for. Drafts in progress are under “My applications”.",
+      "search": "Search services",
+      "noResults": "No services match your search.",
+      "short": {
+        "intro": "Choose the service you want to apply for."
+      }
+    },
     "dashboard": {
       "greeting": "Hello, {{firstName}}!",
       "loading": "Loading dashboard",

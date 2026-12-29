@@ -22,7 +22,8 @@
     "organisation": "Näidisamet",
     "navigation": {
       "label": "Põhimenüü",
-      "dashboard": "Töölaud"
+      "dashboard": "Töölaud",
+      "services": "Teenused"
     },
     "maintenance": {
       "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
@@ -207,6 +208,15 @@
       }
     },
     "allServices": "Kõik teenused",
+    "servicesPage": {
+      "title": "Teenused",
+      "intro": "Vali teenus, mida soovid taotleda. Pooleli olevad taotlused leiad menüüst „Minu taotlused“.",
+      "search": "Otsi teenust",
+      "noResults": "Otsingule ei vasta ükski teenus.",
+      "short": {
+        "intro": "Vali teenus, mida soovid taotleda."
+      }
+    },
     "dashboard": {
       "greeting": "Tere, {{firstName}}!",
       "loading": "Töölaud laadib",

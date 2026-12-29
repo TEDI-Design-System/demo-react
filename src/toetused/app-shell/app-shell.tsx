@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 import { AppHeader } from '../app-header/app-header';
 import { useSession } from '../session/use-session';
+import { useUserId } from '../session/use-user-id';
+import { USERS } from '../session/users';
 import styles from './app-shell.module.scss';
 import { MaintenanceBanner } from './maintenance-banner';
 import { SessionExpiry } from './session-expiry';
@@ -21,6 +23,7 @@ export const AppShell = ({ children }: Readonly<AppShellProps>) => {
   const matchRoute = useMatchRoute();
   const isMobile = useIsMobile();
   const { session } = useSession();
+  const isApplicant = USERS[useUserId()].roleId === 'applicant';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -42,6 +45,16 @@ export const AppShell = ({ children }: Readonly<AppShellProps>) => {
               isActive: !!matchRoute({ to: '/toetused/toolaud' }),
               children: t('toetused.navigation.dashboard'),
             },
+            ...(isApplicant
+              ? [
+                  {
+                    to: '/toetused/teenused',
+                    icon: 'home',
+                    isActive: !!matchRoute({ to: '/toetused/teenused' }),
+                    children: t('toetused.navigation.services'),
+                  },
+                ]
+              : []),
           ]}
         />
         <main id="main-content" className={styles['app-shell__main']}>

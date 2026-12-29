@@ -1,8 +1,9 @@
 import { Button, Card, HeadingWithIcon, Separator, StatusBadge, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { formatDate, formatTime } from '../../../format/format';
-import type { Service } from '../../../services/service';
+import { useIsMobile } from '../app-shell/use-is-mobile';
+import { formatDate, formatTime } from '../format/format';
+import type { Service } from './service';
 import { AVAILABILITY_COLORS, useServiceAvailability } from './service-availability';
 import styles from './service-card.module.scss';
 
@@ -12,6 +13,7 @@ interface ServiceCardProps {
 
 export const ServiceCard = ({ service }: Readonly<ServiceCardProps>) => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
   const { status } = useServiceAvailability();
   const { id, icon, availability, deadline } = service;
 
@@ -24,7 +26,7 @@ export const ServiceCard = ({ service }: Readonly<ServiceCardProps>) => {
           </HeadingWithIcon>
           <StatusBadge color={AVAILABILITY_COLORS[availability]}>{status(service)}</StatusBadge>
           <Text color="secondary">{t(`toetused.services.${id}.description`)}</Text>
-          <Button visualType={availability === 'opens' ? 'secondary' : 'primary'}>
+          <Button visualType={availability === 'opens' ? 'secondary' : 'primary'} fullWidth={isMobile}>
             {t(availability === 'opens' ? 'toetused.dashboard.readMore' : 'toetused.dashboard.startApplying')}
           </Button>
         </div>
