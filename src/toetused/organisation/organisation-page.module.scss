@@ -31,4 +31,11 @@
       grid-template-columns: minmax(0, 1fr) min(var(--side-column-max-width), 100% / 3);
     }
   }
+
+  &__side {
+    @include breakpoints.media-breakpoint-up(xxl) {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+    }
+  }
 }

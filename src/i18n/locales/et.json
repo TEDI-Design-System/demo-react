@@ -300,6 +300,25 @@
         "receivedAmount": "Saadud toetus",
         "missingReports": "Esitamata aruandeid",
         "empty": "Ülevaade tekib siia pärast esimese taotluse esitamist."
+      },
+      "representatives": {
+        "title": "Esindajad",
+        "add": "Lisa esindaja",
+        "open": "Ava",
+        "fields": {
+          "name": "Nimi",
+          "role": "Roll",
+          "rights": "Õigused",
+          "action": "Tegevus"
+        },
+        "role": {
+          "board-member": "Juhatuse liige",
+          "authorised": "Volitatud isik"
+        },
+        "rights": {
+          "board-member": "Esitab ja allkirjastab",
+          "authorised": "Koostab taotlusi"
+        }
       }
     },
     "dashboard": {

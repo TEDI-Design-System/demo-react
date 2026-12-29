@@ -9,6 +9,7 @@ import { GrantOverview } from './grant-overview';
 import { OrganisationDetails } from './organisation-details';
 import styles from './organisation-page.module.scss';
 import { organisationQueries } from './organisation-queries';
+import { Representatives } from './representatives';
 
 export const OrganisationPage = () => {
   const { t } = useTranslation();
@@ -36,7 +37,10 @@ const OrganisationContent = () => {
   return (
     <div className={styles['organisation-page__columns']}>
       <OrganisationDetails organisation={organisation} />
-      <GrantOverview overview={organisation.grantOverview} />
+      <Representatives representatives={organisation.representatives} />
+      <div className={styles['organisation-page__side']}>
+        <GrantOverview overview={organisation.grantOverview} />
+      </div>
     </div>
   );
 };
@@ -48,7 +52,10 @@ const OrganisationSkeleton = () => {
     <Skeleton label={t('toetused.organisationPage.loading')} completedLabel={t('toetused.organisationPage.loaded')}>
       <div className={styles['organisation-page__columns']}>
         <Skeleton.Block height={234} />
-        <Skeleton.Block height={210} />
+        <Skeleton.Block height={408} />
+        <div className={styles['organisation-page__side']}>
+          <Skeleton.Block height={210} />
+        </div>
       </div>
     </Skeleton>
   );
