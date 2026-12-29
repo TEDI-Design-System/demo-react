@@ -7,11 +7,13 @@ import {
   Text,
   useBreakpoint,
 } from '@tedi-design-system/react/tedi';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useIsMobile } from '../app-shell/use-is-mobile';
 import { TitledCard } from '../titled-card/titled-card';
 import type { Representative } from './organisation-api';
+import { RepresentativeDetails } from './representative-details';
 import styles from './representatives.module.scss';
 
 const COLUMN_CLASSES: Record<string, string> = {
@@ -66,42 +68,45 @@ const RepresentativeTable = ({ representatives }: Readonly<RepresentativesProps>
   const { t } = useTranslation();
   const breakpoint = useBreakpoint();
 
-  const columns: TableProps<Representative>['columns'] = [
-    {
-      id: 'name',
-      size: 518,
-      header: t('toetused.organisationPage.representatives.fields.name'),
-      meta: { rowHeader: true },
-      cell: ({ row: { original } }) => (
-        <>
-          <Text>{original.name}</Text>
-          <Text modifiers="small" color="secondary">
-            {original.personalCode}
-          </Text>
-        </>
-      ),
-    },
-    {
-      id: 'role',
-      size: 200,
-      header: t('toetused.organisationPage.representatives.fields.role'),
-      cell: ({ row: { original } }) => t(`toetused.organisationPage.representatives.role.${original.role}`),
-    },
-    {
-      id: 'rights',
-      size: 220,
-      header: t('toetused.organisationPage.representatives.fields.rights'),
-      cell: ({ row: { original } }) => t(`toetused.organisationPage.representatives.rights.${original.role}`),
-    },
-    {
-      id: 'action',
-      size: 110,
-      header: () => (
-        <span className="visually-hidden">{t('toetused.organisationPage.representatives.fields.action')}</span>
-      ),
-      cell: () => <OpenButton />,
-    },
-  ];
+  const columns = useMemo<TableProps<Representative>['columns']>(
+    () => [
+      {
+        id: 'name',
+        size: 518,
+        header: t('toetused.organisationPage.representatives.fields.name'),
+        meta: { rowHeader: true },
+        cell: ({ row: { original } }) => (
+          <>
+            <Text>{original.name}</Text>
+            <Text modifiers="small" color="secondary">
+              {original.personalCode}
+            </Text>
+          </>
+        ),
+      },
+      {
+        id: 'role',
+        size: 200,
+        header: t('toetused.organisationPage.representatives.fields.role'),
+        cell: ({ row: { original } }) => t(`toetused.organisationPage.representatives.role.${original.role}`),
+      },
+      {
+        id: 'rights',
+        size: 220,
+        header: t('toetused.organisationPage.representatives.fields.rights'),
+        cell: ({ row: { original } }) => t(`toetused.organisationPage.representatives.rights.${original.role}`),
+      },
+      {
+        id: 'action',
+        size: 110,
+        header: () => (
+          <span className="visually-hidden">{t('toetused.organisationPage.representatives.fields.action')}</span>
+        ),
+        cell: ({ row: { original } }) => <RepresentativeDetails representative={original} />,
+      },
+    ],
+    [t],
+  );
 
   return (
     <Table
@@ -120,37 +125,27 @@ const RepresentativeCards = ({ representatives }: Readonly<RepresentativesProps>
 
   return (
     <ul className={styles['representatives__list']}>
-      {representatives.map(({ id, name, personalCode, role }) => (
-        <li key={id}>
+      {representatives.map((representative) => (
+        <li key={representative.id}>
           <TableCard
-            title={name}
-            subtitle={personalCode}
+            title={representative.name}
+            subtitle={representative.personalCode}
             layout="vertical"
             rowGap="var(--layout-grid-gutters-08)"
             rows={[
               {
                 label: t('toetused.organisationPage.representatives.fields.role'),
-                value: t(`toetused.organisationPage.representatives.role.${role}`),
+                value: t(`toetused.organisationPage.representatives.role.${representative.role}`),
               },
               {
                 label: t('toetused.organisationPage.representatives.fields.rights'),
-                value: t(`toetused.organisationPage.representatives.rights.${role}`),
+                value: t(`toetused.organisationPage.representatives.rights.${representative.role}`),
               },
             ]}
-            actions={<OpenButton />}
+            actions={<RepresentativeDetails representative={representative} />}
           />
         </li>
       ))}
     </ul>
-  );
-};
-
-const OpenButton = () => {
-  const { t } = useTranslation();
-
-  return (
-    <Button size="small" visualType="secondary">
-      {t('toetused.organisationPage.representatives.open')}
-    </Button>
   );
 };

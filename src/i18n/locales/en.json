@@ -318,6 +318,18 @@
         "rights": {
           "board-member": "Submits and signs",
           "authorised": "Prepares applications"
+        },
+        "details": {
+          "personalCode": "Personal code",
+          "validity": "Authorisation valid",
+          "grantedBy": "Authorised by",
+          "email": "Email",
+          "remove": "Remove representative",
+          "edit": "Edit",
+          "rights": {
+            "board-member": "Submits and signs",
+            "authorised": "Prepares and edits applications, does not sign"
+          }
         }
       }
     },
