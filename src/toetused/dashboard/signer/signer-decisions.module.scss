@@ -2,8 +2,10 @@
 
 .signer-decisions {
   &__processor {
+    --processor-filter-width: 280px;
+
     @include breakpoints.media-breakpoint-up(xxl) {
-      width: 17.5rem;
+      width: var(--processor-filter-width);
     }
   }
 }

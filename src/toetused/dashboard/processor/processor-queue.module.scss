@@ -2,7 +2,9 @@
 
 .processor-queue {
   &__search {
-    max-width: 27.5rem;
+    --search-max-width: 440px;
+
+    max-width: var(--search-max-width);
   }
 
   &__filters {
