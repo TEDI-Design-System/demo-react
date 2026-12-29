@@ -1,15 +1,15 @@
 .dashboard-card {
   &__header {
     display: flex;
-    gap: var(--layout-grid-gutters-16);
-    align-items: flex-start;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-04);
   }
 
   &__title {
     display: flex;
-    flex-direction: column;
-    gap: var(--layout-grid-gutters-04);
+    gap: var(--layout-grid-gutters-16);
+    align-items: center;
+    justify-content: space-between;
   }
 
   &__content {

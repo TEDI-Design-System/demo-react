@@ -105,7 +105,11 @@ const ApplicationTable = () => {
     <DashboardCard
       title={t('toetused.dashboard.applications.title')}
       subtitle={t('toetused.dashboard.applications.subtitle', { inReview: data.inReview, completed: data.completed })}
-      showAll
+      action={
+        <Button visualType="link" iconRight="arrow_forward">
+          {t('toetused.dashboard.showAll')}
+        </Button>
+      }
     >
       <Table data={data.latest} columns={columns} getRowId={getRowId} columnProps={columnProps} borderless />
     </DashboardCard>

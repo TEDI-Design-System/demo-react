@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
+import { AppLink } from '../../../../navigation/app-link/app-link';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { IconCardButton } from '../../../icon-card-button/icon-card-button';
 import type { Service } from '../../../services/service';
@@ -22,8 +23,11 @@ export const DashboardNewApplication = () => {
     <DashboardSectionCard
       title={t('toetused.dashboard.newApplication.title')}
       skeletonHeight={240}
-      showAll={!isMobile}
-      footerAction={isMobile ? t('toetused.allServices') : undefined}
+      action={
+        <AppLink to="/toetused/teenused" underline={false} iconRight={isMobile ? undefined : 'arrow_forward'}>
+          {t(isMobile ? 'toetused.allServices' : 'toetused.dashboard.showAll')}
+        </AppLink>
+      }
     >
       <NewApplicationList />
     </DashboardSectionCard>

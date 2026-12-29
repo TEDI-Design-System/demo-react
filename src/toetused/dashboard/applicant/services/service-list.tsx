@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Button } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
+import { AppLink } from '../../../../navigation/app-link/app-link';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { IconCardButton } from '../../../icon-card-button/icon-card-button';
 import { useServiceAvailability } from '../../../services/service-availability';
@@ -30,9 +30,9 @@ export const ServiceList = () => {
             />
           ))}
         </div>
-        <Button visualType="secondary" fullWidth>
+        <AppLink to="/toetused/teenused" visualType="secondary" underline={false} fullWidth>
           {t('toetused.allServices')}
-        </Button>
+        </AppLink>
       </div>
     );
   }

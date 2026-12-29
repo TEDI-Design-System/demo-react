@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Separator, Text } from '@tedi-design-system/react/tedi';
+import { Button, Separator, Text } from '@tedi-design-system/react/tedi';
 import dayjs from 'dayjs';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -26,8 +26,11 @@ export const DashboardNotifications = () => {
     <DashboardSectionCard
       title={t('toetused.dashboard.notifications.title')}
       skeletonHeight={220}
-      showAll={!isMobile}
-      footerAction={isMobile ? t('toetused.dashboard.notifications.all') : undefined}
+      action={
+        <Button visualType="link" iconRight={isMobile ? undefined : 'arrow_forward'}>
+          {t(isMobile ? 'toetused.dashboard.notifications.all' : 'toetused.dashboard.showAll')}
+        </Button>
+      }
     >
       <NotificationList />
     </DashboardSectionCard>

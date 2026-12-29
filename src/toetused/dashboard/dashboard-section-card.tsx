@@ -9,8 +9,7 @@ interface DashboardSectionCardProps {
   title: string;
   subtitle?: ReactNode;
   skeletonHeight: number;
-  showAll?: boolean;
-  footerAction?: string;
+  action?: ReactNode;
   small?: boolean;
   children: ReactNode;
 }
@@ -19,15 +18,14 @@ export const DashboardSectionCard = ({
   title,
   subtitle,
   skeletonHeight,
-  showAll,
-  footerAction,
+  action,
   small,
   children,
 }: Readonly<DashboardSectionCardProps>) => {
   const { t } = useTranslation();
 
   return (
-    <DashboardCard title={title} subtitle={subtitle} showAll={showAll} footerAction={footerAction} small={small}>
+    <DashboardCard title={title} subtitle={subtitle} action={action} small={small}>
       <AsyncSection
         fallback={<SectionSkeleton title={title} height={skeletonHeight} />}
         errorTitle={t('toetused.dashboard.section.error')}
