@@ -1,8 +1,9 @@
-import { Separator, TextGroup } from '@tedi-design-system/react/tedi';
+import { Separator } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { formatDate } from '../format/format';
 import { TitledCard } from '../titled-card/titled-card';
+import { FieldList } from './field-list';
 import type { Organisation } from './organisation-api';
 import styles from './organisation-details.module.scss';
 
@@ -52,16 +53,3 @@ export const OrganisationDetails = ({ organisation }: Readonly<OrganisationDetai
     </TitledCard>
   );
 };
-
-interface FieldListProps {
-  fields: { label: string; value: string }[];
-}
-
-const FieldList = ({ fields }: Readonly<FieldListProps>) => (
-  <TextGroup.List
-    type="vertical"
-    sm={{ type: 'horizontal', labelWidth: '12.25rem' }}
-    rowGap="var(--organisation-details-row-gap)"
-    items={fields}
-  />
-);

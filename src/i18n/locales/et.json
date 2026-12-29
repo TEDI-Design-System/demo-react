@@ -292,6 +292,14 @@
       "activityArea": {
         "culture": "kultuur",
         "community": "kogukond"
+      },
+      "grantOverview": {
+        "title": "Toetuste ülevaade",
+        "applications": "Taotlusi kokku",
+        "approved": "Rahuldatud",
+        "receivedAmount": "Saadud toetus",
+        "missingReports": "Esitamata aruandeid",
+        "empty": "Ülevaade tekib siia pärast esimese taotluse esitamist."
       }
     },
     "dashboard": {

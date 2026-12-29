@@ -292,6 +292,14 @@
       "activityArea": {
         "culture": "culture",
         "community": "community"
+      },
+      "grantOverview": {
+        "title": "Grant overview",
+        "applications": "Total applications",
+        "approved": "Approved",
+        "receivedAmount": "Grants received",
+        "missingReports": "Reports not submitted",
+        "empty": "The overview appears here after you submit your first application."
       }
     },
     "dashboard": {

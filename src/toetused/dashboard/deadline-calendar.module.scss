@@ -48,7 +48,7 @@
   &--small {
     grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr);
 
-    @include breakpoints.media-breakpoint-up(xxxl) {
+    @include breakpoints.media-breakpoint-up(xxl) {
       column-gap: var(--layout-grid-gutters-48);
     }
   }

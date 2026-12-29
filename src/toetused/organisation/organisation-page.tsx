@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { AppLink } from '../../navigation/app-link/app-link';
 import { AsyncSection } from '../async-section/async-section';
 import { useUserId } from '../session/use-user-id';
+import { GrantOverview } from './grant-overview';
 import { OrganisationDetails } from './organisation-details';
 import styles from './organisation-page.module.scss';
 import { organisationQueries } from './organisation-queries';
@@ -32,7 +33,12 @@ export const OrganisationPage = () => {
 const OrganisationContent = () => {
   const { data: organisation } = useSuspenseQuery(organisationQueries.detail(useUserId()));
 
-  return <OrganisationDetails organisation={organisation} />;
+  return (
+    <div className={styles['organisation-page__columns']}>
+      <OrganisationDetails organisation={organisation} />
+      <GrantOverview overview={organisation.grantOverview} />
+    </div>
+  );
 };
 
 const OrganisationSkeleton = () => {
@@ -40,7 +46,10 @@ const OrganisationSkeleton = () => {
 
   return (
     <Skeleton label={t('toetused.organisationPage.loading')} completedLabel={t('toetused.organisationPage.loaded')}>
-      <Skeleton.Block height={234} />
+      <div className={styles['organisation-page__columns']}>
+        <Skeleton.Block height={234} />
+        <Skeleton.Block height={210} />
+      </div>
     </Skeleton>
   );
 };

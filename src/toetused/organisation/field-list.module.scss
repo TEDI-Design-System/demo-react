@@ -1,0 +1,9 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.field-list {
+  --field-list-row-gap: var(--layout-grid-gutters-08);
+
+  @include breakpoints.media-breakpoint-up(sm) {
+    --field-list-row-gap: var(--layout-grid-gutters-04);
+  }
+}

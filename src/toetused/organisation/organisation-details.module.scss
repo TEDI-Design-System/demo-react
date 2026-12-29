@@ -1,13 +1,11 @@
 @use '@tedi-design-system/core/bootstrap-utility/breakpoints';
 
 .organisation-details {
-  --organisation-details-row-gap: var(--layout-grid-gutters-08);
-
   display: grid;
-  gap: var(--organisation-details-row-gap);
+  gap: var(--layout-grid-gutters-08);
 
   @include breakpoints.media-breakpoint-up(sm) {
-    --organisation-details-row-gap: var(--layout-grid-gutters-04);
+    gap: var(--layout-grid-gutters-04);
   }
 
   @include breakpoints.media-breakpoint-up(xl) {
