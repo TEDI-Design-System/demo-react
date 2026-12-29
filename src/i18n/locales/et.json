@@ -247,6 +247,25 @@
       "action": {
         "missing": "Alusta",
         "approved": "Ava"
+      },
+      "steps": {
+        "title": "Aruande koostamine",
+        "overview": {
+          "title": "Tegevuste ülevaade",
+          "text": "Kirjelda, kas projekt toimus plaanipäraselt, osalejate tegelik arv ja peamised tulemused."
+        },
+        "costs": {
+          "title": "Tegelikud kulud",
+          "text": "Võrdle iga kulurida eelarvega. Selgita üle 10% erinevusi."
+        },
+        "documents": {
+          "title": "Kuludokumendid",
+          "text": "Lisa arved, maksekorraldused ja vabatahtliku töö tabel."
+        },
+        "submission": {
+          "title": "Esitamine",
+          "text": "Kinnita andmed ja allkirjasta. Menetleja vaatab aruande üle 20 tööpäeva jooksul."
+        }
       }
     },
     "dashboard": {

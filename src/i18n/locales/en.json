@@ -247,6 +247,25 @@
       "action": {
         "missing": "Start",
         "approved": "Open"
+      },
+      "steps": {
+        "title": "Preparing a report",
+        "overview": {
+          "title": "Overview of activities",
+          "text": "Describe whether the project went as planned, the actual number of participants and the main results."
+        },
+        "costs": {
+          "title": "Actual costs",
+          "text": "Compare each cost line with the budget. Explain differences of more than 10%."
+        },
+        "documents": {
+          "title": "Expense documents",
+          "text": "Add invoices, payment orders and the volunteer work table."
+        },
+        "submission": {
+          "title": "Submission",
+          "text": "Confirm the details and sign. The processor reviews the report within 20 working days."
+        }
       }
     },
     "dashboard": {

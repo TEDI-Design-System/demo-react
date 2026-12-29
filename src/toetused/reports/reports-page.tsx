@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AppLink } from '../../navigation/app-link/app-link';
 import { AsyncSection } from '../async-section/async-section';
 import { ReportContracts } from './report-contracts';
+import { ReportSteps } from './report-steps';
 import styles from './reports-page.module.scss';
 
 export const ReportsPage = () => {
@@ -22,6 +23,7 @@ export const ReportsPage = () => {
       <AsyncSection fallback={<ContractsSkeleton />} errorTitle={t('toetused.reports.contracts.error')}>
         <ReportContracts />
       </AsyncSection>
+      <ReportSteps />
     </div>
   );
 };
