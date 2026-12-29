@@ -28,6 +28,12 @@ npm run format:check # Prettier without writing
 
 There are no tests yet. TypeScript strict mode, ESLint and the build are the checks; CI runs lint, format check, type check and build on pull requests.
 
+Check UI changes in a browser at 360, 992, 1200 and 1920 px, in both languages and in dark mode:
+
+- Log in by setting `sessionStorage['toetused.session']` to `{"userId":"mari"}` (other users: `USER_IDS` in `src/toetused/session/users.ts`).
+- Fail a request by setting `sessionStorage['toetused.mockError']` to a resource name in the mock store, for example `contracts`.
+- 992 px is the tightest desktop width: the side navigation leaves about 620 px inside a card. TEDI's `Table` scrolls inside its own container, so a page without sideways scroll can still have a cut-off table. Measure the container too.
+
 ## Structure
 
 ```
