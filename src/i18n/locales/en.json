@@ -211,6 +211,8 @@
     "servicesPage": {
       "title": "Services",
       "intro": "Choose the service you want to apply for. Drafts in progress are under “My applications”.",
+      "search": "Search services",
+      "noResults": "No services match your search.",
       "short": {
         "intro": "Choose the service you want to apply for."
       }

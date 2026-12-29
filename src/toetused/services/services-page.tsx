@@ -1,5 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { Breadcrumbs, Heading, Text } from '@tedi-design-system/react/tedi';
+import { Breadcrumbs, EmptyState, Heading, Search, Text } from '@tedi-design-system/react/tedi';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AppLink } from '../../navigation/app-link/app-link';
@@ -13,6 +14,7 @@ import styles from './services-page.module.scss';
 export const ServicesPage = () => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
+  const [searchText, setSearchText] = useState('');
 
   return (
     <div className={styles['services-page']}>
@@ -24,15 +26,43 @@ export const ServicesPage = () => {
         <Heading element="h1">{t('toetused.servicesPage.title')}</Heading>
         <Text color="secondary">{t(`toetused.servicesPage.${isMobile ? 'short.intro' : 'intro'}`)}</Text>
       </div>
+      <div className={styles['services-page__search']}>
+        <Search
+          id="service-search"
+          label={t('toetused.servicesPage.search')}
+          hideLabel={!isMobile}
+          placeholder={isMobile ? undefined : t('toetused.servicesPage.search')}
+          size={isMobile ? 'default' : 'large'}
+          value={searchText}
+          onChange={setSearchText}
+        />
+      </div>
       <AsyncSection fallback={<ServiceGridSkeleton />} errorTitle={t('toetused.dashboard.servicesError')}>
-        <Services />
+        <Services searchText={searchText} />
       </AsyncSection>
     </div>
   );
 };
 
-const Services = () => {
+interface ServicesProps {
+  searchText: string;
+}
+
+const Services = ({ searchText }: Readonly<ServicesProps>) => {
+  const { t } = useTranslation();
   const { data: services } = useSuspenseQuery(serviceQueries.list());
 
-  return <ServiceGrid services={services} />;
+  const query = searchText.trim().toLowerCase();
+  const shown = services.filter(({ id }) =>
+    [t(`toetused.services.${id}.name`), t(`toetused.services.${id}.description`)].some((text) =>
+      text.toLowerCase().includes(query),
+    ),
+  );
+
+  return (
+    <div>
+      <div role="status">{shown.length === 0 && <EmptyState>{t('toetused.servicesPage.noResults')}</EmptyState>}</div>
+      <ServiceGrid services={shown} />
+    </div>
+  );
 };

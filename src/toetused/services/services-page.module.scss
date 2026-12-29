@@ -14,4 +14,10 @@
     flex-direction: column;
     gap: var(--layout-grid-gutters-08);
   }
+
+  &__search {
+    --search-max-width: 528px;
+
+    max-width: var(--search-max-width);
+  }
 }

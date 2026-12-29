@@ -211,6 +211,8 @@
     "servicesPage": {
       "title": "Teenused",
       "intro": "Vali teenus, mida soovid taotleda. Pooleli olevad taotlused leiad menüüst „Minu taotlused“.",
+      "search": "Otsi teenust",
+      "noResults": "Otsingule ei vasta ükski teenus.",
       "short": {
         "intro": "Vali teenus, mida soovid taotleda."
       }
