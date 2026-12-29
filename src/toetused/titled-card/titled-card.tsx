@@ -2,9 +2,9 @@ import { Card, Heading, Text } from '@tedi-design-system/react/tedi';
 import type { ReactNode } from 'react';
 
 import { useIsMobile } from '../app-shell/use-is-mobile';
-import styles from './dashboard-card.module.scss';
+import styles from './titled-card.module.scss';
 
-interface DashboardCardProps {
+interface TitledCardProps {
   title: string;
   subtitle?: ReactNode;
   action?: ReactNode;
@@ -14,7 +14,7 @@ interface DashboardCardProps {
 
 const SMALL_HEADER_PADDING = { vertical: 0.75, horizontal: 1 } as const;
 
-export const DashboardCard = ({ title, subtitle, action, small, children }: Readonly<DashboardCardProps>) => {
+export const TitledCard = ({ title, subtitle, action, small, children }: Readonly<TitledCardProps>) => {
   const isMobile = useIsMobile();
 
   return (
@@ -23,13 +23,13 @@ export const DashboardCard = ({ title, subtitle, action, small, children }: Read
         background="secondary"
         hasSeparator
         padding={small ? SMALL_HEADER_PADDING : undefined}
-        className={styles['dashboard-card__header']}
+        className={styles['titled-card__header']}
       >
-        <div className={styles['dashboard-card__title']}>
+        <div className={styles['titled-card__title']}>
           <Heading element="h2" modifiers={small ? 'h4' : 'h3'}>
             {title}
           </Heading>
-          {action && !isMobile && <div className={styles['dashboard-card__action']}>{action}</div>}
+          {action && !isMobile && <div className={styles['titled-card__action']}>{action}</div>}
         </div>
         {subtitle && (
           <Text color="secondary" modifiers={small ? 'small' : undefined}>
@@ -39,7 +39,7 @@ export const DashboardCard = ({ title, subtitle, action, small, children }: Read
       </Card.Header>
       <Card.Content padding={small ? 0.75 : undefined}>
         {action && isMobile ? (
-          <div className={styles['dashboard-card__content']}>
+          <div className={styles['titled-card__content']}>
             {children}
             <div>{action}</div>
           </div>

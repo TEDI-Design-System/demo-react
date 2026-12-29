@@ -7,7 +7,7 @@ import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatAmount, formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
-import { DashboardCard } from '../../dashboard-card';
+import { TitledCard } from '../../../titled-card/titled-card';
 import { MetaLine } from '../../meta-line';
 import { isCompleted, isInReview, STATUS_COLORS } from '../application-status';
 import type { Application } from '../dashboard-api';
@@ -102,7 +102,7 @@ const ApplicationTable = () => {
   ];
 
   return (
-    <DashboardCard
+    <TitledCard
       title={t('toetused.dashboard.applications.title')}
       subtitle={t('toetused.dashboard.applications.subtitle', { inReview: data.inReview, completed: data.completed })}
       action={
@@ -112,7 +112,7 @@ const ApplicationTable = () => {
       }
     >
       <Table data={data.latest} columns={columns} getRowId={getRowId} columnProps={columnProps} borderless />
-    </DashboardCard>
+    </TitledCard>
   );
 };
 

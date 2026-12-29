@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
-import { DashboardCard } from '../../dashboard-card';
+import { TitledCard } from '../../../titled-card/titled-card';
 import { MetaLine } from '../../meta-line';
 import { STATUS_COLORS } from '../application-status';
 import { dashboardQueries } from '../dashboard-queries';
@@ -22,7 +22,7 @@ export const DashboardDrafts = () => {
   if (drafts.length === 0) return null;
 
   return (
-    <DashboardCard
+    <TitledCard
       title={t(isMobile ? 'toetused.dashboard.drafts.titleShort' : 'toetused.dashboard.drafts.title')}
       subtitle={isMobile ? undefined : t('toetused.dashboard.drafts.subtitle')}
     >
@@ -34,7 +34,7 @@ export const DashboardDrafts = () => {
           </Fragment>
         ))}
       </div>
-    </DashboardCard>
+    </TitledCard>
   );
 };
 
