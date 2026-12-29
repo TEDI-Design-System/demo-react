@@ -24,7 +24,8 @@
       "label": "Põhimenüü",
       "dashboard": "Töölaud",
       "services": "Teenused",
-      "reports": "Aruandlus"
+      "reports": "Aruandlus",
+      "organisation": "Organisatsioon"
     },
     "maintenance": {
       "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
@@ -266,6 +267,31 @@
           "title": "Esitamine",
           "text": "Kinnita andmed ja allkirjasta. Menetleja vaatab aruande üle 20 tööpäeva jooksul."
         }
+      }
+    },
+    "organisationPage": {
+      "title": "Organisatsioon",
+      "intro": "Esindatava organisatsiooni andmed äriregistrist ja organisatsiooni nimel tegutsevad isikud.",
+      "loading": "Organisatsiooni andmed laadivad",
+      "loaded": "Organisatsiooni andmed laaditud",
+      "error": "Organisatsiooni andmeid ei õnnestunud laadida.",
+      "details": {
+        "updated": "Andmed äriregistrist, uuendatud {{date}}"
+      },
+      "fields": {
+        "registryCode": "Registrikood",
+        "legalForm": "Õiguslik vorm",
+        "address": "Aadress",
+        "activityAreas": "Tegevusala",
+        "boardMembers": "Juhatuse liikmed",
+        "bankAccount": "Pangakonto"
+      },
+      "legalForm": {
+        "nonProfit": "Mittetulundusühing"
+      },
+      "activityArea": {
+        "culture": "kultuur",
+        "community": "kogukond"
       }
     },
     "dashboard": {

@@ -24,7 +24,8 @@
       "label": "Main menu",
       "dashboard": "Dashboard",
       "services": "Services",
-      "reports": "Reports"
+      "reports": "Reports",
+      "organisation": "Organisation"
     },
     "maintenance": {
       "title": "Scheduled maintenance on {{date}}, 22:00–02:00",
@@ -266,6 +267,31 @@
           "title": "Submission",
           "text": "Confirm the details and sign. The processor reviews the report within 20 working days."
         }
+      }
+    },
+    "organisationPage": {
+      "title": "Organisation",
+      "intro": "Details of the organisation you represent from the business register, and the people who act on its behalf.",
+      "loading": "Loading organisation details",
+      "loaded": "Organisation details loaded",
+      "error": "Organisation details could not be loaded.",
+      "details": {
+        "updated": "Data from the business register, updated {{date}}"
+      },
+      "fields": {
+        "registryCode": "Registry code",
+        "legalForm": "Legal form",
+        "address": "Address",
+        "activityAreas": "Field of activity",
+        "boardMembers": "Board members",
+        "bankAccount": "Bank account"
+      },
+      "legalForm": {
+        "nonProfit": "Non-profit association"
+      },
+      "activityArea": {
+        "culture": "culture",
+        "community": "community"
       }
     },
     "dashboard": {
