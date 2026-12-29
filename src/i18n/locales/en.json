@@ -23,7 +23,8 @@
     "navigation": {
       "label": "Main menu",
       "dashboard": "Dashboard",
-      "services": "Services"
+      "services": "Services",
+      "reports": "Reports"
     },
     "maintenance": {
       "title": "Scheduled maintenance on {{date}}, 22:00–02:00",
@@ -215,6 +216,37 @@
       "noResults": "No services match your search.",
       "short": {
         "intro": "Choose the service you want to apply for."
+      }
+    },
+    "reports": {
+      "title": "Reports",
+      "intro": "Contracts and reports for the grants you have received. Submit each report by the deadline in the contract.",
+      "missing": {
+        "title": "Report due {{date}}",
+        "text": "The final report for {{title}} ({{number}}) has not been submitted."
+      },
+      "contracts": {
+        "title": "Grant contracts",
+        "empty": "You have no grant contracts yet.",
+        "loading": "Loading grant contracts",
+        "loaded": "Grant contracts loaded",
+        "error": "Grant contracts could not be loaded."
+      },
+      "fields": {
+        "project": "Project",
+        "contract": "Contract",
+        "amount": "Grant",
+        "deadline": "Report deadline",
+        "status": "Status",
+        "action": "Action"
+      },
+      "status": {
+        "missing": "Report not submitted",
+        "approved": "Report approved"
+      },
+      "action": {
+        "missing": "Start",
+        "approved": "Open"
       }
     },
     "dashboard": {

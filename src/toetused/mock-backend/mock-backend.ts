@@ -1,6 +1,7 @@
 import type { ApplicationRecord } from './application-record';
 import { ACTIVITY } from './fixtures/activity';
 import { APPLICATIONS } from './fixtures/applications';
+import { CONTRACTS } from './fixtures/contracts';
 import { DEADLINES } from './fixtures/deadlines';
 import { NOTIFICATIONS } from './fixtures/notifications';
 import { OTHER_APPLICATIONS } from './fixtures/other-applications';
@@ -18,6 +19,7 @@ const applications: ApplicationRecord[] = [...APPLICATIONS, ...OTHER_APPLICATION
 export const store = {
   services: SERVICES,
   applications,
+  contracts: CONTRACTS,
   activity: ACTIVITY,
   notifications: NOTIFICATIONS,
   deadlines: DEADLINES,
