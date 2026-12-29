@@ -324,12 +324,17 @@
           "validity": "Authorisation valid",
           "grantedBy": "Authorised by",
           "email": "Email",
-          "remove": "Remove representative",
           "edit": "Edit",
           "rights": {
             "board-member": "Submits and signs",
             "authorised": "Prepares and edits applications, does not sign"
           }
+        },
+        "removal": {
+          "remove": "Remove representative",
+          "title": "Remove representative?",
+          "text": "{{name}} will no longer be able to prepare applications on behalf of the organisation.",
+          "cancel": "Cancel"
         }
       }
     },

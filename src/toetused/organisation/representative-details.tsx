@@ -1,9 +1,12 @@
-import { Button, Modal } from '@tedi-design-system/react/tedi';
+import { Button, Modal, Sheet } from '@tedi-design-system/react/tedi';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useIsMobile } from '../app-shell/use-is-mobile';
 import { formatDate } from '../format/format';
 import { FieldList } from './field-list';
 import type { Representative } from './organisation-api';
+import { RemoveRepresentative } from './remove-representative';
 
 interface RepresentativeDetailsProps {
   representative: Representative;
@@ -11,30 +14,48 @@ interface RepresentativeDetailsProps {
 
 export const RepresentativeDetails = ({ representative }: Readonly<RepresentativeDetailsProps>) => {
   const { t } = useTranslation();
+  const isMobile = useIsMobile();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const openButton = (
+    <Button size="small" visualType="secondary">
+      {t('toetused.organisationPage.representatives.open')}
+      <span className="visually-hidden"> {representative.name}</span>
+    </Button>
+  );
+  const actions = representative.role === 'authorised' && (
+    <>
+      <RemoveRepresentative name={representative.name} onConfirm={() => setIsOpen(false)} />
+      <Button visualType="secondary" iconLeft="edit">
+        {t('toetused.organisationPage.representatives.details.edit')}
+      </Button>
+    </>
+  );
+
+  if (isMobile) {
+    return (
+      <Sheet open={isOpen} onToggle={setIsOpen}>
+        <Sheet.Trigger>{openButton}</Sheet.Trigger>
+        <Sheet.Content>
+          <Sheet.Header title={representative.name} closeButton />
+          <Sheet.Body>
+            <RepresentativeFields representative={representative} />
+          </Sheet.Body>
+          {actions && <Sheet.Footer align="right">{actions}</Sheet.Footer>}
+        </Sheet.Content>
+      </Sheet>
+    );
+  }
 
   return (
-    <Modal>
-      <Modal.Trigger>
-        <Button size="small" visualType="secondary">
-          {t('toetused.organisationPage.representatives.open')}
-          <span className="visually-hidden"> {representative.name}</span>
-        </Button>
-      </Modal.Trigger>
+    <Modal open={isOpen} onToggle={setIsOpen}>
+      <Modal.Trigger>{openButton}</Modal.Trigger>
       <Modal.Content position="right" width="sm">
         <Modal.Header title={representative.name} />
         <Modal.Body>
           <RepresentativeFields representative={representative} />
         </Modal.Body>
-        {representative.role === 'authorised' && (
-          <Modal.Footer>
-            <Button visualType="neutral" color="danger">
-              {t('toetused.organisationPage.representatives.details.remove')}
-            </Button>
-            <Button visualType="secondary" iconLeft="edit">
-              {t('toetused.organisationPage.representatives.details.edit')}
-            </Button>
-          </Modal.Footer>
-        )}
+        {actions && <Modal.Footer>{actions}</Modal.Footer>}
       </Modal.Content>
     </Modal>
   );

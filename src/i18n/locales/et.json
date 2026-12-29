@@ -324,12 +324,17 @@
           "validity": "Volitus kehtib",
           "grantedBy": "Volituse andis",
           "email": "E-post",
-          "remove": "Eemalda esindaja",
           "edit": "Muuda",
           "rights": {
             "board-member": "Esitab ja allkirjastab",
             "authorised": "Koostab ja muudab taotlusi, ei allkirjasta"
           }
+        },
+        "removal": {
+          "remove": "Eemalda esindaja",
+          "title": "Eemalda esindaja?",
+          "text": "{{name}} ei saa enam organisatsiooni nimel taotlusi koostada.",
+          "cancel": "Katkesta"
         }
       }
     },
