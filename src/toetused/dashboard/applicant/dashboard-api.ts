@@ -87,8 +87,6 @@ export const getNotifications = (userId: UserId, signal: AbortSignal): Promise<U
     signal,
   );
 
-export const getServices = (signal: AbortSignal): Promise<Service[]> => respond('services', store.services, signal);
-
 export const getDeadlines = (userId: UserId, signal: AbortSignal): Promise<Deadline[]> =>
   respond(
     'deadlines',

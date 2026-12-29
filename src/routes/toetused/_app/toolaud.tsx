@@ -6,6 +6,7 @@ import { DashboardError } from '../../../toetused/dashboard/dashboard-error';
 import { DashboardSkeleton } from '../../../toetused/dashboard/dashboard-skeleton';
 import { processorQueries } from '../../../toetused/dashboard/processor/processor-queries';
 import { signerQueries } from '../../../toetused/dashboard/signer/signer-queries';
+import { serviceQueries } from '../../../toetused/services/service-queries';
 import { USERS } from '../../../toetused/session/users';
 
 export const Route = createFileRoute('/toetused/_app/toolaud')({
@@ -24,7 +25,7 @@ export const Route = createFileRoute('/toetused/_app/toolaud')({
     void queryClient.query(dashboardQueries.activity(userId)).catch(() => undefined);
     void queryClient.query(dashboardQueries.notifications(userId)).catch(() => undefined);
     void queryClient.query(dashboardQueries.deadlines(userId)).catch(() => undefined);
-    void queryClient.query(dashboardQueries.services()).catch(() => undefined);
+    void queryClient.query(serviceQueries.list()).catch(() => undefined);
     await queryClient.query(dashboardQueries.applications(userId));
   },
   pendingComponent: DashboardSkeleton,

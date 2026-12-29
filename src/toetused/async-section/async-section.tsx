@@ -6,13 +6,13 @@ import { RetryAlert } from './retry-alert';
 
 const getResetKey = () => 'section';
 
-interface DashboardSectionProps {
+interface AsyncSectionProps {
   fallback: ReactNode;
   errorTitle: string;
   children: ReactNode;
 }
 
-export const DashboardSection = ({ fallback, errorTitle, children }: Readonly<DashboardSectionProps>) => {
+export const AsyncSection = ({ fallback, errorTitle, children }: Readonly<AsyncSectionProps>) => {
   // CatchBoundary renders errorComponent as a component: a new function would remount the Alert on every render
   const errorComponent = useCallback(
     ({ reset }: { reset: () => void }) => <SectionError title={errorTitle} reset={reset} />,

@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { IconCardButton } from '../../../icon-card-button/icon-card-button';
 import type { Service } from '../../../services/service';
+import { useServiceAvailability } from '../../../services/service-availability';
+import { serviceQueries } from '../../../services/service-queries';
 import { DashboardSectionCard } from '../../dashboard-section-card';
-import { dashboardQueries } from '../dashboard-queries';
-import { useServiceAvailability } from '../services/service-availability';
 import styles from './dashboard-new-application.module.scss';
 
 const SHOWN_COUNT = 3;
@@ -34,7 +34,7 @@ const NewApplicationList = () => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const { statusWithDeadline } = useServiceAvailability();
-  const { data: services } = useSuspenseQuery({ ...dashboardQueries.services(), select: selectOpen });
+  const { data: services } = useSuspenseQuery({ ...serviceQueries.list(), select: selectOpen });
 
   return (
     <div className={styles['dashboard-new-application']}>
