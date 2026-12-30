@@ -28,7 +28,7 @@
       "organisation": "Organisatsioon"
     },
     "profileMenu": {
-      "myData": "Minu andmed",
+      "profile": "Minu andmed",
       "notificationSettings": "Teavituste seaded"
     },
     "maintenance": {
@@ -342,7 +342,7 @@
         }
       }
     },
-    "myDataPage": {
+    "profilePage": {
       "title": "Minu andmed",
       "intro": "Rahvastikuregistri andmed uuenevad automaatselt. Kontaktandmeid ja teavitusi saad ise muuta.",
       "introWithoutNotifications": "Rahvastikuregistri andmed uuenevad automaatselt. Kontaktandmeid saad ise muuta.",

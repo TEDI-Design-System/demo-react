@@ -32,7 +32,7 @@ export interface NotificationSettings {
   language: Language;
 }
 
-export interface MyData {
+export interface Profile {
   userId: UserId;
   personalCode: string;
   birthDate: string;
@@ -46,34 +46,34 @@ export interface MyData {
   notifications: NotificationSettings | null;
 }
 
-const findMyData = (userId: UserId) => {
-  const myData = store.myData.find((candidate) => candidate.userId === userId);
+const findProfile = (userId: UserId) => {
+  const profile = store.profiles.find((candidate) => candidate.userId === userId);
 
-  if (!myData) throw new Error(`Mock api error: no personal data for ${userId}`);
+  if (!profile) throw new Error(`Mock api error: no personal data for ${userId}`);
 
-  return myData;
+  return profile;
 };
 
-export const getMyData = async (userId: UserId, signal: AbortSignal): Promise<MyData> =>
-  respond('myData', findMyData(userId), signal);
+export const getProfile = async (userId: UserId, signal: AbortSignal): Promise<Profile> =>
+  respond('profiles', findProfile(userId), signal);
 
-export const updateContact = async (userId: UserId, contact: Contact): Promise<MyData> => {
-  await respond('myData', null);
+export const updateContact = async (userId: UserId, contact: Contact): Promise<Profile> => {
+  await respond('profiles', null);
 
-  const myData = findMyData(userId);
-  myData.contact = contact;
+  const profile = findProfile(userId);
+  profile.contact = contact;
 
-  return structuredClone(myData);
+  return structuredClone(profile);
 };
 
-export const updateNotifications = async (userId: UserId, changes: Partial<NotificationSettings>): Promise<MyData> => {
-  await respond('myData', null);
+export const updateNotifications = async (userId: UserId, changes: Partial<NotificationSettings>): Promise<Profile> => {
+  await respond('profiles', null);
 
-  const myData = findMyData(userId);
+  const profile = findProfile(userId);
 
-  if (!myData.notifications) throw new Error(`Mock api error: no notification settings for ${userId}`);
+  if (!profile.notifications) throw new Error(`Mock api error: no notification settings for ${userId}`);
 
-  myData.notifications = { ...myData.notifications, ...changes };
+  profile.notifications = { ...profile.notifications, ...changes };
 
-  return structuredClone(myData);
+  return structuredClone(profile);
 };

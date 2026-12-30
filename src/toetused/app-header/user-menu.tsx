@@ -47,7 +47,7 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
   const pageItems = (
     <>
       <AppLink to="/toetused/minu-andmed" underline={false} onClick={() => setMenuKey((key) => key + 1)}>
-        {t('toetused.profileMenu.myData')}
+        {t('toetused.profileMenu.profile')}
       </AppLink>
       <Button visualType="link" underline={false}>
         {t('toetused.profileMenu.notificationSettings')}

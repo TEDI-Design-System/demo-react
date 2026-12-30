@@ -2,12 +2,12 @@ import { queryOptions } from '@tanstack/react-query';
 
 import { userQueryScope } from '../session/user-query-scope';
 import type { UserId } from '../session/users';
-import { getMyData } from './my-data-api';
+import { getProfile } from './profile-api';
 
-export const myDataQueries = {
+export const profileQueries = {
   detail: (userId: UserId) =>
     queryOptions({
-      queryKey: [...userQueryScope(userId), 'my-data'] as const,
-      queryFn: ({ signal }) => getMyData(userId, signal),
+      queryKey: [...userQueryScope(userId), 'profile'] as const,
+      queryFn: ({ signal }) => getProfile(userId, signal),
     }),
 };

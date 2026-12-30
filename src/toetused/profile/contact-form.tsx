@@ -15,8 +15,8 @@ import { useTranslation } from 'react-i18next';
 
 import { USERS } from '../session/users';
 import styles from './contact-form.module.scss';
-import { type Contact, type MyData, updateContact } from './my-data-api';
-import { myDataQueries } from './my-data-queries';
+import { type Contact, type Profile, updateContact } from './profile-api';
+import { profileQueries } from './profile-queries';
 
 const COUNTRY_CODE = '+372';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -43,13 +43,13 @@ const validate = ({ email, phone, address }: Contact): ContactErrors => {
 };
 
 interface ContactFormProps {
-  myData: MyData;
+  profile: Profile;
   onClose: () => void;
 }
 
-export const ContactForm = ({ myData, onClose }: Readonly<ContactFormProps>) => {
+export const ContactForm = ({ profile, onClose }: Readonly<ContactFormProps>) => {
   const { t } = useTranslation();
-  const { userId, contact, registerAddress } = myData;
+  const { userId, contact, registerAddress } = profile;
   const queryClient = useQueryClient();
   const emailRef = useRef<TextFieldForwardRef>(null);
   const phoneRef = useRef<FieldElement>(null);
@@ -62,13 +62,13 @@ export const ContactForm = ({ myData, onClose }: Readonly<ContactFormProps>) => 
   const { mutate, isPending, isError } = useMutation({
     mutationFn: (next: Contact) => updateContact(userId, next),
     onSuccess: (updated) => {
-      queryClient.setQueryData(myDataQueries.detail(userId).queryKey, updated);
+      queryClient.setQueryData(profileQueries.detail(userId).queryKey, updated);
       sendNotification({
         type: 'success',
         role: 'status',
         icon: 'check_circle',
-        title: t('toetused.myDataPage.contact.saved'),
-        children: USERS[userId].roleId === 'applicant' && t('toetused.myDataPage.contact.savedText'),
+        title: t('toetused.profilePage.contact.saved'),
+        children: USERS[userId].roleId === 'applicant' && t('toetused.profilePage.contact.savedText'),
       });
     },
   });
@@ -81,7 +81,7 @@ export const ContactForm = ({ myData, onClose }: Readonly<ContactFormProps>) => 
 
   const errors = isSubmitted ? validate(values) : {};
   const toHelper = (error?: ContactErrors[keyof ContactErrors]) =>
-    error && { type: 'error' as const, text: t(`toetused.myDataPage.contact.errors.${error}`) };
+    error && { type: 'error' as const, text: t(`toetused.profilePage.contact.errors.${error}`) };
 
   const submit = (event: SyntheticEvent) => {
     event.preventDefault();
@@ -109,12 +109,12 @@ export const ContactForm = ({ myData, onClose }: Readonly<ContactFormProps>) => 
 
   return (
     <form className={styles['contact-form']} noValidate onSubmit={submit}>
-      {isError && <Alert type="danger">{t('toetused.myDataPage.contact.saveError')}</Alert>}
+      {isError && <Alert type="danger">{t('toetused.profilePage.contact.saveError')}</Alert>}
       <div className={styles['contact-form__row']}>
         <TextField
           ref={emailRef}
           id="contact-email"
-          label={t('toetused.myDataPage.contact.email')}
+          label={t('toetused.profilePage.contact.email')}
           input={{ type: 'email', autoComplete: 'email' }}
           required
           isClearable={false}
@@ -124,7 +124,7 @@ export const ContactForm = ({ myData, onClose }: Readonly<ContactFormProps>) => 
         />
         <InputGroup
           id="contact-phone"
-          label={t('toetused.myDataPage.contact.phone')}
+          label={t('toetused.profilePage.contact.phone')}
           required
           invalid={!!errors.phone}
           helper={toHelper(errors.phone)}
@@ -147,7 +147,7 @@ export const ContactForm = ({ myData, onClose }: Readonly<ContactFormProps>) => 
       <TextField
         ref={addressRef}
         id="contact-address"
-        label={t('toetused.myDataPage.contact.address')}
+        label={t('toetused.profilePage.contact.address')}
         required
         isClearable={false}
         readOnly={values.isRegisterAddress}
@@ -158,7 +158,7 @@ export const ContactForm = ({ myData, onClose }: Readonly<ContactFormProps>) => 
       <Checkbox
         id="contact-register-address"
         value="register-address"
-        label={t('toetused.myDataPage.contact.useRegisterAddress')}
+        label={t('toetused.profilePage.contact.useRegisterAddress')}
         checked={values.isRegisterAddress}
         onChange={(_, isRegisterAddress) =>
           change(isRegisterAddress ? { isRegisterAddress, address: registerAddress } : { isRegisterAddress })
@@ -166,10 +166,10 @@ export const ContactForm = ({ myData, onClose }: Readonly<ContactFormProps>) => 
       />
       <div className={styles['contact-form__actions']}>
         <Button type="submit" isLoading={isPending}>
-          {t('toetused.myDataPage.contact.save')}
+          {t('toetused.profilePage.contact.save')}
         </Button>
         <Button visualType="secondary" disabled={isPending} onClick={onClose}>
-          {t('toetused.myDataPage.contact.cancel')}
+          {t('toetused.profilePage.contact.cancel')}
         </Button>
       </div>
     </form>

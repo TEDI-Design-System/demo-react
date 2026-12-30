@@ -9,79 +9,79 @@ import { useUserId } from '../session/use-user-id';
 import { USERS } from '../session/users';
 import { ContactDetails } from './contact-details';
 import { DataUsage } from './data-usage';
-import styles from './my-data-page.module.scss';
-import { myDataQueries } from './my-data-queries';
 import { NotificationSettingsCard } from './notification-settings';
 import { PersonalDetails } from './personal-details';
+import styles from './profile-page.module.scss';
+import { profileQueries } from './profile-queries';
 import { RepresentedOrganisations } from './represented-organisations';
 
-export const MyDataPage = () => {
+export const ProfilePage = () => {
   const { t } = useTranslation();
   const isApplicant = USERS[useUserId()].roleId === 'applicant';
 
   return (
-    <div className={styles['my-data-page']}>
+    <div className={styles['profile-page']}>
       <Breadcrumbs variant="short" lg={{ variant: 'long' }}>
         <AppLink to="/toetused/toolaud">{t('toetused.navigation.dashboard')}</AppLink>
-        <span aria-current="page">{t('toetused.myDataPage.title')}</span>
+        <span aria-current="page">{t('toetused.profilePage.title')}</span>
       </Breadcrumbs>
-      <div className={styles['my-data-page__header']}>
-        <Heading element="h1">{t('toetused.myDataPage.title')}</Heading>
+      <div className={styles['profile-page__header']}>
+        <Heading element="h1">{t('toetused.profilePage.title')}</Heading>
         <Text color="secondary">
-          {t(isApplicant ? 'toetused.myDataPage.intro' : 'toetused.myDataPage.introWithoutNotifications')}
+          {t(isApplicant ? 'toetused.profilePage.intro' : 'toetused.profilePage.introWithoutNotifications')}
         </Text>
       </div>
       <AsyncSection
-        fallback={<MyDataSkeleton hasNotifications={isApplicant} />}
-        errorTitle={t('toetused.myDataPage.error')}
+        fallback={<ProfileSkeleton hasNotifications={isApplicant} />}
+        errorTitle={t('toetused.profilePage.error')}
       >
-        <MyDataContent />
+        <ProfileContent />
       </AsyncSection>
     </div>
   );
 };
 
-const MyDataContent = () => {
-  const { data: myData } = useSuspenseQuery(myDataQueries.detail(useUserId()));
+const ProfileContent = () => {
+  const { data: profile } = useSuspenseQuery(profileQueries.detail(useUserId()));
   const isTwoColumn = useIsTwoColumn();
-  const notifications = myData.notifications && <NotificationSettingsCard notifications={myData.notifications} />;
+  const notifications = profile.notifications && <NotificationSettingsCard notifications={profile.notifications} />;
 
   return (
-    <div className={styles['my-data-page__columns']}>
-      <div className={styles['my-data-page__column']}>
-        <PersonalDetails myData={myData} />
-        <ContactDetails myData={myData} />
+    <div className={styles['profile-page__columns']}>
+      <div className={styles['profile-page__column']}>
+        <PersonalDetails profile={profile} />
+        <ContactDetails profile={profile} />
         {!isTwoColumn && notifications}
-        {myData.organisations.length > 0 && (
-          <RepresentedOrganisations organisations={myData.organisations} checkedAt={myData.organisationsCheckedAt} />
+        {profile.organisations.length > 0 && (
+          <RepresentedOrganisations organisations={profile.organisations} checkedAt={profile.organisationsCheckedAt} />
         )}
       </div>
-      <div className={styles['my-data-page__column']}>
+      <div className={styles['profile-page__column']}>
         {isTwoColumn && notifications}
-        <DataUsage lastView={myData.lastView} />
+        <DataUsage lastView={profile.lastView} />
       </div>
     </div>
   );
 };
 
-interface MyDataSkeletonProps {
+interface ProfileSkeletonProps {
   hasNotifications: boolean;
 }
 
-const MyDataSkeleton = ({ hasNotifications }: Readonly<MyDataSkeletonProps>) => {
+const ProfileSkeleton = ({ hasNotifications }: Readonly<ProfileSkeletonProps>) => {
   const { t } = useTranslation();
   const isTwoColumn = useIsTwoColumn();
   const notifications = hasNotifications && <Skeleton.Block height={385} />;
 
   return (
-    <Skeleton label={t('toetused.myDataPage.loading')} completedLabel={t('toetused.myDataPage.loaded')}>
-      <div className={styles['my-data-page__columns']}>
-        <div className={styles['my-data-page__column']}>
+    <Skeleton label={t('toetused.profilePage.loading')} completedLabel={t('toetused.profilePage.loaded')}>
+      <div className={styles['profile-page__columns']}>
+        <div className={styles['profile-page__column']}>
           <Skeleton.Block height={263} />
           <Skeleton.Block height={215} />
           {!isTwoColumn && notifications}
         </div>
-        <div className={styles['my-data-page__column']}>
+        <div className={styles['profile-page__column']}>
           {isTwoColumn && notifications}
           <Skeleton.Block height={203} />
         </div>

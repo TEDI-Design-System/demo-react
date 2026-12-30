@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 
-import type { MyData, RepresentedOrganisation } from '../../my-data/my-data-api';
+import type { Profile, RepresentedOrganisation } from '../../profile/profile-api';
 import { APPLICANTS } from './applicants';
 import { fromToday } from './from-today';
 import { PROCESSORS } from './processing';
@@ -31,9 +31,9 @@ export const MARI = {
   ],
   organisationsCheckedAt,
   notifications: { statusEmail: true, infoRequestSms: true, deadlineReminder: false, language: 'et' },
-} satisfies Omit<MyData, 'userId' | 'lastView'>;
+} satisfies Omit<Profile, 'userId' | 'lastView'>;
 
-export const MY_DATA: MyData[] = [
+export const PROFILES: Profile[] = [
   {
     ...MARI,
     userId: 'mari',

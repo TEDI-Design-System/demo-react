@@ -28,7 +28,7 @@
       "organisation": "Organisation"
     },
     "profileMenu": {
-      "myData": "My data",
+      "profile": "My details",
       "notificationSettings": "Notification settings"
     },
     "maintenance": {
@@ -342,8 +342,8 @@
         }
       }
     },
-    "myDataPage": {
-      "title": "My data",
+    "profilePage": {
+      "title": "My details",
       "intro": "Population register data is updated automatically. You can change your contact details and notifications yourself.",
       "introWithoutNotifications": "Population register data is updated automatically. You can change your contact details yourself.",
       "loading": "Loading your data",

@@ -6,15 +6,15 @@ import { useTranslation } from 'react-i18next';
 import { FieldList } from '../field-list/field-list';
 import { TitledCard } from '../titled-card/titled-card';
 import { ContactForm } from './contact-form';
-import type { MyData } from './my-data-api';
+import type { Profile } from './profile-api';
 
 interface ContactDetailsProps {
-  myData: MyData;
+  profile: Profile;
 }
 
-export const ContactDetails = ({ myData }: Readonly<ContactDetailsProps>) => {
+export const ContactDetails = ({ profile }: Readonly<ContactDetailsProps>) => {
   const { t } = useTranslation();
-  const { email, phone, address, isRegisterAddress } = myData.contact;
+  const { email, phone, address, isRegisterAddress } = profile.contact;
   const [isEditing, setIsEditing] = useState(false);
   const editButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -25,26 +25,26 @@ export const ContactDetails = ({ myData }: Readonly<ContactDetailsProps>) => {
 
   return (
     <TitledCard
-      title={t('toetused.myDataPage.contact.title')}
-      subtitle={t('toetused.myDataPage.contact.subtitle')}
+      title={t('toetused.profilePage.contact.title')}
+      subtitle={t('toetused.profilePage.contact.subtitle')}
       action={
         !isEditing && (
           <Button ref={editButtonRef} visualType="secondary" iconLeft="edit" onClick={() => setIsEditing(true)}>
-            {t('toetused.myDataPage.contact.edit')}
+            {t('toetused.profilePage.contact.edit')}
           </Button>
         )
       }
     >
       {isEditing ? (
-        <ContactForm myData={myData} onClose={closeForm} />
+        <ContactForm profile={profile} onClose={closeForm} />
       ) : (
         <FieldList
           fields={[
-            { label: t('toetused.myDataPage.contact.email'), value: email },
-            { label: t('toetused.myDataPage.contact.phone'), value: phone },
+            { label: t('toetused.profilePage.contact.email'), value: email },
+            { label: t('toetused.profilePage.contact.phone'), value: phone },
             {
-              label: t('toetused.myDataPage.contact.address'),
-              value: isRegisterAddress ? t('toetused.myDataPage.contact.registerAddress', { address }) : address,
+              label: t('toetused.profilePage.contact.address'),
+              value: isRegisterAddress ? t('toetused.profilePage.contact.registerAddress', { address }) : address,
             },
           ]}
         />

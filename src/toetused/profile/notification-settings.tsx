@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { isLanguage, LANGUAGES } from '../../i18n/i18n';
 import { useUserId } from '../session/use-user-id';
 import { TitledCard } from '../titled-card/titled-card';
-import { type NotificationSettings, updateNotifications } from './my-data-api';
-import { myDataQueries } from './my-data-queries';
 import styles from './notification-settings.module.scss';
+import { type NotificationSettings, updateNotifications } from './profile-api';
+import { profileQueries } from './profile-queries';
 
 const TOGGLES = ['statusEmail', 'infoRequestSms', 'deadlineReminder'] as const;
 
@@ -20,8 +20,8 @@ export const NotificationSettingsCard = ({ notifications }: Readonly<Notificatio
 
   return (
     <TitledCard
-      title={t('toetused.myDataPage.notifications.title')}
-      subtitle={t('toetused.myDataPage.notifications.subtitle')}
+      title={t('toetused.profilePage.notifications.title')}
+      subtitle={t('toetused.profilePage.notifications.subtitle')}
     >
       <div className={styles['notification-settings']}>
         {TOGGLES.map((name) => (
@@ -30,7 +30,7 @@ export const NotificationSettingsCard = ({ notifications }: Readonly<Notificatio
         <Separator className={styles['notification-settings__separator']} />
         <LanguageSetting notifications={notifications} />
         <Button visualType="link" underline>
-          {t('toetused.myDataPage.notifications.allSettings')}
+          {t('toetused.profilePage.notifications.allSettings')}
         </Button>
       </div>
     </TitledCard>
@@ -48,7 +48,7 @@ const SettingToggle = ({ name, notifications }: Readonly<SettingToggleProps>) =>
   return (
     <Toggle
       id={`notifications-${name}`}
-      label={t(`toetused.myDataPage.notifications.${name}`)}
+      label={t(`toetused.profilePage.notifications.${name}`)}
       checked={settings[name]}
       onChange={(checked) => save({ [name]: checked })}
     />
@@ -61,14 +61,14 @@ const LanguageSetting = ({ notifications }: Readonly<NotificationSettingsProps>)
 
   return (
     <Radio.Group
-      label={t('toetused.myDataPage.notifications.language')}
+      label={t('toetused.profilePage.notifications.language')}
       value={settings.language}
       onChange={(language) => {
         if (isLanguage(language)) save({ language });
       }}
     >
       {LANGUAGES.map((language) => (
-        <Radio key={language} value={language} label={t(`toetused.myDataPage.notifications.languages.${language}`)} />
+        <Radio key={language} value={language} label={t(`toetused.profilePage.notifications.languages.${language}`)} />
       ))}
     </Radio.Group>
   );
@@ -81,8 +81,8 @@ const useSaveNotifications = (notifications: NotificationSettings) => {
   const queryClient = useQueryClient();
   const { mutate, isPending, variables } = useMutation({
     mutationFn: (changes: Partial<NotificationSettings>) => updateNotifications(userId, changes),
-    onSuccess: (myData) => queryClient.setQueryData(myDataQueries.detail(userId).queryKey, myData),
-    onError: () => sendNotification({ type: 'danger', children: t('toetused.myDataPage.notifications.saveError') }),
+    onSuccess: (profile) => queryClient.setQueryData(profileQueries.detail(userId).queryKey, profile),
+    onError: () => sendNotification({ type: 'danger', children: t('toetused.profilePage.notifications.saveError') }),
   });
   const settings: NotificationSettings = { ...notifications, ...(isPending && variables) };
 

@@ -2,7 +2,7 @@ import type { Organisation } from '../../organisation/organisation-api';
 import { USERS } from '../../session/users';
 import { APPLICANTS } from './applicants';
 import { fromToday } from './from-today';
-import { MARI } from './my-data';
+import { MARI } from './profiles';
 
 const KALAMAJA = {
   name: APPLICANTS.kalamaja.name,
