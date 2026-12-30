@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FieldList } from '../field-list/field-list';
 import { formatDate, formatTime } from '../format/format';
 import { TitledCard } from '../titled-card/titled-card';
-import type { RepresentedOrganisation } from './my-data-api';
+import type { RepresentedOrganisation } from './profile-api';
 
 interface RepresentedOrganisationsProps {
   organisations: RepresentedOrganisation[];
@@ -16,8 +16,8 @@ export const RepresentedOrganisations = ({ organisations, checkedAt }: Readonly<
 
   return (
     <TitledCard
-      title={t('toetused.myDataPage.organisations.title')}
-      subtitle={t('toetused.myDataPage.organisations.subtitle', {
+      title={t('toetused.profilePage.organisations.title')}
+      subtitle={t('toetused.profilePage.organisations.subtitle', {
         date: formatDate(checkedAt),
         time: formatTime(checkedAt),
       })}
@@ -30,14 +30,14 @@ export const RepresentedOrganisations = ({ organisations, checkedAt }: Readonly<
               <FieldList
                 fields={[
                   {
-                    label: t('toetused.myDataPage.organisations.fields.role'),
-                    value: t(`toetused.myDataPage.organisations.role.${role}`),
+                    label: t('toetused.profilePage.organisations.fields.role'),
+                    value: t(`toetused.profilePage.organisations.role.${role}`),
                   },
                   {
-                    label: t('toetused.myDataPage.organisations.fields.representation'),
-                    value: t(`toetused.myDataPage.organisations.representation.${representation}`),
+                    label: t('toetused.profilePage.organisations.fields.representation'),
+                    value: t(`toetused.profilePage.organisations.representation.${representation}`),
                   },
-                  { label: t('toetused.myDataPage.organisations.fields.validFrom'), value: formatDate(validFrom) },
+                  { label: t('toetused.profilePage.organisations.fields.validFrom'), value: formatDate(validFrom) },
                 ]}
               />
             </Accordion.Item.Content>

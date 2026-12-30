@@ -28,7 +28,7 @@
       "organisation": "Organisation"
     },
     "profileMenu": {
-      "myData": "My data",
+      "profile": "My details",
       "notificationSettings": "Notification settings"
     },
     "maintenance": {
@@ -342,9 +342,10 @@
         }
       }
     },
-    "myDataPage": {
-      "title": "My data",
+    "profilePage": {
+      "title": "My details",
       "intro": "Population register data is updated automatically. You can change your contact details and notifications yourself.",
+      "introWithoutNotifications": "Population register data is updated automatically. You can change your contact details yourself.",
       "loading": "Loading your data",
       "loaded": "Your data loaded",
       "error": "Your data could not be loaded.",
@@ -367,7 +368,20 @@
         "email": "Email",
         "phone": "Phone",
         "address": "Contact address",
-        "registerAddress": "{{address}} (population register address)"
+        "registerAddress": "{{address}} (population register address)",
+        "useRegisterAddress": "Use the population register address as the contact address",
+        "save": "Save changes",
+        "cancel": "Cancel",
+        "saved": "Data saved",
+        "savedText": "The new data applies to all your applications.",
+        "saveError": "The data could not be saved. Try again.",
+        "errors": {
+          "emailEmpty": "Enter an email address",
+          "emailInvalid": "Enter the email address as name@example.ee",
+          "phoneEmpty": "Enter a phone number",
+          "phoneInvalid": "Enter a valid phone number without the country code",
+          "addressEmpty": "Enter a contact address"
+        }
       },
       "organisations": {
         "title": "Organisations you represent",
@@ -383,6 +397,20 @@
         "representation": {
           "sole": "Sole representation"
         }
+      },
+      "notifications": {
+        "title": "Notifications",
+        "subtitle": "Choose what you want to be notified about and how",
+        "statusEmail": "Email when the status of an application changes",
+        "infoRequestSms": "Text message when a processor asks for more information",
+        "deadlineReminder": "Reminder 3 days before a deadline",
+        "language": "Notification language",
+        "languages": {
+          "et": "Eesti keel",
+          "en": "English"
+        },
+        "allSettings": "All consents and notification settings",
+        "saveError": "The setting could not be saved. Try again."
       },
       "dataUsage": {
         "title": "Data usage",

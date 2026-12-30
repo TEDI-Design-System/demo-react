@@ -28,7 +28,7 @@
       "organisation": "Organisatsioon"
     },
     "profileMenu": {
-      "myData": "Minu andmed",
+      "profile": "Minu andmed",
       "notificationSettings": "Teavituste seaded"
     },
     "maintenance": {
@@ -342,9 +342,10 @@
         }
       }
     },
-    "myDataPage": {
+    "profilePage": {
       "title": "Minu andmed",
       "intro": "Rahvastikuregistri andmed uuenevad automaatselt. Kontaktandmeid ja teavitusi saad ise muuta.",
+      "introWithoutNotifications": "Rahvastikuregistri andmed uuenevad automaatselt. Kontaktandmeid saad ise muuta.",
       "loading": "Sinu andmed laadivad",
       "loaded": "Sinu andmed laaditud",
       "error": "Sinu andmeid ei õnnestunud laadida.",
@@ -367,7 +368,20 @@
         "email": "E-post",
         "phone": "Telefon",
         "address": "Kontaktaadress",
-        "registerAddress": "{{address}} (rahvastikuregistri aadress)"
+        "registerAddress": "{{address}} (rahvastikuregistri aadress)",
+        "useRegisterAddress": "Kasuta kontaktaadressina rahvastikuregistri aadressi",
+        "save": "Salvesta muudatused",
+        "cancel": "Tühista",
+        "saved": "Andmed salvestatud",
+        "savedText": "Uued andmed kehtivad kõigis sinu taotlustes.",
+        "saveError": "Andmeid ei õnnestunud salvestada. Proovi uuesti.",
+        "errors": {
+          "emailEmpty": "Sisesta e-post",
+          "emailInvalid": "Sisesta e-post kujul nimi@näide.ee",
+          "phoneEmpty": "Sisesta telefon",
+          "phoneInvalid": "Sisesta korrektne telefoninumber ilma suunakoodita",
+          "addressEmpty": "Sisesta kontaktaadress"
+        }
       },
       "organisations": {
         "title": "Esindatavad organisatsioonid",
@@ -383,6 +397,20 @@
         "representation": {
           "sole": "Ainuesindusõigus"
         }
+      },
+      "notifications": {
+        "title": "Teavitused",
+        "subtitle": "Vali, millest ja kuidas soovid teada saada",
+        "statusEmail": "E-kiri, kui taotluse staatus muutub",
+        "infoRequestSms": "SMS, kui menetleja küsib lisainfot",
+        "deadlineReminder": "Meeldetuletus 3 päeva enne tähtaega",
+        "language": "Teavituste keel",
+        "languages": {
+          "et": "Eesti keel",
+          "en": "English"
+        },
+        "allSettings": "Kõik nõusolekud ja teavitusseaded",
+        "saveError": "Seadet ei õnnestunud salvestada. Proovi uuesti."
       },
       "dataUsage": {
         "title": "Andmete kasutus",

@@ -3,10 +3,10 @@ import { ACTIVITY } from './fixtures/activity';
 import { APPLICATIONS } from './fixtures/applications';
 import { CONTRACTS } from './fixtures/contracts';
 import { DEADLINES } from './fixtures/deadlines';
-import { MY_DATA } from './fixtures/my-data';
 import { NOTIFICATIONS } from './fixtures/notifications';
 import { ORGANISATIONS } from './fixtures/organisations';
 import { OTHER_APPLICATIONS } from './fixtures/other-applications';
+import { PROFILES } from './fixtures/profiles';
 import { QUEUE_APPLICATIONS } from './fixtures/queue-applications';
 import { SERVICES } from './fixtures/services';
 
@@ -23,7 +23,7 @@ export const store = {
   applications,
   contracts: CONTRACTS,
   organisations: ORGANISATIONS,
-  myData: MY_DATA,
+  profiles: PROFILES,
   activity: ACTIVITY,
   notifications: NOTIFICATIONS,
   deadlines: DEADLINES,
@@ -38,20 +38,20 @@ const shouldFail = (resource: Resource) => {
   return value === '1' || !!value?.split(',').includes(resource);
 };
 
-export const respond = <T>(resource: Resource, value: T, signal: AbortSignal): Promise<T> =>
+export const respond = <T>(resource: Resource, value: T, signal?: AbortSignal): Promise<T> =>
   new Promise((resolve, reject) => {
-    if (signal.aborted) {
+    if (signal?.aborted) {
       reject(signal.reason);
       return;
     }
 
     const onAbort = () => {
       clearTimeout(timer);
-      reject(signal.reason);
+      reject(signal?.reason);
     };
 
     const timer = setTimeout(() => {
-      signal.removeEventListener('abort', onAbort);
+      signal?.removeEventListener('abort', onAbort);
 
       if (shouldFail(resource)) {
         reject(new Error(`Mock api error: ${MOCK_ERROR_KEY} fails ${resource}`));
@@ -61,5 +61,5 @@ export const respond = <T>(resource: Resource, value: T, signal: AbortSignal): P
       }
     }, MOCK_DELAY_MS);
 
-    signal.addEventListener('abort', onAbort, { once: true });
+    signal?.addEventListener('abort', onAbort, { once: true });
   });

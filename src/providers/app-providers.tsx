@@ -1,4 +1,10 @@
-import { AccessibilityProvider, LabelProvider, PrintingProvider, ThemeProvider } from '@tedi-design-system/react/tedi';
+import {
+  AccessibilityProvider,
+  LabelProvider,
+  PrintingProvider,
+  ThemeProvider,
+  ToastContainer,
+} from '@tedi-design-system/react/tedi';
 import type { ReactNode } from 'react';
 
 import { useLanguage } from '../i18n/use-language';
@@ -18,7 +24,10 @@ export const AppProviders = ({ children }: Readonly<AppProvidersProps>) => {
     <ThemeProvider theme={prefersDarkTheme ? 'dark' : 'default'}>
       <PrintingProvider>
         <LabelProvider locale={language}>
-          <AccessibilityProvider>{children}</AccessibilityProvider>
+          <AccessibilityProvider>
+            {children}
+            <ToastContainer />
+          </AccessibilityProvider>
         </LabelProvider>
       </PrintingProvider>
     </ThemeProvider>

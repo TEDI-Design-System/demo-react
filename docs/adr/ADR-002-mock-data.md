@@ -21,7 +21,7 @@ In order of priority:
 2. **Usable as a template.** Teams look at the demo to see how a TEDI application is built and copy from it, so the data layer should be one they would use in a real project.
 3. **Simple to read.** The demo's subject is TEDI. A reader should find a page's data and UI in a few files.
 4. **Works as a static site.** No server; hosting is likely GitHub Pages under a base path.
-5. **Mutations survive in the session.** Submitting an application or saving contact data shows up on other screens until the session ends.
+5. **Mutations survive in the session.** Submitting an application or saving contact data shows up on other screens until a reload. Exception (#33): contact details change only on Minu andmed.
 
 ### Compared options
 
@@ -145,13 +145,13 @@ Use **option 3**: **TanStack Query** (`@tanstack/react-query`) over an async **m
 - Dates are computed relative to today with `dayjs` (a `fromToday(-5, '14:21')` helper), so the demo never shows stale dates, and the offsets show which rule a record triggers (a draft expiring in 12 days falls inside the 14-day notice window). Shared records (users, organizations) are defined once and referenced, so data stays consistent across screens.
 - All roles share one application store. A record (`ApplicationRecord` in `mock-backend/application-record.ts`) holds the application, its applicant, its processing data (missing when it is not in the processors' queue, for example a draft) and, once prepared, its decision. The processor's name is kept only in the processing data, so the roles can't disagree. Each api function returns only what its role may see: `getApplications` the user's own applications, `getDecisions` the signer's own decisions, `getQueue` every application in the queue. The processor's `getDeadlines` and `getRecentActivity` are built from the same records (the round end from the service), not from their own fixtures, so they can't disagree with the queue. `getApplications` and `getDecisions` list the allowed fields one by one, because TypeScript does not report a new record field that leaks through a spread.
 - Fixtures hold only JSON-serializable values (dates as ISO strings), so the store can be saved as-is.
-- The store is built in memory from the fixtures when the app loads. The fixture files are never written to, and a reload starts again from the fixtures. While nothing changes data, a stored copy would always equal the fixtures, so persisting the store in `sessionStorage` (changes survive navigation and reload, reset when the tab is closed) comes with the first mutation.
+- The store is built in memory from the fixtures when the app loads. The fixture files are never written to, and a reload starts again from the fixtures. Changes survive navigation and a role switch, and a reload resets them (#33). The store is not persisted in `sessionStorage`, because a stored copy goes out of date: fixture dates are relative to today, and all deployed branches share one origin, so in the same tab one branch could load data saved by another with a different shape. Reconsider this in the wizard issue, where a reload would lose a half-filled application.
 
 ### `api` module
 
 - The only way to read or change data. Every function is `async`, so the same functions could later call a real backend.
 - Data is scoped by user: functions take the `userId` and return only that user's records.
-- Every function takes the `AbortSignal` Query passes to `queryFn`, the way a real one passes it to `fetch`. An aborted call rejects with `signal.reason`.
+- Every function that reads data takes the `AbortSignal` Query passes to `queryFn`, the way a real one passes it to `fetch`. Mutations have no signal. An aborted call rejects with `signal.reason`.
 - Every call waits an artificial delay, set in one place. The router shows `pendingComponent` only after `pendingMs` (default 1000 ms), so the delay and the router's `defaultPendingMs` are set together, or the skeleton never appears.
 - The empty state comes from data, not from a switch: a separate fake user (`mari-new`) has no records. Once mutations exist, a new user who submits an application stops being empty without clearing a flag.
 - The error state is a hidden switch: when `sessionStorage['toetused.mockError']` is `'1'`, every call rejects after the delay. The README describes it.
@@ -165,6 +165,7 @@ Use **option 3**: **TanStack Query** (`@tanstack/react-query`) over an async **m
 - Query `retry` is turned off: the mock fails only on purpose, and the default (3 retries with backoff, about 7 seconds) would delay the error state.
 - `@tanstack/eslint-plugin-query` (`flat/recommended-strict`) checks, among other things, that every `queryFn` dependency is in its key.
 - Mutations use `useMutation`: call the `api`, invalidate the affected queries, then toast.
+- Exception: when the api function returns the whole updated resource, put it in the cache with `setQueryData` instead of invalidating. Invalidating would add a second mock delay before the screen shows the saved data. Other queries the change affects are still invalidated.
 
 ### TEDI states
 
@@ -241,5 +242,5 @@ MSW would add more realism (real `fetch` calls), but the network layer is not so
   - Not added (#16): TanStack Query Devtools
   - Decided (#16): empty state through a user with no records, error state through a hidden `sessionStorage` switch
   - Decided (#16): fake users map to data by `userId`; `mari` has the full history, `mari-new` has none
-  - Persist the store in `sessionStorage` with the first mutation
+  - Decided (#33): the store is not persisted in `sessionStorage`, a reload resets changes
   - Decide how readers of the deployed demo trigger mock scenarios without the console (for example a query string or a demo panel), once there is more than the error scenario
