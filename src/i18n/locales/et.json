@@ -27,6 +27,10 @@
       "reports": "Aruandlus",
       "organisation": "Organisatsioon"
     },
+    "profileMenu": {
+      "myData": "Minu andmed",
+      "notificationSettings": "Teavituste seaded"
+    },
     "maintenance": {
       "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
       "text": "Sel ajal ei saa taotlusi esitada. Pooleli olevad mustandid jäävad alles."
@@ -336,6 +340,55 @@
           "text": "{{name}} ei saa enam organisatsiooni nimel taotlusi koostada.",
           "cancel": "Katkesta"
         }
+      }
+    },
+    "myDataPage": {
+      "title": "Minu andmed",
+      "intro": "Rahvastikuregistri andmed uuenevad automaatselt. Kontaktandmeid ja teavitusi saad ise muuta.",
+      "loading": "Sinu andmed laadivad",
+      "loaded": "Sinu andmed laaditud",
+      "error": "Sinu andmeid ei õnnestunud laadida.",
+      "personal": {
+        "title": "Isikuandmed",
+        "subtitle": "Päritud rahvastikuregistrist. Vigade korral pöördu oma elukohajärgse omavalitsuse poole.",
+        "name": "Ees- ja perekonnanimi",
+        "personalCode": "Isikukood",
+        "birthDate": "Sünniaeg",
+        "residence": "Elukoht",
+        "citizenship": "Kodakondsus"
+      },
+      "citizenship": {
+        "estonia": "Eesti"
+      },
+      "contact": {
+        "title": "Kontaktandmed",
+        "subtitle": "Kasutame neid taotluste kohta teadete saatmiseks",
+        "edit": "Muuda",
+        "email": "E-post",
+        "phone": "Telefon",
+        "address": "Kontaktaadress",
+        "registerAddress": "{{address}} (rahvastikuregistri aadress)"
+      },
+      "organisations": {
+        "title": "Esindatavad organisatsioonid",
+        "subtitle": "Esindusõigus päritakse äriregistrist iga sisselogimise ajal, viimati {{date}} {{time}}",
+        "fields": {
+          "role": "Roll",
+          "representation": "Esindusõigus",
+          "validFrom": "Kehtib alates"
+        },
+        "role": {
+          "board-member": "Juhatuse liige"
+        },
+        "representation": {
+          "sole": "Ainuesindusõigus"
+        }
+      },
+      "dataUsage": {
+        "title": "Andmete kasutus",
+        "lastView": "Viimati vaatas sinu andmeid: Näidisameti menetleja {{name}}, {{date}} kell {{time}} (taotlus {{number}}).",
+        "openTracker": "Vaata andmejälgijat",
+        "empty": "Sinu andmeid ei ole vaadatud"
       }
     },
     "dashboard": {

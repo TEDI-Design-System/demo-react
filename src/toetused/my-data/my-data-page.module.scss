@@ -1,0 +1,37 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.my-data-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-grid-gutters-16);
+
+  @include breakpoints.media-breakpoint-up(lg) {
+    gap: var(--layout-grid-gutters-24);
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-08);
+  }
+
+  &__columns,
+  &__column {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--layout-grid-gutters-16);
+    align-items: start;
+
+    @include breakpoints.media-breakpoint-up(lg) {
+      gap: var(--layout-grid-gutters-24);
+    }
+  }
+
+  &__columns {
+    --side-column-max-width: 560px;
+
+    @include breakpoints.media-breakpoint-up(xxl) {
+      grid-template-columns: minmax(0, 1fr) min(var(--side-column-max-width), 100% / 3);
+    }
+  }
+}

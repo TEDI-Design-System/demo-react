@@ -2,6 +2,7 @@ import type { Organisation } from '../../organisation/organisation-api';
 import { USERS } from '../../session/users';
 import { APPLICANTS } from './applicants';
 import { fromToday } from './from-today';
+import { MARI } from './my-data';
 
 const KALAMAJA = {
   name: APPLICANTS.kalamaja.name,
@@ -15,8 +16,8 @@ const KALAMAJA = {
     {
       id: 'mari-maasikas',
       name: USERS.mari.name,
-      personalCode: '49504080934',
-      email: 'mari.maasikas@kalamaja.ee',
+      personalCode: MARI.personalCode,
+      email: MARI.contact.email,
       role: 'board-member',
     },
     {

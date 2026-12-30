@@ -2,9 +2,9 @@ import { EmptyState } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../i18n/use-language';
+import { FieldList } from '../field-list/field-list';
 import { formatAmount, formatNumber } from '../format/format';
 import { TitledCard } from '../titled-card/titled-card';
-import { FieldList } from './field-list';
 import type { Organisation } from './organisation-api';
 
 interface GrantOverviewProps {

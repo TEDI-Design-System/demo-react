@@ -9,7 +9,7 @@ export const APPLICANTS = {
   },
   merimetsa: {
     name: 'MTÜ Merimetsa Kepikõnd',
-    registryCode: '80234567',
+    registryCode: '80789012',
     representative: { name: 'Tiina Mets', phone: '+372 5234 5678' },
   },
   kopli: {
@@ -39,7 +39,7 @@ export const APPLICANTS = {
   },
   pelgulinna: {
     name: 'MTÜ Pelgulinna Seltsimaja',
-    registryCode: '80789012',
+    registryCode: '80234567',
     representative: { name: 'Kristjan Kuusk', phone: '+372 5890 1234' },
   },
   kopliNoored: {

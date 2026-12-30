@@ -3,6 +3,7 @@ import { ACTIVITY } from './fixtures/activity';
 import { APPLICATIONS } from './fixtures/applications';
 import { CONTRACTS } from './fixtures/contracts';
 import { DEADLINES } from './fixtures/deadlines';
+import { MY_DATA } from './fixtures/my-data';
 import { NOTIFICATIONS } from './fixtures/notifications';
 import { ORGANISATIONS } from './fixtures/organisations';
 import { OTHER_APPLICATIONS } from './fixtures/other-applications';
@@ -22,6 +23,7 @@ export const store = {
   applications,
   contracts: CONTRACTS,
   organisations: ORGANISATIONS,
+  myData: MY_DATA,
   activity: ACTIVITY,
   notifications: NOTIFICATIONS,
   deadlines: DEADLINES,

@@ -94,7 +94,7 @@ Application code lives in `src/<application>/`, not under `src/routes/`. Route f
 - Props as an `interface XxxProps`, used as `Readonly<XxxProps>`.
 - One prop per idea. Before adding a prop to a shared component, look at how every caller uses the existing ones: merge props that always change together, and pass elements (`action={<AppLink … />}`) instead of flags and labels, as TEDI's `Alert` does.
 - In a component file, the exported component comes first, after constants and helpers; file-local components go below it. Exception: anything used while the module loads (a route's `component`, `createLink`) stays above its use.
-- Styles in SCSS modules next to the component (`component-name.module.scss`), BEM class names. No inline styles, no CSS-in-JS, no Tailwind. A fixed size without a TEDI token gets a named CSS variable in px (`--search-max-width: 440px`), declared in the rule that uses it.
+- Styles in SCSS modules next to the component (`component-name.module.scss`), BEM class names. No inline styles, no CSS-in-JS, no Tailwind. A fixed size without a TEDI token gets a named CSS variable in px (`--search-max-width: 440px`), declared in the rule that uses it. Don't turn a Figma measurement into a percentage (`36%`): reuse the ratio of an existing page with the same layout (`100% / 3` in `organisation-page.module.scss`), even if it is a few pixels off Figma.
 - Prettier: single quotes, semicolons, print width 120. Imports sorted by `simple-import-sort` (packages, relative, side effects).
 
 ## Git

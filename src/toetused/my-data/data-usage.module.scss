@@ -1,0 +1,6 @@
+.data-usage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-grid-gutters-16);
+  align-items: flex-start;
+}

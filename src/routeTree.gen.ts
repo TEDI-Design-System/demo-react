@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ToetusedAppRouteRouteImport } from './routes/toetused/_app/route'
 import { Route as ToetusedPublicRouteRouteImport } from './routes/toetused/_public/route'
 import { Route as ToetusedAppAruandlusRouteImport } from './routes/toetused/_app/aruandlus'
+import { Route as ToetusedAppMinuAndmedRouteImport } from './routes/toetused/_app/minu-andmed'
 import { Route as ToetusedAppOrganisatsioonRouteImport } from './routes/toetused/_app/organisatsioon'
 import { Route as ToetusedAppTeenusedRouteImport } from './routes/toetused/_app/teenused'
 import { Route as ToetusedAppToolaudRouteImport } from './routes/toetused/_app/toolaud'
@@ -37,6 +38,11 @@ const ToetusedPublicRouteRoute = ToetusedPublicRouteRouteImport.update({
 const ToetusedAppAruandlusRoute = ToetusedAppAruandlusRouteImport.update({
   id: '/aruandlus',
   path: '/aruandlus',
+  getParentRoute: () => ToetusedAppRouteRoute,
+} as any)
+const ToetusedAppMinuAndmedRoute = ToetusedAppMinuAndmedRouteImport.update({
+  id: '/minu-andmed',
+  path: '/minu-andmed',
   getParentRoute: () => ToetusedAppRouteRoute,
 } as any)
 const ToetusedAppOrganisatsioonRoute =
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/toetused': typeof ToetusedPublicRouteRouteWithChildren
   '/toetused/aruandlus': typeof ToetusedAppAruandlusRoute
+  '/toetused/minu-andmed': typeof ToetusedAppMinuAndmedRoute
   '/toetused/organisatsioon': typeof ToetusedAppOrganisatsioonRoute
   '/toetused/teenused': typeof ToetusedAppTeenusedRoute
   '/toetused/toolaud': typeof ToetusedAppToolaudRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/toetused': typeof ToetusedPublicIndexRoute
   '/toetused/aruandlus': typeof ToetusedAppAruandlusRoute
+  '/toetused/minu-andmed': typeof ToetusedAppMinuAndmedRoute
   '/toetused/organisatsioon': typeof ToetusedAppOrganisatsioonRoute
   '/toetused/teenused': typeof ToetusedAppTeenusedRoute
   '/toetused/toolaud': typeof ToetusedAppToolaudRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   '/toetused/_app': typeof ToetusedAppRouteRouteWithChildren
   '/toetused/_public': typeof ToetusedPublicRouteRouteWithChildren
   '/toetused/_app/aruandlus': typeof ToetusedAppAruandlusRoute
+  '/toetused/_app/minu-andmed': typeof ToetusedAppMinuAndmedRoute
   '/toetused/_app/organisatsioon': typeof ToetusedAppOrganisatsioonRoute
   '/toetused/_app/teenused': typeof ToetusedAppTeenusedRoute
   '/toetused/_app/toolaud': typeof ToetusedAppToolaudRoute
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
     | '/'
     | '/toetused'
     | '/toetused/aruandlus'
+    | '/toetused/minu-andmed'
     | '/toetused/organisatsioon'
     | '/toetused/teenused'
     | '/toetused/toolaud'
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/toetused'
     | '/toetused/aruandlus'
+    | '/toetused/minu-andmed'
     | '/toetused/organisatsioon'
     | '/toetused/teenused'
     | '/toetused/toolaud'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/toetused/_app'
     | '/toetused/_public'
     | '/toetused/_app/aruandlus'
+    | '/toetused/_app/minu-andmed'
     | '/toetused/_app/organisatsioon'
     | '/toetused/_app/teenused'
     | '/toetused/_app/toolaud'
@@ -166,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToetusedAppAruandlusRouteImport
       parentRoute: typeof ToetusedAppRouteRoute
     }
+    '/toetused/_app/minu-andmed': {
+      id: '/toetused/_app/minu-andmed'
+      path: '/minu-andmed'
+      fullPath: '/toetused/minu-andmed'
+      preLoaderRoute: typeof ToetusedAppMinuAndmedRouteImport
+      parentRoute: typeof ToetusedAppRouteRoute
+    }
     '/toetused/_app/organisatsioon': {
       id: '/toetused/_app/organisatsioon'
       path: '/organisatsioon'
@@ -206,6 +225,7 @@ declare module '@tanstack/react-router' {
 
 interface ToetusedAppRouteRouteChildren {
   ToetusedAppAruandlusRoute: typeof ToetusedAppAruandlusRoute
+  ToetusedAppMinuAndmedRoute: typeof ToetusedAppMinuAndmedRoute
   ToetusedAppOrganisatsioonRoute: typeof ToetusedAppOrganisatsioonRoute
   ToetusedAppTeenusedRoute: typeof ToetusedAppTeenusedRoute
   ToetusedAppToolaudRoute: typeof ToetusedAppToolaudRoute
@@ -213,6 +233,7 @@ interface ToetusedAppRouteRouteChildren {
 
 const ToetusedAppRouteRouteChildren: ToetusedAppRouteRouteChildren = {
   ToetusedAppAruandlusRoute: ToetusedAppAruandlusRoute,
+  ToetusedAppMinuAndmedRoute: ToetusedAppMinuAndmedRoute,
   ToetusedAppOrganisatsioonRoute: ToetusedAppOrganisatsioonRoute,
   ToetusedAppTeenusedRoute: ToetusedAppTeenusedRoute,
   ToetusedAppToolaudRoute: ToetusedAppToolaudRoute,

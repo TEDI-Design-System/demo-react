@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useIsMobile } from '../app-shell/use-is-mobile';
+import { FieldList } from '../field-list/field-list';
 import { formatDate } from '../format/format';
-import { FieldList } from './field-list';
 import type { Representative } from './organisation-api';
 import { RemoveRepresentative } from './remove-representative';
 
