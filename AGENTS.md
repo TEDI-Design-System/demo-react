@@ -91,6 +91,7 @@ Application code lives in `src/<application>/`, not under `src/routes/`. Route f
 - TypeScript strict. Prefer `unknown` over `any`; no `@ts-ignore`.
 - No unnecessary code comments. Don't comment what the code already says; write a comment only for a non-obvious reason or constraint (why, not what).
 - File and folder names in kebab-case (`app-link/app-link.tsx`). Named exports. No barrel `index.ts` files.
+- Name code after what it is, not after the page title: `Profile`, not `MyData` for "Minu andmed". No `my` in code names.
 - Props as an `interface XxxProps`, used as `Readonly<XxxProps>`.
 - One prop per idea. Before adding a prop to a shared component, look at how every caller uses the existing ones: merge props that always change together, and pass elements (`action={<AppLink … />}`) instead of flags and labels, as TEDI's `Alert` does.
 - In a component file, the exported component comes first, after constants and helpers; file-local components go below it. Exception: anything used while the module loads (a route's `component`, `createLink`) stays above its use.
