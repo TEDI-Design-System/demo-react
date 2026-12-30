@@ -368,7 +368,20 @@
         "email": "E-post",
         "phone": "Telefon",
         "address": "Kontaktaadress",
-        "registerAddress": "{{address}} (rahvastikuregistri aadress)"
+        "registerAddress": "{{address}} (rahvastikuregistri aadress)",
+        "useRegisterAddress": "Kasuta kontaktaadressina rahvastikuregistri aadressi",
+        "save": "Salvesta muudatused",
+        "cancel": "Tühista",
+        "saved": "Andmed salvestatud",
+        "savedText": "Uued andmed kehtivad kõigis sinu taotlustes.",
+        "saveError": "Andmeid ei õnnestunud salvestada. Proovi uuesti.",
+        "errors": {
+          "emailEmpty": "Sisesta e-post",
+          "emailInvalid": "Sisesta e-post kujul nimi@näide.ee",
+          "phoneEmpty": "Sisesta telefon",
+          "phoneInvalid": "Sisesta korrektne telefoninumber ilma suunakoodita",
+          "addressEmpty": "Sisesta kontaktaadress"
+        }
       },
       "organisations": {
         "title": "Esindatavad organisatsioonid",

@@ -1,0 +1,24 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-grid-gutters-16);
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--layout-grid-gutters-16);
+    align-items: start;
+
+    @include breakpoints.media-breakpoint-up(md) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--layout-grid-gutters-16);
+  }
+}

@@ -18,6 +18,7 @@ export const MARI = {
   birthDate: '1995-04-08',
   residence: 'Kalaranna tn 12-4, Põhja-Tallinna linnaosa, Tallinn',
   citizenship: 'estonia',
+  registerAddress: 'Kalaranna tn 12-4, Tallinn',
   contact: {
     email: 'mari.maasikas@kalamaja.ee',
     phone: APPLICANTS.kalamaja.representative.phone,
@@ -49,6 +50,7 @@ export const MY_DATA: MyData[] = [
     birthDate: '1983-09-17',
     residence: 'Näidise tn 5-2, Kristiine linnaosa, Tallinn',
     citizenship: 'estonia',
+    registerAddress: 'Näidise tn 5-2, Tallinn',
     contact: {
       email: 'kaarel.kask@example.com',
       phone: '+372 5357 9135',
@@ -66,6 +68,7 @@ export const MY_DATA: MyData[] = [
     birthDate: '1988-06-05',
     residence: 'Proovi tn 8, Nõmme linnaosa, Tallinn',
     citizenship: 'estonia',
+    registerAddress: 'Proovi tn 8, Tallinn',
     contact: {
       email: 'kati.kask@example.com',
       phone: '+372 5468 0246',

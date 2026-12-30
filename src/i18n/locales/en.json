@@ -368,7 +368,20 @@
         "email": "Email",
         "phone": "Phone",
         "address": "Contact address",
-        "registerAddress": "{{address}} (population register address)"
+        "registerAddress": "{{address}} (population register address)",
+        "useRegisterAddress": "Use the population register address as the contact address",
+        "save": "Save changes",
+        "cancel": "Cancel",
+        "saved": "Data saved",
+        "savedText": "The new data applies to all your applications.",
+        "saveError": "The data could not be saved. Try again.",
+        "errors": {
+          "emailEmpty": "Enter an email address",
+          "emailInvalid": "Enter the email address as name@example.ee",
+          "phoneEmpty": "Enter a phone number",
+          "phoneInvalid": "Enter a valid phone number without the country code",
+          "addressEmpty": "Enter a contact address"
+        }
       },
       "organisations": {
         "title": "Organisations you represent",

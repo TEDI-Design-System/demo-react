@@ -50,7 +50,7 @@ const MyDataContent = () => {
     <div className={styles['my-data-page__columns']}>
       <div className={styles['my-data-page__column']}>
         <PersonalDetails myData={myData} />
-        <ContactDetails contact={myData.contact} />
+        <ContactDetails myData={myData} />
         {!isTwoColumn && notifications}
         {myData.organisations.length > 0 && (
           <RepresentedOrganisations organisations={myData.organisations} checkedAt={myData.organisationsCheckedAt} />
