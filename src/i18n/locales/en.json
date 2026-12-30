@@ -27,6 +27,10 @@
       "reports": "Reports",
       "organisation": "Organisation"
     },
+    "profileMenu": {
+      "myData": "My data",
+      "notificationSettings": "Notification settings"
+    },
     "maintenance": {
       "title": "Scheduled maintenance on {{date}}, 22:00–02:00",
       "text": "Applications cannot be submitted during this time. Drafts in progress are kept."

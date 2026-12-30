@@ -1,8 +1,10 @@
 import { useNavigate } from '@tanstack/react-router';
-import { Header, Separator } from '@tedi-design-system/react/tedi';
+import { Button, Header, Separator } from '@tedi-design-system/react/tedi';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../i18n/use-language';
+import { AppLink } from '../../navigation/app-link/app-link';
 import type { Session } from '../session/session-store';
 import { useLogout } from '../session/use-logout';
 import { useSession } from '../session/use-session';
@@ -23,6 +25,8 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
   const logout = useLogout();
   const navigate = useNavigate();
   const userLabels = useUserLabels();
+  // Header.Profile can't be closed from code: a new key remounts it closed
+  const [menuKey, setMenuKey] = useState(0);
   const { name: userName, roleId } = USERS[session.userId];
 
   // Switching to a role logs in its default user, so that user describes the role
@@ -40,9 +44,20 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
     void navigate({ to: '/toetused/toolaud' });
   };
 
+  const pageItems = (
+    <>
+      <AppLink to="/toetused/minu-andmed" underline={false} onClick={() => setMenuKey((key) => key + 1)}>
+        {t('toetused.profileMenu.myData')}
+      </AppLink>
+      <Button visualType="link" underline={false}>
+        {t('toetused.profileMenu.notificationSettings')}
+      </Button>
+    </>
+  );
+
   if (isMobile) {
     return (
-      <Header.Profile>
+      <Header.Profile key={menuKey}>
         {/* Header.Role has no value prop: it keeps its own selection and starts from the first item.
             So the current role goes first, and the key remounts it when the role or the translated names change */}
         <Header.Role
@@ -54,6 +69,7 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
             if (isRoleId(id)) changeRole(id);
           }}
         />
+        {pageItems}
         <DarkModeToggle id="dark-mode-mobile" />
         <Header.Logout size="default" onClick={logout} />
       </Header.Profile>
@@ -64,7 +80,9 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
     <>
       <RoleSwitch roleId={roleId} onChange={changeRole} />
       <Separator axis="vertical" />
-      <Header.Profile showLabel label={userName}>
+      <Header.Profile key={menuKey} showLabel label={userName}>
+        {pageItems}
+        <Separator />
         <Header.Logout onClick={logout} />
       </Header.Profile>
     </>

@@ -27,6 +27,10 @@
       "reports": "Aruandlus",
       "organisation": "Organisatsioon"
     },
+    "profileMenu": {
+      "myData": "Minu andmed",
+      "notificationSettings": "Teavituste seaded"
+    },
     "maintenance": {
       "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
       "text": "Sel ajal ei saa taotlusi esitada. Pooleli olevad mustandid jäävad alles."
