@@ -2,9 +2,9 @@ import { Skeleton } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { useIsMobile } from '../../app-shell/use-is-mobile';
+import { useIsTwoColumn } from '../../app-shell/use-is-two-column';
 import styles from './applicant-skeleton.module.scss';
 import layout from './dashboard-layout.module.scss';
-import { useIsTwoColumn } from './use-is-two-column';
 
 export const ApplicantSkeleton = () => {
   const { t } = useTranslation();

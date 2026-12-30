@@ -345,6 +345,7 @@
     "myDataPage": {
       "title": "My data",
       "intro": "Population register data is updated automatically. You can change your contact details and notifications yourself.",
+      "introWithoutNotifications": "Population register data is updated automatically. You can change your contact details yourself.",
       "loading": "Loading your data",
       "loaded": "Your data loaded",
       "error": "Your data could not be loaded.",
@@ -383,6 +384,20 @@
         "representation": {
           "sole": "Sole representation"
         }
+      },
+      "notifications": {
+        "title": "Notifications",
+        "subtitle": "Choose what you want to be notified about and how",
+        "statusEmail": "Email when the status of an application changes",
+        "infoRequestSms": "Text message when a processor asks for more information",
+        "deadlineReminder": "Reminder 3 days before a deadline",
+        "language": "Notification language",
+        "languages": {
+          "et": "Eesti keel",
+          "en": "English"
+        },
+        "allSettings": "All consents and notification settings",
+        "saveError": "The setting could not be saved. Try again."
       },
       "dataUsage": {
         "title": "Data usage",

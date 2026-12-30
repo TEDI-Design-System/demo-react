@@ -1,3 +1,4 @@
+import type { Language } from '../../i18n/i18n';
 import { respond, store } from '../mock-backend/mock-backend';
 import type { UserId } from '../session/users';
 
@@ -24,6 +25,13 @@ export interface DataView {
   applicationNumber: string;
 }
 
+export interface NotificationSettings {
+  statusEmail: boolean;
+  infoRequestSms: boolean;
+  deadlineReminder: boolean;
+  language: Language;
+}
+
 export interface MyData {
   userId: UserId;
   personalCode: string;
@@ -34,6 +42,7 @@ export interface MyData {
   organisations: RepresentedOrganisation[];
   organisationsCheckedAt: string;
   lastView: DataView | null;
+  notifications: NotificationSettings | null;
 }
 
 export const getMyData = async (userId: UserId, signal: AbortSignal): Promise<MyData> => {
@@ -46,4 +55,16 @@ export const getMyData = async (userId: UserId, signal: AbortSignal): Promise<My
   if (!myData) throw new Error(`Mock api error: no personal data for ${userId}`);
 
   return myData;
+};
+
+export const updateNotifications = async (userId: UserId, changes: Partial<NotificationSettings>): Promise<MyData> => {
+  await respond('myData', null);
+
+  const myData = store.myData.find((candidate) => candidate.userId === userId);
+
+  if (!myData?.notifications) throw new Error(`Mock api error: no notification settings for ${userId}`);
+
+  myData.notifications = { ...myData.notifications, ...changes };
+
+  return structuredClone(myData);
 };

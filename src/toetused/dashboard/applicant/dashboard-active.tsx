@@ -1,3 +1,4 @@
+import { useIsTwoColumn } from '../../app-shell/use-is-two-column';
 import { DashboardActivity } from './activity/dashboard-activity';
 import { DashboardApplications } from './applications/dashboard-applications';
 import { DashboardAttention } from './attention/dashboard-attention';
@@ -8,7 +9,6 @@ import { DashboardDrafts } from './drafts/dashboard-drafts';
 import { DashboardNewApplication } from './new-application/dashboard-new-application';
 import { DashboardNotifications } from './notifications/dashboard-notifications';
 import { DashboardSummary } from './summary/dashboard-summary';
-import { useIsTwoColumn } from './use-is-two-column';
 
 export const DashboardActive = () => {
   const isTwoColumn = useIsTwoColumn();

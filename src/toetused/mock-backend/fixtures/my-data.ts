@@ -29,6 +29,7 @@ export const MARI = {
     { name: APPLICANTS.pelgulinna.name, registryCode: APPLICANTS.pelgulinna.registryCode, ...BOARD_MEMBERSHIP },
   ],
   organisationsCheckedAt,
+  notifications: { statusEmail: true, infoRequestSms: true, deadlineReminder: false, language: 'et' },
 } satisfies Omit<MyData, 'userId' | 'lastView'>;
 
 export const MY_DATA: MyData[] = [
@@ -57,6 +58,7 @@ export const MY_DATA: MyData[] = [
     organisations: [],
     organisationsCheckedAt,
     lastView: null,
+    notifications: null,
   },
   {
     userId: 'kati',
@@ -73,5 +75,6 @@ export const MY_DATA: MyData[] = [
     organisations: [],
     organisationsCheckedAt,
     lastView: null,
+    notifications: null,
   },
 ];

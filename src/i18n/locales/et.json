@@ -345,6 +345,7 @@
     "myDataPage": {
       "title": "Minu andmed",
       "intro": "Rahvastikuregistri andmed uuenevad automaatselt. Kontaktandmeid ja teavitusi saad ise muuta.",
+      "introWithoutNotifications": "Rahvastikuregistri andmed uuenevad automaatselt. Kontaktandmeid saad ise muuta.",
       "loading": "Sinu andmed laadivad",
       "loaded": "Sinu andmed laaditud",
       "error": "Sinu andmeid ei õnnestunud laadida.",
@@ -383,6 +384,20 @@
         "representation": {
           "sole": "Ainuesindusõigus"
         }
+      },
+      "notifications": {
+        "title": "Teavitused",
+        "subtitle": "Vali, millest ja kuidas soovid teada saada",
+        "statusEmail": "E-kiri, kui taotluse staatus muutub",
+        "infoRequestSms": "SMS, kui menetleja küsib lisainfot",
+        "deadlineReminder": "Meeldetuletus 3 päeva enne tähtaega",
+        "language": "Teavituste keel",
+        "languages": {
+          "et": "Eesti keel",
+          "en": "English"
+        },
+        "allSettings": "Kõik nõusolekud ja teavitusseaded",
+        "saveError": "Seadet ei õnnestunud salvestada. Proovi uuesti."
       },
       "dataUsage": {
         "title": "Andmete kasutus",
