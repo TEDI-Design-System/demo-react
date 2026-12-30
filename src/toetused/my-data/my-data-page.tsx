@@ -9,6 +9,7 @@ import { ContactDetails } from './contact-details';
 import styles from './my-data-page.module.scss';
 import { myDataQueries } from './my-data-queries';
 import { PersonalDetails } from './personal-details';
+import { RepresentedOrganisations } from './represented-organisations';
 
 export const MyDataPage = () => {
   const { t } = useTranslation();
@@ -37,6 +38,9 @@ const MyDataContent = () => {
     <div className={styles['my-data-page__cards']}>
       <PersonalDetails myData={myData} />
       <ContactDetails contact={myData.contact} />
+      {myData.organisations.length > 0 && (
+        <RepresentedOrganisations organisations={myData.organisations} checkedAt={myData.organisationsCheckedAt} />
+      )}
     </div>
   );
 };

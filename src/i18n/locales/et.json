@@ -364,6 +364,21 @@
         "phone": "Telefon",
         "address": "Kontaktaadress",
         "registerAddress": "{{address}} (rahvastikuregistri aadress)"
+      },
+      "organisations": {
+        "title": "Esindatavad organisatsioonid",
+        "subtitle": "Esindusõigus päritakse äriregistrist iga sisselogimise ajal, viimati {{date}} {{time}}",
+        "fields": {
+          "role": "Roll",
+          "representation": "Esindusõigus",
+          "validFrom": "Kehtib alates"
+        },
+        "role": {
+          "board-member": "Juhatuse liige"
+        },
+        "representation": {
+          "sole": "Ainuesindusõigus"
+        }
       }
     },
     "dashboard": {

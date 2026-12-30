@@ -364,6 +364,21 @@
         "phone": "Phone",
         "address": "Contact address",
         "registerAddress": "{{address}} (population register address)"
+      },
+      "organisations": {
+        "title": "Organisations you represent",
+        "subtitle": "The right of representation is checked in the business register at each login, last on {{date}} {{time}}",
+        "fields": {
+          "role": "Role",
+          "representation": "Right of representation",
+          "validFrom": "Valid from"
+        },
+        "role": {
+          "board-member": "Board member"
+        },
+        "representation": {
+          "sole": "Sole representation"
+        }
       }
     },
     "dashboard": {
