@@ -338,6 +338,34 @@
         }
       }
     },
+    "myDataPage": {
+      "title": "My data",
+      "intro": "Population register data is updated automatically. You can change your contact details and notifications yourself.",
+      "loading": "Loading your data",
+      "loaded": "Your data loaded",
+      "error": "Your data could not be loaded.",
+      "personal": {
+        "title": "Personal details",
+        "subtitle": "From the population register. If something is wrong, contact the local government of your place of residence.",
+        "name": "First and last name",
+        "personalCode": "Personal code",
+        "birthDate": "Date of birth",
+        "residence": "Place of residence",
+        "citizenship": "Citizenship"
+      },
+      "citizenship": {
+        "estonia": "Estonian"
+      },
+      "contact": {
+        "title": "Contact details",
+        "subtitle": "We use these to send you messages about your applications",
+        "edit": "Edit",
+        "email": "Email",
+        "phone": "Phone",
+        "address": "Contact address",
+        "registerAddress": "{{address}} (population register address)"
+      }
+    },
     "dashboard": {
       "greeting": "Hello, {{firstName}}!",
       "loading": "Loading dashboard",

@@ -338,6 +338,34 @@
         }
       }
     },
+    "myDataPage": {
+      "title": "Minu andmed",
+      "intro": "Rahvastikuregistri andmed uuenevad automaatselt. Kontaktandmeid ja teavitusi saad ise muuta.",
+      "loading": "Sinu andmed laadivad",
+      "loaded": "Sinu andmed laaditud",
+      "error": "Sinu andmeid ei õnnestunud laadida.",
+      "personal": {
+        "title": "Isikuandmed",
+        "subtitle": "Päritud rahvastikuregistrist. Vigade korral pöördu oma elukohajärgse omavalitsuse poole.",
+        "name": "Ees- ja perekonnanimi",
+        "personalCode": "Isikukood",
+        "birthDate": "Sünniaeg",
+        "residence": "Elukoht",
+        "citizenship": "Kodakondsus"
+      },
+      "citizenship": {
+        "estonia": "Eesti"
+      },
+      "contact": {
+        "title": "Kontaktandmed",
+        "subtitle": "Kasutame neid taotluste kohta teadete saatmiseks",
+        "edit": "Muuda",
+        "email": "E-post",
+        "phone": "Telefon",
+        "address": "Kontaktaadress",
+        "registerAddress": "{{address}} (rahvastikuregistri aadress)"
+      }
+    },
     "dashboard": {
       "greeting": "Tere, {{firstName}}!",
       "loading": "Töölaud laadib",
