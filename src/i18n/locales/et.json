@@ -379,6 +379,12 @@
         "representation": {
           "sole": "Ainuesindusõigus"
         }
+      },
+      "dataUsage": {
+        "title": "Andmete kasutus",
+        "lastView": "Viimati vaatas sinu andmeid: Näidisameti menetleja {{name}}, {{date}} kell {{time}} (taotlus {{number}}).",
+        "openTracker": "Vaata andmejälgijat",
+        "empty": "Sinu andmeid ei ole vaadatud"
       }
     },
     "dashboard": {

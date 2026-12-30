@@ -379,6 +379,12 @@
         "representation": {
           "sole": "Sole representation"
         }
+      },
+      "dataUsage": {
+        "title": "Data usage",
+        "lastView": "Your data was last viewed by {{name}}, processor at the Demo Agency, on {{date}} at {{time}} (application {{number}}).",
+        "openTracker": "View data tracker",
+        "empty": "Your data has not been viewed"
       }
     },
     "dashboard": {

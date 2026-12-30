@@ -6,6 +6,7 @@ import { AppLink } from '../../navigation/app-link/app-link';
 import { AsyncSection } from '../async-section/async-section';
 import { useUserId } from '../session/use-user-id';
 import { ContactDetails } from './contact-details';
+import { DataUsage } from './data-usage';
 import styles from './my-data-page.module.scss';
 import { myDataQueries } from './my-data-queries';
 import { PersonalDetails } from './personal-details';
@@ -35,12 +36,17 @@ const MyDataContent = () => {
   const { data: myData } = useSuspenseQuery(myDataQueries.detail(useUserId()));
 
   return (
-    <div className={styles['my-data-page__cards']}>
-      <PersonalDetails myData={myData} />
-      <ContactDetails contact={myData.contact} />
-      {myData.organisations.length > 0 && (
-        <RepresentedOrganisations organisations={myData.organisations} checkedAt={myData.organisationsCheckedAt} />
-      )}
+    <div className={styles['my-data-page__columns']}>
+      <div className={styles['my-data-page__column']}>
+        <PersonalDetails myData={myData} />
+        <ContactDetails contact={myData.contact} />
+        {myData.organisations.length > 0 && (
+          <RepresentedOrganisations organisations={myData.organisations} checkedAt={myData.organisationsCheckedAt} />
+        )}
+      </div>
+      <div className={styles['my-data-page__column']}>
+        <DataUsage lastView={myData.lastView} />
+      </div>
     </div>
   );
 };
@@ -50,9 +56,14 @@ const MyDataSkeleton = () => {
 
   return (
     <Skeleton label={t('toetused.myDataPage.loading')} completedLabel={t('toetused.myDataPage.loaded')}>
-      <div className={styles['my-data-page__cards']}>
-        <Skeleton.Block height={263} />
-        <Skeleton.Block height={215} />
+      <div className={styles['my-data-page__columns']}>
+        <div className={styles['my-data-page__column']}>
+          <Skeleton.Block height={263} />
+          <Skeleton.Block height={215} />
+        </div>
+        <div className={styles['my-data-page__column']}>
+          <Skeleton.Block height={203} />
+        </div>
       </div>
     </Skeleton>
   );
