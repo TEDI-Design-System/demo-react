@@ -51,7 +51,10 @@ const DraftItem = ({ draft: { title, number, serviceId, updatedAt, draft }, isMo
   return (
     <div className={styles['dashboard-drafts__item']}>
       {isMobile ? (
-        <Text modifiers="bold">{title}</Text>
+        <div>
+          <Text modifiers="bold">{title}</Text>
+          <MetaLine items={[t(`toetused.services.${serviceId}.name`), number]} />
+        </div>
       ) : (
         <div className={styles['dashboard-drafts__info']}>
           <div className={styles['dashboard-drafts__title']}>

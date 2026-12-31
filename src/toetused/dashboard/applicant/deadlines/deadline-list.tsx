@@ -6,7 +6,7 @@ import { formatDayMonth } from '../../../format/format';
 import type { Deadline } from '../dashboard-api';
 import styles from './deadline-list.module.scss';
 
-export const needsAction = ({ kind }: Deadline) => kind === 'answer' || kind === 'draft-expires';
+export const needsAction = ({ kind }: Deadline) => kind === 'answer' || kind === 'draft-expires' || kind === 'report';
 
 interface DeadlineListProps {
   deadlines: Deadline[];

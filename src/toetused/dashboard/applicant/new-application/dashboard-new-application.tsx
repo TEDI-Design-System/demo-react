@@ -11,8 +11,8 @@ import styles from './dashboard-new-application.module.scss';
 
 const SHOWN_COUNT = 3;
 
-const selectOpen = (services: Service[]) =>
-  services.filter(({ availability }) => availability === 'open').slice(0, SHOWN_COUNT);
+const selectAvailable = (services: Service[]) =>
+  services.filter(({ availability }) => availability !== 'opens').slice(0, SHOWN_COUNT);
 
 export const DashboardNewApplication = () => {
   const { t } = useTranslation();
@@ -34,7 +34,7 @@ const NewApplicationList = () => {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const { statusWithDeadline } = useServiceAvailability();
-  const { data: services } = useSuspenseQuery({ ...dashboardQueries.services(), select: selectOpen });
+  const { data: services } = useSuspenseQuery({ ...dashboardQueries.services(), select: selectAvailable });
 
   return (
     <div className={styles['dashboard-new-application']}>

@@ -20,7 +20,7 @@ export const UserMenu = ({ session, isMobile }: Readonly<UserMenuProps>) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const { switchRole } = useSession();
-  const logout = useLogout();
+  const { logout } = useLogout();
   const navigate = useNavigate();
   const userLabels = useUserLabels();
   const { name: userName, roleId } = USERS[session.userId];

@@ -49,7 +49,7 @@ export const APPLICATIONS = [
     title: 'Pelgulinna talgupäev',
     amount: 1200,
     status: 'info-requested',
-    updatedAt: fromToday(-1, '10:12'),
+    updatedAt: fromToday(-13, '15:20'),
     submittedAt: fromToday(-47, '11:30'),
     infoRequest: { deadline: fromToday(1), askedBy: 'Jaan Tamm' },
   },
@@ -61,7 +61,7 @@ export const APPLICATIONS = [
     serviceId: 'publicEventPermit',
     title: 'Kalamaja tänavafestival',
     status: 'in-review',
-    updatedAt: fromToday(-57, '13:10'),
+    updatedAt: fromToday(0, '10:12'),
     submittedAt: fromToday(-59, '15:45'),
   },
   {
