@@ -300,7 +300,7 @@
         "infoRequest": "Menetleja küsib lisainfot – {{title}}",
         "openApplication": "Ava taotlus",
         "draftExpiring": "Tähtaeg läheneb – {{title}}",
-        "draftExpiringText": "Mustand aegub {{date}}. Esita taotlus enne taotlusvooru lõppu.",
+        "draftExpiringText": "Mustand aegub {{date}}. Jätka ja esita taotlus enne seda.",
         "infoRequestShort": "Menetleja küsib lisainfot",
         "answerBy": "{{title}}, vasta hiljemalt {{date}}.",
         "answer": "Vasta menetlejale"
@@ -327,6 +327,7 @@
           "answer": "Vasta menetleja küsimusele: {{title}}",
           "draft-expires": "Mustand aegub: {{title}}",
           "decision": "Otsus: {{title}}",
+          "report": "Aruande tähtaeg: {{title}}",
           "round-closes": "Taotlusvoor sulgub: {{title}}"
         },
         "noneAction": "Sinu tegevust vajavaid tähtaegu ei ole.",

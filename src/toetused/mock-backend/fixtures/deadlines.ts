@@ -26,12 +26,19 @@ export const DEADLINES = [
   {
     id: 'deadline-4',
     userId: 'mari',
+    kind: 'report',
+    date: fromToday(43),
+    applicationTitle: 'Kalamaja rannavolle',
+  },
+  {
+    id: 'deadline-5',
+    userId: 'mari',
     kind: 'round-closes',
     date: fromToday(58, '23:59'),
     serviceId: 'communityProject',
   },
   {
-    id: 'deadline-5',
+    id: 'deadline-6',
     userId: 'mari',
     kind: 'round-closes',
     date: fromToday(121, '23:59'),
