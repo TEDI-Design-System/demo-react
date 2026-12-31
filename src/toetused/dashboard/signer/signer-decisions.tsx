@@ -89,10 +89,14 @@ export const SignerDecisions = () => {
         if (isDecisionStatus(next)) updateSearch({ tab: next, page: undefined });
       }}
     >
-      <Tabs.List className={layout['queue-layout__tab-list']} aria-label={t('toetused.signerDashboard.tabs.label')}>
+      <Tabs.List
+        className={layout['queue-layout__tab-list']}
+        aria-label={t('toetused.signerDashboard.tabs.label')}
+        dropdownLabel={t('toetused.signerDashboard.tabs.more', { total: DECISION_STATUSES.length - 1 })}
+      >
         {DECISION_STATUSES.map((status) => (
           <Tabs.Trigger key={status} id={status}>
-            {t(`toetused.signerDashboard.${isMobile ? 'tabs.short' : 'tabs'}.${status}`, {
+            {t(`toetused.signerDashboard.tabs.${status}`, {
               total: decisions.filter((decision) => decision.status === status).length,
             })}
           </Tabs.Trigger>

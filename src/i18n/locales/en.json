@@ -80,7 +80,11 @@
       "title": "Choose a role",
       "continue": "Continue",
       "remember": "Remember my choice on this device",
-      "hint": "You can change the role later in the header."
+      "hint": "You can change the role later in the header.",
+      "expired": {
+        "title": "Your session has expired",
+        "text": "You were inactive for a long time, so we logged you out for security reasons. Choose a role to continue and we will take you back to the page you were on. Your drafts are safe, but unsaved changes may have been lost."
+      }
     },
     "home": {
       "deadline": "Applications are open until {{date}}",
@@ -306,7 +310,7 @@
         "infoRequest": "The reviewer is asking for more information – {{title}}",
         "openApplication": "Open application",
         "draftExpiring": "Deadline approaching – {{title}}",
-        "draftExpiringText": "The draft expires on {{date}}. Submit the application before the round closes.",
+        "draftExpiringText": "The draft expires on {{date}}. Continue and submit the application before then.",
         "infoRequestShort": "The reviewer is asking for more information",
         "answerBy": "{{title}}, answer by {{date}}.",
         "answer": "Answer the reviewer"
@@ -333,6 +337,7 @@
           "answer": "Answer the reviewer's question: {{title}}",
           "draft-expires": "Draft expires: {{title}}",
           "decision": "Decision: {{title}}",
+          "report": "Report due: {{title}}",
           "round-closes": "Application round closes: {{title}}"
         },
         "noneAction": "No deadlines need your action.",
@@ -376,11 +381,7 @@
         "pending": "To sign ({{total}})",
         "signed": "Signed ({{total}})",
         "returned": "Sent back ({{total}})",
-        "short": {
-          "pending": "Pending ({{total}})",
-          "signed": "Done ({{total}})",
-          "returned": "Sent back ({{total}})"
-        }
+        "more": "More ({{total}})"
       },
       "filter": {
         "search": "Search by decision or applicant",
@@ -409,11 +410,6 @@
       },
       "date": {
         "pending": "Received",
-        "signed": "Signed",
-        "returned": "Sent back"
-      },
-      "status": {
-        "pending": "Waiting for signature",
         "signed": "Signed",
         "returned": "Sent back"
       },

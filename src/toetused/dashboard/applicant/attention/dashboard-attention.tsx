@@ -46,7 +46,7 @@ export const DashboardAttention = () => {
       <InfoRequestAlert key={id} title={title} date={infoRequest.deadline} isMobile={isMobile} />
     )),
     ...expiringDrafts.map(({ id, title, draft }) => (
-      <DraftExpiringAlert key={id} title={title} date={draft.expiresAt} />
+      <DraftExpiringAlert key={id} title={title} date={draft.expiresAt} isMobile={isMobile} />
     )),
   ];
 
@@ -67,13 +67,10 @@ export const DashboardAttention = () => {
 interface AttentionAlertProps {
   title: string;
   date: string;
-}
-
-interface InfoRequestAlertProps extends AttentionAlertProps {
   isMobile: boolean;
 }
 
-const InfoRequestAlert = ({ title, date, isMobile }: Readonly<InfoRequestAlertProps>) => {
+const InfoRequestAlert = ({ title, date, isMobile }: Readonly<AttentionAlertProps>) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
 
@@ -104,12 +101,21 @@ const InfoRequestAlert = ({ title, date, isMobile }: Readonly<InfoRequestAlertPr
   );
 };
 
-const DraftExpiringAlert = ({ title, date }: Readonly<AttentionAlertProps>) => {
+const DraftExpiringAlert = ({ title, date, isMobile }: Readonly<AttentionAlertProps>) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
 
   return (
-    <Alert type="info" role="none" title={t('toetused.dashboard.attention.draftExpiring', { title })}>
+    <Alert
+      type="info"
+      role="none"
+      title={t('toetused.dashboard.attention.draftExpiring', { title })}
+      action={
+        <Button visualType="secondary" iconRight={isMobile ? undefined : 'arrow_forward'}>
+          {t('toetused.dashboard.drafts.continue')}
+        </Button>
+      }
+    >
       {t('toetused.dashboard.attention.draftExpiringText', { date: formatDate(date, language) })}
     </Alert>
   );
