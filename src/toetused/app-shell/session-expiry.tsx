@@ -5,14 +5,14 @@ import { useTranslation } from 'react-i18next';
 
 import { useLogout } from '../session/use-logout';
 
-const SESSION_MS = 3 * 60_000;
+const SESSION_MS = 10 * 60_000;
 const WARNING_MS = 2 * 60_000;
 const CHECK_INTERVAL_MS = 1000;
 
 export const SessionExpiry = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const logout = useLogout();
+  const { logout, expireSession } = useLogout();
   const bodyId = useId();
   const deadlineRef = useRef(0);
   const [isWarningOpen, setIsWarningOpen] = useState(false);
@@ -28,12 +28,12 @@ export const SessionExpiry = () => {
     const interval = setInterval(() => {
       const remaining = deadlineRef.current - Date.now();
 
-      if (remaining <= 0) logout();
+      if (remaining <= 0) expireSession();
       else if (remaining <= WARNING_MS) setIsWarningOpen(true);
     }, CHECK_INTERVAL_MS);
 
     return () => clearInterval(interval);
-  }, [logout]);
+  }, [expireSession]);
 
   useEffect(() => router.subscribe('onResolved', restart), [router, restart]);
 

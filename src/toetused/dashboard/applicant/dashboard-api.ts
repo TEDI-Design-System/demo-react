@@ -45,7 +45,7 @@ export type Deadline =
   | {
       id: string;
       userId: UserId;
-      kind: 'answer' | 'draft-expires' | 'decision';
+      kind: 'answer' | 'draft-expires' | 'decision' | 'report';
       date: string;
       applicationTitle: string;
     }

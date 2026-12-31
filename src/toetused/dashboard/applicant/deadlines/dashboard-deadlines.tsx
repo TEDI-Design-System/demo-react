@@ -10,7 +10,7 @@ import { DeadlineList } from '../../deadline-list';
 import type { Deadline } from '../dashboard-api';
 import { dashboardQueries } from '../dashboard-queries';
 
-const needsAction = ({ kind }: Deadline) => kind === 'answer' || kind === 'draft-expires';
+const needsAction = ({ kind }: Deadline) => kind === 'answer' || kind === 'draft-expires' || kind === 'report';
 
 export const DashboardDeadlines = () => {
   const { t } = useTranslation();

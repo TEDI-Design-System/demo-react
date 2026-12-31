@@ -1,5 +1,5 @@
 import { useRouter } from '@tanstack/react-router';
-import { Checkbox, Col, Heading, Row, Separator, Text } from '@tedi-design-system/react/tedi';
+import { Alert, Checkbox, Col, Heading, Row, Separator, Text } from '@tedi-design-system/react/tedi';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -11,9 +11,10 @@ import styles from './role-selection.module.scss';
 
 interface RoleSelectionProps {
   redirect?: string;
+  isSessionExpired: boolean;
 }
 
-export const RoleSelection = ({ redirect }: Readonly<RoleSelectionProps>) => {
+export const RoleSelection = ({ redirect, isSessionExpired }: Readonly<RoleSelectionProps>) => {
   const { t } = useTranslation();
   const { login } = useSession();
   const router = useRouter();
@@ -34,6 +35,11 @@ export const RoleSelection = ({ redirect }: Readonly<RoleSelectionProps>) => {
     <Row justifyContent="center">
       <Col lg={8} xl={6}>
         <div className={styles['role-selection']}>
+          {isSessionExpired && (
+            <Alert type="info" role="alert" title={t('toetused.roleSelection.expired.title')} titleElement="h2">
+              {t('toetused.roleSelection.expired.text')}
+            </Alert>
+          )}
           <Heading element="h1">{t('toetused.roleSelection.title')}</Heading>
           <div className={styles['role-selection__users']}>
             {USER_IDS.map((userId) => {

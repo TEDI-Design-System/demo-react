@@ -70,14 +70,6 @@ export const nextStep = ({ status, assessment }: ApplicationDeadline): NextStep 
   }
 };
 
-export const hasDeadlineBadge = (application: QueueApplication) =>
-  application.status === 'in-progress' && isUrgent(application);
-
-export const statusLabelKey = (application: QueueApplication) =>
-  hasDeadlineBadge(application)
-    ? ('toetused.processorDashboard.urgent.badge' as const)
-    : (`toetused.processorDashboard.status.${application.status}` as const);
-
 export const newestFirst = (a: QueueApplication, b: QueueApplication) =>
   dayjs(b.submittedAt).valueOf() - dayjs(a.submittedAt).valueOf();
 
