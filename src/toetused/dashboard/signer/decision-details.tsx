@@ -45,11 +45,12 @@ export const DecisionDetails = ({ decision }: Readonly<DecisionDetailsProps>) =>
         }))}
       />
       <Attachment
+        className={styles['decision-details__attachment']}
         name={document.name}
         fileSize={formatFileSize(document.size, language)}
         icon="description"
         actions={
-          <Button visualType="neutral" icon="download">
+          <Button visualType="neutral" size="small" icon="download">
             {t('toetused.signerDashboard.download', { name: document.name })}
           </Button>
         }

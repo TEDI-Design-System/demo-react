@@ -1,25 +1,20 @@
-import { Heading, Text } from '@tedi-design-system/react/tedi';
-import { useTranslation } from 'react-i18next';
+import type { ReactNode } from 'react';
 
 import { useUserId } from '../session/use-user-id';
-import { USERS } from '../session/users';
+import { type RoleId, USERS } from '../session/users';
 import { ApplicantDashboard } from './applicant/applicant-dashboard';
-import styles from './dashboard.module.scss';
+import { ProcessorDashboard } from './processor/processor-dashboard';
 import { SignerDashboard } from './signer/signer-dashboard';
 
+const DASHBOARDS: Record<RoleId, () => ReactNode> = {
+  applicant: ApplicantDashboard,
+  processor: ProcessorDashboard,
+  signer: SignerDashboard,
+};
+
 export const Dashboard = () => {
-  const { t } = useTranslation();
   const userId = useUserId();
+  const RoleDashboard = DASHBOARDS[USERS[userId].roleId];
 
-  const { roleId } = USERS[userId];
-
-  if (roleId === 'applicant') return <ApplicantDashboard />;
-  if (roleId === 'signer') return <SignerDashboard />;
-
-  return (
-    <div className={styles['dashboard-placeholder']}>
-      <Heading element="h1">{t('toetused.title')}</Heading>
-      <Text>{t('toetused.intro')}</Text>
-    </div>
-  );
+  return <RoleDashboard />;
 };

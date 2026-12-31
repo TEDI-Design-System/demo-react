@@ -1,0 +1,6 @@
+.urgent-deadline-badge {
+  // Contains the visually hidden text, which would otherwise make the page scroll sideways
+  position: relative;
+  white-space: nowrap;
+  cursor: pointer;
+}

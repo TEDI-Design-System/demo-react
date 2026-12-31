@@ -4,6 +4,7 @@ import { APPLICATIONS } from './fixtures/applications';
 import { DEADLINES } from './fixtures/deadlines';
 import { NOTIFICATIONS } from './fixtures/notifications';
 import { OTHER_APPLICATIONS } from './fixtures/other-applications';
+import { QUEUE_APPLICATIONS } from './fixtures/queue-applications';
 import { SERVICES } from './fixtures/services';
 
 export const MOCK_DELAY_MS = 800;
@@ -12,7 +13,7 @@ export const PENDING_MS = 200;
 
 const MOCK_ERROR_KEY = 'toetused.mockError';
 
-const applications: ApplicationRecord[] = [...APPLICATIONS, ...OTHER_APPLICATIONS];
+const applications: ApplicationRecord[] = [...APPLICATIONS, ...OTHER_APPLICATIONS, ...QUEUE_APPLICATIONS];
 
 export const store = {
   services: SERVICES,

@@ -1,5 +1,6 @@
 import type { UserNotification } from '../../dashboard/applicant/dashboard-api';
 import { fromToday } from './from-today';
+import { PROCESSORS } from './processing';
 
 export const NOTIFICATIONS = [
   {
@@ -9,7 +10,7 @@ export const NOTIFICATIONS = [
     applicationNumber: 'T-2026-0142',
     type: 'review-started',
     createdAt: fromToday(-4, '09:05'),
-    actor: 'Jaan Tamm',
+    actor: PROCESSORS.kaarel.name,
   },
   {
     id: 'notification-2',
@@ -18,7 +19,7 @@ export const NOTIFICATIONS = [
     applicationNumber: 'T-2026-0098',
     type: 'info-requested',
     createdAt: fromToday(-13, '15:20'),
-    actor: 'Jaan Tamm',
+    actor: PROCESSORS.kaarel.name,
   },
   {
     id: 'notification-3',

@@ -1,0 +1,20 @@
+.queue-table {
+  // TEDI's expanded row is darker than in Figma
+  --table-striped: var(--general-surface-tertiary);
+
+  &__selection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--layout-grid-gutters-12);
+    align-items: center;
+  }
+
+  &__number {
+    white-space: nowrap;
+  }
+
+  // Contains the visually hidden header text, which would otherwise make the page scroll sideways
+  &__hidden-header {
+    position: relative;
+  }
+}

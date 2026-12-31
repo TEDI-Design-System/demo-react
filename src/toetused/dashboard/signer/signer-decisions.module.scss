@@ -1,9 +1,9 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
 .signer-decisions {
-  &__panel {
-    display: flex;
-    flex-direction: column;
-    gap: var(--layout-grid-gutters-16);
-    padding: var(--card-padding-md-default);
-    border-radius: 0 0 var(--card-radius-rounded) var(--card-radius-rounded);
+  &__processor {
+    @include breakpoints.media-breakpoint-up(xxl) {
+      width: 17.5rem;
+    }
   }
 }

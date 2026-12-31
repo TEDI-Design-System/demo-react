@@ -22,6 +22,9 @@
   // TEDI rotates the vertical button around its centre, which leaves a gap at the screen edge.
   // [class] outranks TEDI's single-class rule whatever order the stylesheets load in.
   &__help[class] {
+    // TEDI's minimum button width also applies to the vertical button's length
+    --button-width-min: var(--tedi-dimensions-22);
+
     transform: translate(50%, -50%) rotate(-90deg) translateY(-50%);
   }
 

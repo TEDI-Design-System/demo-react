@@ -1,5 +1,6 @@
 import type { ActivityEvent } from '../../dashboard/applicant/dashboard-api';
 import { fromToday } from './from-today';
+import { PROCESSORS } from './processing';
 
 export const ACTIVITY = [
   {
@@ -19,7 +20,7 @@ export const ACTIVITY = [
     applicationTitle: 'Kalamaja suvefestival 2027',
     type: 'review-started',
     occurredAt: fromToday(-4, '09:05'),
-    actor: 'Jaan Tamm',
+    actor: PROCESSORS.kaarel.name,
   },
   {
     id: 'activity-3',

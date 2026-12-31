@@ -13,11 +13,12 @@ import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../../i18n/use-language';
 import { formatAmount, formatDate } from '../../format/format';
+import { PAGE_SIZES } from '../page-search';
+import layout from '../queue-layout.module.scss';
 import { DecisionDetails } from './decision-details';
 import { OUTCOME_COLORS, statusDate } from './decision-status';
 import styles from './decision-table.module.scss';
 import type { Decision, DecisionStatus } from './signer-api';
-import { PAGE_SIZES } from './signer-search';
 
 type DecisionTableOptions = TableProps<Decision>;
 
@@ -32,10 +33,13 @@ const renderDetails: DecisionTableOptions['renderSubComponent'] = ({ original })
 
 const getRowId = ({ id }: Decision) => id;
 
-const columnProps = (columnId: string) =>
-  columnId === 'action' || columnId === '__expand__'
-    ? { className: styles['decision-table__hidden-header'] }
-    : undefined;
+const COLUMN_CLASSES: Record<string, string> = {
+  __select__: layout['queue-layout__select-column'],
+  action: styles['decision-table__hidden-header'],
+  __expand__: `${styles['decision-table__hidden-header']} ${layout['queue-layout__expand-column']}`,
+};
+
+const columnProps = (columnId: string) => ({ className: COLUMN_CLASSES[columnId] });
 
 interface DecisionTableProps {
   decisions: Decision[];
@@ -171,6 +175,7 @@ export const DecisionTable = ({
       )}
       <Table
         id={TABLE_ID}
+        className={styles['decision-table']}
         data={decisions}
         columns={columns}
         getRowId={getRowId}
@@ -184,7 +189,10 @@ export const DecisionTable = ({
         highlightSelectedRows={false}
         renderSubComponent={renderDetails}
         collapseProps={COLLAPSE_PROPS}
-        pagination={{ pageSizeOptions: PAGE_SIZES }}
+        pagination={{
+          pageSizeOptions: PAGE_SIZES,
+          paginationProps: { className: layout['queue-layout__pagination'] },
+        }}
         autoResetPageIndex={false}
         state={{ rowSelection: selection, columnOrder, pagination: { pageIndex: page - 1, pageSize } }}
         onStateChange={handleStateChange}
