@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../i18n/use-language';
 import { formatAmount } from '../../format/format';
 import styles from './decision-cards.module.scss';
-import { STATUS_COLORS } from './decision-status';
+import { OUTCOME_COLORS } from './decision-status';
 import type { Decision, DecisionStatus } from './signer-api';
 import { PAGE_SIZES } from './signer-search';
 
@@ -67,7 +67,7 @@ const DecisionCard = ({ decision, defaultOpen }: Readonly<DecisionCardProps>) =>
   const { t } = useTranslation();
   const { language } = useLanguage();
   const [isOpen, setIsOpen] = useState(defaultOpen);
-  const { number, status, projectTitle, allocatedAmount, processor } = decision;
+  const { number, status, applicant, projectTitle, allocatedAmount, processor } = decision;
   const outcome = t(`toetused.signerDashboard.outcome.${decision.outcome}`);
 
   return (
@@ -82,12 +82,10 @@ const DecisionCard = ({ decision, defaultOpen }: Readonly<DecisionCardProps>) =>
       rowGap="var(--layout-grid-gutters-08)"
       rows={[
         {
-          label: (
-            <StatusBadge color={STATUS_COLORS[status]}>{t(`toetused.signerDashboard.status.${status}`)}</StatusBadge>
-          ),
+          label: <StatusBadge color={OUTCOME_COLORS[decision.outcome]}>{outcome}</StatusBadge>,
           value: null,
         },
-        { label: t('toetused.signerDashboard.fields.outcome'), value: outcome },
+        { label: t('toetused.signerDashboard.fields.applicant'), value: applicant.name },
         { label: t('toetused.signerDashboard.fields.amount'), value: formatAmount(allocatedAmount, language) },
         { label: t('toetused.signerDashboard.fields.processor'), value: processor },
       ]}

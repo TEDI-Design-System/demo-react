@@ -382,11 +382,7 @@
         "pending": "Allkirjastamiseks ({{total}})",
         "signed": "Allkirjastatud ({{total}})",
         "returned": "Tagasi saadetud ({{total}})",
-        "short": {
-          "pending": "Ootel ({{total}})",
-          "signed": "Tehtud ({{total}})",
-          "returned": "Tagasi saadetud ({{total}})"
-        }
+        "more": "Veel ({{total}})"
       },
       "filter": {
         "search": "Otsi otsust või taotlejat",
@@ -415,11 +411,6 @@
       },
       "date": {
         "pending": "Saabunud",
-        "signed": "Allkirjastatud",
-        "returned": "Tagasi saadetud"
-      },
-      "status": {
-        "pending": "Ootab allkirja",
         "signed": "Allkirjastatud",
         "returned": "Tagasi saadetud"
       },

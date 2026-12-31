@@ -382,11 +382,7 @@
         "pending": "To sign ({{total}})",
         "signed": "Signed ({{total}})",
         "returned": "Sent back ({{total}})",
-        "short": {
-          "pending": "Pending ({{total}})",
-          "signed": "Done ({{total}})",
-          "returned": "Sent back ({{total}})"
-        }
+        "more": "More ({{total}})"
       },
       "filter": {
         "search": "Search by decision or applicant",
@@ -415,11 +411,6 @@
       },
       "date": {
         "pending": "Received",
-        "signed": "Signed",
-        "returned": "Sent back"
-      },
-      "status": {
-        "pending": "Waiting for signature",
         "signed": "Signed",
         "returned": "Sent back"
       },
