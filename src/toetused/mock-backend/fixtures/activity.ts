@@ -5,11 +5,11 @@ export const ACTIVITY = [
   {
     id: 'activity-1',
     userId: 'mari',
-    applicationId: 'app-0098',
-    applicationNumber: 'T-2026-0098',
-    applicationTitle: 'Pelgulinna talgupäev',
+    applicationId: 'app-0087',
+    applicationNumber: 'T-2026-0087',
+    applicationTitle: 'Kalamaja tänavafestival',
     type: 'info-answered',
-    occurredAt: fromToday(-1, '10:12'),
+    occurredAt: fromToday(0, '10:12'),
   },
   {
     id: 'activity-2',

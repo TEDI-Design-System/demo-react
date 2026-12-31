@@ -306,7 +306,7 @@
         "infoRequest": "The reviewer is asking for more information – {{title}}",
         "openApplication": "Open application",
         "draftExpiring": "Deadline approaching – {{title}}",
-        "draftExpiringText": "The draft expires on {{date}}. Submit the application before the round closes.",
+        "draftExpiringText": "The draft expires on {{date}}. Continue and submit the application before then.",
         "infoRequestShort": "The reviewer is asking for more information",
         "answerBy": "{{title}}, answer by {{date}}.",
         "answer": "Answer the reviewer"
@@ -333,6 +333,7 @@
           "answer": "Answer the reviewer's question: {{title}}",
           "draft-expires": "Draft expires: {{title}}",
           "decision": "Decision: {{title}}",
+          "report": "Report due: {{title}}",
           "round-closes": "Application round closes: {{title}}"
         },
         "noneAction": "No deadlines need your action.",
