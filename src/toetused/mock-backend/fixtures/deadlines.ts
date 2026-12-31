@@ -1,4 +1,4 @@
-import type { Deadline } from '../../dashboard/dashboard-api';
+import type { Deadline } from '../../dashboard/applicant/dashboard-api';
 import { fromToday } from './from-today';
 
 export const DEADLINES = [

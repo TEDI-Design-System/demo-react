@@ -1,4 +1,4 @@
-import type { UserNotification } from '../../dashboard/dashboard-api';
+import type { UserNotification } from '../../dashboard/applicant/dashboard-api';
 import { fromToday } from './from-today';
 
 export const NOTIFICATIONS = [

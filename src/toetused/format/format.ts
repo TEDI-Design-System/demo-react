@@ -14,6 +14,9 @@ export const formatAmount = (value: number, language: string) =>
     useGrouping: 'always',
   }).format(value);
 
+export const formatFileSize = (bytes: number, language: string) =>
+  `${formatNumber(Math.round(bytes / 1000), language)} KB`;
+
 export const formatDate = (value: string, language: string) =>
   new Intl.DateTimeFormat(language, { day: '2-digit', month: '2-digit', year: 'numeric' }).format(
     dayjs(value).toDate(),

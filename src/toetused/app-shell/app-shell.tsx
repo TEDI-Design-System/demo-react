@@ -10,6 +10,8 @@ import { MaintenanceBanner } from './maintenance-banner';
 import { SessionExpiry } from './session-expiry';
 import { useIsMobile } from './use-is-mobile';
 
+const HELP_OFFSET = 'var(--layout-grid-gutters-16)';
+
 interface AppShellProps {
   children: ReactNode;
 }
@@ -49,10 +51,10 @@ export const AppShell = ({ children }: Readonly<AppShellProps>) => {
       {/* Placeholder until the help content exists */}
       <FloatingButton
         className={isMobile ? undefined : styles['app-shell__help']}
-        visualType="secondary"
+        visualType={isMobile ? 'secondary' : 'primary'}
         axis={isMobile ? 'horizontal' : 'vertical'}
         placement={{ vertical: isMobile ? 'bottom' : 'top', horizontal: 'right' }}
-        offset={isMobile ? undefined : { top: '50%' }}
+        offset={isMobile ? { bottom: HELP_OFFSET, right: HELP_OFFSET } : { top: '50%' }}
       >
         {t('shell.help')}
       </FloatingButton>

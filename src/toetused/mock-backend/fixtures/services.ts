@@ -1,4 +1,4 @@
-import type { Service } from '../../dashboard/dashboard-api';
+import type { Service } from '../../dashboard/applicant/dashboard-api';
 import { fromToday } from './from-today';
 
 export const SERVICES = [
