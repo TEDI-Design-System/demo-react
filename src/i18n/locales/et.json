@@ -80,7 +80,11 @@
       "title": "Rolli valik",
       "continue": "Jätka",
       "remember": "Jäta valik meelde sellel seadmel",
-      "hint": "Rolli saad hiljem vahetada päises."
+      "hint": "Rolli saad hiljem vahetada päises.",
+      "expired": {
+        "title": "Sessioon aegus",
+        "text": "Olid pikalt tegevuseta ja sind logiti turvalisuse huvides välja. Vali roll ja jätka – suuname sind tagasi lehele, kus pooleli jäid. Mustandid on alles, salvestamata muudatused võisid kaduma minna."
+      }
     },
     "home": {
       "deadline": "Taotlusvoor on avatud kuni {{date}}",

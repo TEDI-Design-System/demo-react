@@ -80,7 +80,11 @@
       "title": "Choose a role",
       "continue": "Continue",
       "remember": "Remember my choice on this device",
-      "hint": "You can change the role later in the header."
+      "hint": "You can change the role later in the header.",
+      "expired": {
+        "title": "Your session has expired",
+        "text": "You were inactive for a long time, so we logged you out for security reasons. Choose a role to continue and we will take you back to the page you were on. Your drafts are safe, but unsaved changes may have been lost."
+      }
     },
     "home": {
       "deadline": "Applications are open until {{date}}",
