@@ -96,7 +96,7 @@ const QueueCard = ({ application, defaultOpen }: Readonly<QueueCardProps>) => {
           label: t('toetused.processorDashboard.fields.deadline'),
           value: (
             <div className={styles['queue-cards__deadline']}>
-              {formatDate(deadline, language)}
+              {formatDate(deadline)}
               {isUrgent(application) && (
                 <UrgentDeadlineBadge application={application}>
                   {t('toetused.processorDashboard.urgent.badge')}

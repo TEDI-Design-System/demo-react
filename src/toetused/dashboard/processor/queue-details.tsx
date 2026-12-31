@@ -17,9 +17,9 @@ export const QueueDetails = ({ application }: Readonly<QueueDetailsProps>) => {
   const { applicant, title, status, processor, assessment, lastActivity } = application;
   const { representative } = applicant;
 
-  const eventStart = formatDate(application.eventStart, language);
-  const eventEnd = formatDate(application.eventEnd, language);
-  const deadline = formatDate(application.deadline, language);
+  const eventStart = formatDate(application.eventStart);
+  const eventEnd = formatDate(application.eventEnd);
+  const deadline = formatDate(application.deadline);
 
   const applicationFields = [
     {
@@ -40,7 +40,7 @@ export const QueueDetails = ({ application }: Readonly<QueueDetailsProps>) => {
       value: processor
         ? t('toetused.processorDashboard.details.processorAssigned', {
             name: processor.name,
-            date: formatDate(processor.assignedAt, language),
+            date: formatDate(processor.assignedAt),
           })
         : t('toetused.processorDashboard.details.unassigned'),
     },
@@ -69,9 +69,9 @@ export const QueueDetails = ({ application }: Readonly<QueueDetailsProps>) => {
     },
     {
       label: t('toetused.processorDashboard.fields.lastActivity'),
-      value: t(`toetused.processorDashboard.activity.${lastActivity.type}`, {
-        date: formatDate(lastActivity.occurredAt, language),
-        actor: lastActivity.actor,
+      value: t('toetused.processorDashboard.details.lastActivity', {
+        date: formatDate(lastActivity.occurredAt),
+        activity: t(`toetused.processorDashboard.activity.${lastActivity.type}`, { actor: lastActivity.actor }),
       }),
     },
   ];

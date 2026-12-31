@@ -1,9 +1,8 @@
 import { Button, Card, HeadingWithIcon, Separator, StatusBadge, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../../i18n/use-language';
 import { formatDate, formatTime } from '../../../format/format';
-import type { Service } from '../dashboard-api';
+import type { Service } from '../../../services/service';
 import { AVAILABILITY_COLORS, useServiceAvailability } from './service-availability';
 import styles from './service-card.module.scss';
 
@@ -13,7 +12,6 @@ interface ServiceCardProps {
 
 export const ServiceCard = ({ service }: Readonly<ServiceCardProps>) => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const { status } = useServiceAvailability();
   const { id, icon, availability, deadline } = service;
 
@@ -35,8 +33,8 @@ export const ServiceCard = ({ service }: Readonly<ServiceCardProps>) => {
             <Separator />
             <Text modifiers="small" color="secondary">
               {t('toetused.dashboard.deadline', {
-                date: formatDate(deadline, language),
-                time: formatTime(deadline, language),
+                date: formatDate(deadline),
+                time: formatTime(deadline),
               })}
             </Text>
           </div>

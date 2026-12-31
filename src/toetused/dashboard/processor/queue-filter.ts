@@ -1,4 +1,4 @@
-import type { Service } from '../applicant/dashboard-api';
+import type { Service } from '../../services/service';
 import type { ProcessingStatus, QueueApplication } from './processor-api';
 import { isUrgent } from './queue-status';
 

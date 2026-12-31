@@ -3,14 +3,12 @@ import dayjs from 'dayjs';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../i18n/use-language';
 import { formatDate } from '../format/format';
 
 const DISMISSED_KEY = 'toetused.maintenanceDismissed';
 
 export const MaintenanceBanner = () => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const [isDismissed, setIsDismissed] = useState(() => sessionStorage.getItem(DISMISSED_KEY) === '1');
 
   if (isDismissed) {
@@ -29,7 +27,7 @@ export const MaintenanceBanner = () => {
       type="warning"
       isGlobal
       role="none"
-      title={t('toetused.maintenance.title', { date: formatDate(date, language) })}
+      title={t('toetused.maintenance.title', { date: formatDate(date) })}
       onClose={dismiss}
     >
       {t('toetused.maintenance.text')}

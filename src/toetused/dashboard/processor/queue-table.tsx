@@ -105,7 +105,7 @@ export const QueueTable = ({
         id: 'submitted',
         size: 120,
         header: () => <Text modifiers="small">{t('toetused.processorDashboard.fields.submitted')}</Text>,
-        cell: ({ row: { original } }) => <Text modifiers="small">{formatDate(original.submittedAt, language)}</Text>,
+        cell: ({ row: { original } }) => <Text modifiers="small">{formatDate(original.submittedAt)}</Text>,
       },
       {
         id: 'deadline',
@@ -114,11 +114,11 @@ export const QueueTable = ({
         cell: ({ row: { original } }) =>
           isUrgent(original) ? (
             <UrgentDeadlineBadge application={original}>
-              {formatDate(original.deadline, language)}
+              {formatDate(original.deadline)}
               <span className="visually-hidden">, {t('toetused.processorDashboard.urgent.badge')}</span>
             </UrgentDeadlineBadge>
           ) : (
-            <Text modifiers="small">{formatDate(original.deadline, language)}</Text>
+            <Text modifiers="small">{formatDate(original.deadline)}</Text>
           ),
       },
       {

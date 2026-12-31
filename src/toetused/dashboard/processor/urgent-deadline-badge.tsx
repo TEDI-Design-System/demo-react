@@ -2,7 +2,6 @@ import { Popover, StatusBadge, Text } from '@tedi-design-system/react/tedi';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../i18n/use-language';
 import { formatDate } from '../../format/format';
 import type { QueueApplication } from './processor-api';
 import { daysLeft } from './queue-status';
@@ -15,7 +14,6 @@ interface UrgentDeadlineBadgeProps {
 
 export const UrgentDeadlineBadge = ({ application, children }: Readonly<UrgentDeadlineBadgeProps>) => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
 
   return (
     <Popover>
@@ -30,7 +28,7 @@ export const UrgentDeadlineBadge = ({ application, children }: Readonly<UrgentDe
         close
       >
         <Text modifiers="small">
-          {t('toetused.processorDashboard.urgent.text', { date: formatDate(application.deadline, language) })}
+          {t('toetused.processorDashboard.urgent.text', { date: formatDate(application.deadline) })}
         </Text>
       </Popover.Content>
     </Popover>

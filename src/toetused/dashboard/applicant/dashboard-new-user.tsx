@@ -2,9 +2,9 @@ import { Card, EmptyState, Heading } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { useIsMobile } from '../../app-shell/use-is-mobile';
+import { DashboardSection } from '../dashboard-section';
 import { DashboardGreeting } from './dashboard-greeting';
 import styles from './dashboard-new-user.module.scss';
-import { DashboardSection } from './dashboard-section';
 import { ServiceList } from './services/service-list';
 import { ServiceListSkeleton } from './services/service-list-skeleton';
 

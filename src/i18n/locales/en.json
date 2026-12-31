@@ -494,6 +494,7 @@
       },
       "fields": {
         "number": "No.",
+        "application": "Application",
         "applicantAndProject": "Applicant and project",
         "amount": "Amount",
         "submitted": "Submitted",
@@ -552,6 +553,7 @@
         "infoRequests_zero": "None",
         "infoRequests_one": "{{count}} request",
         "infoRequests_other": "{{count}} requests",
+        "lastActivity": "{{date}} – {{activity}}",
         "progress": "Processing progress",
         "stage": "Processing: stage {{stage}} of {{total}} – {{name}}"
       },
@@ -564,14 +566,36 @@
         "rejected": "decision"
       },
       "activity": {
-        "submitted": "{{date}} – {{actor}} submitted the application",
-        "assigned": "{{date}} – {{actor}} was assigned as processor",
-        "assessed": "{{date}} – {{actor}} added an assessment",
-        "info-requested": "{{date}} – {{actor}} requested information",
-        "info-answered": "{{date}} – {{actor}} answered the information request",
-        "decision-sent": "{{date}} – {{actor}} sent the decision for signing",
-        "decision-returned": "{{date}} – {{actor}} sent the decision back",
-        "decision-signed": "{{date}} – {{actor}} signed the decision"
+        "submitted": "{{actor}} submitted the application",
+        "assigned": "{{actor}} was assigned as processor",
+        "assessed": "{{actor}} added an assessment",
+        "info-requested": "{{actor}} requested information",
+        "info-answered": "{{actor}} answered the information request",
+        "decision-sent": "{{actor}} sent the decision for signing",
+        "decision-returned": "{{actor}} sent the decision back",
+        "decision-signed": "{{actor}} signed the decision"
+      },
+      "recentActivity": {
+        "title": "Recent activity",
+        "today": "today {{time}}",
+        "yesterday": "yesterday {{time}}",
+        "none": "There is no activity yet."
+      },
+      "nextStep": {
+        "take": "Take on",
+        "wait-for-info": "Waiting for information",
+        "assess": "Assessment",
+        "decide": "Decision"
+      },
+      "deadlines": {
+        "title": "Deadline calendar",
+        "subtitle": "Important dates of the application round and processing",
+        "nearest": "Nearest deadlines",
+        "decision": "{{number}} decision deadline",
+        "signing": "{{number}} signing",
+        "roundCloses": "End of the application round",
+        "attention": "Applications to resolve",
+        "noneAttention": "There are no applications to resolve."
       },
       "empty": {
         "mine": "You have no applications to process.",

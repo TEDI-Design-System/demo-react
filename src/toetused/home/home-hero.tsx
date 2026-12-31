@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 
 import { AppLink } from '../../navigation/app-link/app-link';
 import { formatAmount, formatDate, formatNumber } from '../format/format';
+import { COMMUNITY_ROUND_END } from '../mock-backend/fixtures/services';
 import { useSession } from '../session/use-session';
-import { APPLICATION_DEADLINE, KEY_FIGURES } from './home-content';
+import { KEY_FIGURES } from './home-content';
 import styles from './home-hero.module.scss';
 import { HOME_SECTION_IDS } from './home-sections';
 import pattern from './pattern.svg';
@@ -25,7 +26,7 @@ export const HomeHero = () => {
       <div className={styles['home-hero__container']}>
         <div className={styles['home-hero__text']}>
           <StatusBadge color="success" variant="filled-bordered">
-            {t('toetused.home.deadline', { date: formatDate(APPLICATION_DEADLINE, language) })}
+            {t('toetused.home.deadline', { date: formatDate(COMMUNITY_ROUND_END) })}
           </StatusBadge>
           <Heading element="h1">{t('toetused.home.title')}</Heading>
           <Text>{t('toetused.home.intro')}</Text>

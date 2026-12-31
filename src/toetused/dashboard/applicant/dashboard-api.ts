@@ -1,13 +1,6 @@
 import { respond, store } from '../../mock-backend/mock-backend';
+import type { Service } from '../../services/service';
 import type { UserId } from '../../session/users';
-
-export interface Service {
-  id: 'communityProject' | 'hobbyEducation' | 'culturalEvent' | 'sportEvent' | 'publicEventPermit' | 'excavationPermit';
-  icon: string;
-  availability: 'open' | 'opens' | 'continuous';
-  opensAt?: string;
-  deadline?: string;
-}
 
 export type ApplicationStatus = 'draft' | 'in-review' | 'info-requested' | 'approved' | 'rejected';
 

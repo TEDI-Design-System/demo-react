@@ -16,4 +16,14 @@
       border-top: var(--general-border-width-default) solid var(--general-border-primary);
     }
   }
+
+  &--small {
+    gap: var(--layout-grid-gutters-08);
+  }
+
+  &--small &__item {
+    gap: var(--layout-grid-gutters-08);
+    padding-top: 0;
+    border-top: 0;
+  }
 }

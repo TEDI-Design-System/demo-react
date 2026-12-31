@@ -9,20 +9,39 @@ interface DashboardCardProps {
   subtitle?: ReactNode;
   showAll?: boolean;
   footerAction?: string;
+  small?: boolean;
   children: ReactNode;
 }
 
-export const DashboardCard = ({ title, subtitle, showAll, footerAction, children }: Readonly<DashboardCardProps>) => {
+const SMALL_HEADER_PADDING = { vertical: 0.75, horizontal: 1 } as const;
+
+export const DashboardCard = ({
+  title,
+  subtitle,
+  showAll,
+  footerAction,
+  small,
+  children,
+}: Readonly<DashboardCardProps>) => {
   const { t } = useTranslation();
 
   return (
     <Card>
-      <Card.Header background="secondary" hasSeparator className={styles['dashboard-card__header']}>
+      <Card.Header
+        background="secondary"
+        hasSeparator
+        padding={small ? SMALL_HEADER_PADDING : undefined}
+        className={styles['dashboard-card__header']}
+      >
         <div className={styles['dashboard-card__title']}>
-          <Heading element="h2" modifiers="h3">
+          <Heading element="h2" modifiers={small ? 'h4' : 'h3'}>
             {title}
           </Heading>
-          {subtitle && <Text color="secondary">{subtitle}</Text>}
+          {subtitle && (
+            <Text color="secondary" modifiers={small ? 'small' : undefined}>
+              {subtitle}
+            </Text>
+          )}
         </div>
         {showAll && (
           <Button visualType="link" iconRight="arrow_forward" className={styles['dashboard-card__action']}>
@@ -30,7 +49,7 @@ export const DashboardCard = ({ title, subtitle, showAll, footerAction, children
           </Button>
         )}
       </Card.Header>
-      <Card.Content>
+      <Card.Content padding={small ? 0.75 : undefined}>
         {footerAction ? (
           <div className={styles['dashboard-card__content']}>
             {children}

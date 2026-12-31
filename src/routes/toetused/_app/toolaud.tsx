@@ -13,7 +13,11 @@ export const Route = createFileRoute('/toetused/_app/toolaud')({
   loader: async ({ context: { userId, queryClient } }) => {
     const { roleId } = USERS[userId];
 
-    if (roleId === 'processor') await queryClient.query(processorQueries.queue(userId));
+    if (roleId === 'processor') {
+      void queryClient.query(processorQueries.deadlines(userId)).catch(() => undefined);
+      void queryClient.query(processorQueries.activity(userId)).catch(() => undefined);
+      await queryClient.query(processorQueries.queue(userId));
+    }
     if (roleId === 'signer') await queryClient.query(signerQueries.decisions(userId));
     if (roleId !== 'applicant') return;
 

@@ -17,6 +17,15 @@
   // Full height column, so the sticky table of contents can move along the content
   &__toc {
     flex: 0 0 var(--tedi-containers-04);
+
+    // TEDI draws the grey line over the list's own padding, so it would start above the selected item
+    nav {
+      padding-top: var(--tedi-table-of-contents-list-padding);
+    }
+
+    nav > ul {
+      padding-top: 0;
+    }
   }
 
   &__content {

@@ -3,12 +3,11 @@ import { Alert, Button } from '@tedi-design-system/react/tedi';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
+import { DashboardCard } from '../../dashboard-card';
 import type { Application } from '../dashboard-api';
-import { DashboardCard } from '../dashboard-card';
 import { dashboardQueries } from '../dashboard-queries';
 import { selectDrafts } from '../drafts/select-drafts';
 import styles from './dashboard-attention.module.scss';
@@ -72,7 +71,6 @@ interface AttentionAlertProps {
 
 const InfoRequestAlert = ({ title, date, isMobile }: Readonly<AttentionAlertProps>) => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
 
   if (isMobile) {
     return (
@@ -82,7 +80,7 @@ const InfoRequestAlert = ({ title, date, isMobile }: Readonly<AttentionAlertProp
         title={t('toetused.dashboard.attention.infoRequestShort')}
         action={<Button>{t('toetused.dashboard.attention.answer')}</Button>}
       >
-        {t('toetused.dashboard.attention.answerBy', { title, date: formatDate(date, language) })}
+        {t('toetused.dashboard.attention.answerBy', { title, date: formatDate(date) })}
       </Alert>
     );
   }
@@ -103,7 +101,6 @@ const InfoRequestAlert = ({ title, date, isMobile }: Readonly<AttentionAlertProp
 
 const DraftExpiringAlert = ({ title, date, isMobile }: Readonly<AttentionAlertProps>) => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
 
   return (
     <Alert
@@ -116,7 +113,7 @@ const DraftExpiringAlert = ({ title, date, isMobile }: Readonly<AttentionAlertPr
         </Button>
       }
     >
-      {t('toetused.dashboard.attention.draftExpiringText', { date: formatDate(date, language) })}
+      {t('toetused.dashboard.attention.draftExpiringText', { date: formatDate(date) })}
     </Alert>
   );
 };

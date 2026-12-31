@@ -3,14 +3,13 @@ import { Button, ProgressBar, Separator, StatusBadge, Text } from '@tedi-design-
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
+import { DashboardCard } from '../../dashboard-card';
+import { MetaLine } from '../../meta-line';
 import { STATUS_COLORS } from '../application-status';
-import { DashboardCard } from '../dashboard-card';
 import { dashboardQueries } from '../dashboard-queries';
-import { MetaLine } from '../meta-line';
 import styles from './dashboard-drafts.module.scss';
 import { type Draft, draftProgress, selectDrafts } from './select-drafts';
 
@@ -46,7 +45,6 @@ interface DraftItemProps {
 
 const DraftItem = ({ draft: { title, number, serviceId, updatedAt, draft }, isMobile }: Readonly<DraftItemProps>) => {
   const { t } = useTranslation();
-  const { language } = useLanguage();
 
   return (
     <div className={styles['dashboard-drafts__item']}>
@@ -65,7 +63,7 @@ const DraftItem = ({ draft: { title, number, serviceId, updatedAt, draft }, isMo
             items={[
               t(`toetused.services.${serviceId}.name`),
               number,
-              t('toetused.dashboard.drafts.updated', { date: formatDate(updatedAt, language) }),
+              t('toetused.dashboard.drafts.updated', { date: formatDate(updatedAt) }),
             ]}
           />
         </div>

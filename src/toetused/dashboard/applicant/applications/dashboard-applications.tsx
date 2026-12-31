@@ -7,11 +7,11 @@ import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatAmount, formatDate } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
+import { DashboardCard } from '../../dashboard-card';
+import { MetaLine } from '../../meta-line';
 import { isCompleted, isInReview, STATUS_COLORS } from '../application-status';
 import type { Application } from '../dashboard-api';
-import { DashboardCard } from '../dashboard-card';
 import { dashboardQueries } from '../dashboard-queries';
-import { MetaLine } from '../meta-line';
 import styles from './dashboard-applications.module.scss';
 
 const LATEST_COUNT = 5;
@@ -52,6 +52,7 @@ const ApplicationTable = () => {
   const columns: TableProps<Application>['columns'] = [
     {
       id: 'application',
+      size: 500,
       header: t('toetused.dashboard.applications.application'),
       meta: { rowHeader: true },
       cell: ({ row: { original } }) => (
@@ -71,11 +72,13 @@ const ApplicationTable = () => {
     },
     {
       id: 'submittedAt',
+      size: 150,
       header: t('toetused.dashboard.applications.submitted'),
-      cell: ({ row: { original } }) => (original.submittedAt ? formatDate(original.submittedAt, language) : null),
+      cell: ({ row: { original } }) => (original.submittedAt ? formatDate(original.submittedAt) : null),
     },
     {
       id: 'status',
+      size: 200,
       header: t('toetused.dashboard.applications.status'),
       cell: ({ row: { original } }) => (
         <StatusBadge color={STATUS_COLORS[original.status]}>
@@ -85,6 +88,7 @@ const ApplicationTable = () => {
     },
     {
       id: 'action',
+      size: 140,
       header: () => <span className="visually-hidden">{t('toetused.dashboard.applications.action')}</span>,
       cell: ({ row: { original } }) =>
         original.status === 'info-requested' ? (

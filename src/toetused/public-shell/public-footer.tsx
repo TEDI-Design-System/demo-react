@@ -2,9 +2,9 @@ import { Footer, Link, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { AppLink } from '../../navigation/app-link/app-link';
-import type { Service } from '../dashboard/applicant/dashboard-api';
 import { HOME_SECTION_IDS } from '../home/home-sections';
 import shieldWhite from '../logo/shield-white.svg';
+import type { Service } from '../services/service';
 
 const PHONE = '+372 600 0000';
 const EMAIL = 'toetused@naidisamet.ee';

@@ -3,13 +3,12 @@ import { Timeline } from '@tedi-design-system/react/tedi';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 
-import { useLanguage } from '../../../../i18n/use-language';
 import { useIsMobile } from '../../../app-shell/use-is-mobile';
 import { formatDate, formatTime } from '../../../format/format';
 import { useUserId } from '../../../session/use-user-id';
+import { DashboardSectionCard } from '../../dashboard-section-card';
 import type { ActivityEvent } from '../dashboard-api';
 import { dashboardQueries } from '../dashboard-queries';
-import { DashboardSectionCard } from '../dashboard-section-card';
 
 const LATEST_COUNT = 5;
 
@@ -32,13 +31,12 @@ export const DashboardActivity = () => {
 const ActivityTimeline = () => {
   const userId = useUserId();
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const { data: events } = useSuspenseQuery({ ...dashboardQueries.activity(userId), select: selectLatest });
 
   return (
     <Timeline>
       {events.map(({ id, type, occurredAt, applicationTitle, applicationNumber, actor }) => (
-        <Timeline.Item key={id} timings={[formatDate(occurredAt, language), formatTime(occurredAt, language)]}>
+        <Timeline.Item key={id} timings={[formatDate(occurredAt), formatTime(occurredAt)]}>
           <Timeline.Title>{t(`toetused.dashboard.activity.types.${type}`)}</Timeline.Title>
           <Timeline.Description>
             {actor
