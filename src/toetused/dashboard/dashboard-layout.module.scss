@@ -1,0 +1,31 @@
+@use '@tedi-design-system/core/bootstrap-utility/breakpoints';
+
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-grid-gutters-16);
+
+  @include breakpoints.media-breakpoint-up(lg) {
+    gap: var(--layout-grid-gutters-24);
+  }
+
+  &__columns {
+    display: grid;
+
+    // The side column never gets narrower than its content: the calendar's day grid has a fixed width
+    grid-template-columns: minmax(0, 2fr) minmax(min-content, 1fr);
+    gap: var(--layout-grid-gutters-24);
+    align-items: start;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+    min-width: 0;
+
+    @include breakpoints.media-breakpoint-up(lg) {
+      gap: var(--layout-grid-gutters-24);
+    }
+  }
+}

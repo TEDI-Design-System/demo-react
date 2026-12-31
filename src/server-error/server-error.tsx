@@ -10,7 +10,7 @@ export const ServerError = () => {
     <EmptyState
       icon={null}
       heading={t('serverError.title')}
-      actions={<Button onClick={() => void router.invalidate()}>{t('serverError.retry')}</Button>}
+      actions={<Button onClick={() => void router.invalidate()}>{t('common.retry')}</Button>}
     >
       {t('serverError.description')}
     </EmptyState>

@@ -1,0 +1,11 @@
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-grid-gutters-16);
+
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-08);
+  }
+}

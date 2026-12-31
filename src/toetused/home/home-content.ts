@@ -5,7 +5,7 @@ export interface KeyFigure {
   value: number;
 }
 
-export interface Service {
+export interface HomeFeature {
   id: 'apply' | 'documents' | 'tracking' | 'decision';
   icon: string;
 }
@@ -28,12 +28,12 @@ export const KEY_FIGURES = [
   { id: 'processingTime', value: 12 },
 ] satisfies KeyFigure[];
 
-export const SERVICES = [
+export const HOME_FEATURES = [
   { id: 'apply', icon: 'description' },
   { id: 'documents', icon: 'folder' },
   { id: 'tracking', icon: 'insert_chart' },
   { id: 'decision', icon: 'draw' },
-] satisfies Service[];
+] satisfies HomeFeature[];
 
 export const STEP_IDS = ['login', 'fill', 'documents', 'submit'] as const;
 

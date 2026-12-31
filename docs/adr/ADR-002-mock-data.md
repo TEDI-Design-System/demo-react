@@ -139,24 +139,30 @@ Use **option 3**: **TanStack Query** (`@tanstack/react-query`) over an async **m
 
 ### Data
 
-- Seed data are typed TypeScript fixtures next to the application that uses them, for example `src/routes/toetused/-mocks/applications.ts` (the `-` prefix keeps the folder out of the route tree). They move to `shared/` only when a second application needs them, as AGENTS.md describes.
+- The fake server (fixtures, store, delay, error switch) lives in the application's `mock-backend/` folder, for example `src/toetused/mock-backend/fixtures/applications.ts`. A real application deletes this folder and nothing else changes shape.
+- The typed fetchers (`<screen>-api.ts`, which also own the resource interfaces, because they are the api contract) and their query factories (`<screen>-queries.ts`) live in the vertical that uses them, for example `src/toetused/dashboard/`. They move to their own vertical (for example `src/toetused/applications/`) when a second screen needs them.
 - Each resource has a plain `interface`, and fixtures are written as `[...] satisfies Application[]`. A wrong value is a type error, shown in the editor while typing and failing `npm run build` and CI.
-- Dates are computed relative to today with `dayjs` (for example `dayjs().subtract(3, 'day')`), so the demo never shows stale dates. Shared records (users, organizations) are defined once and referenced, so data stays consistent across screens.
+- Dates are computed relative to today with `dayjs` (a `fromToday(-5, '14:21')` helper), so the demo never shows stale dates, and the offsets show which rule a record triggers (a draft expiring in 12 days falls inside the 14-day notice window). Shared records (users, organizations) are defined once and referenced, so data stays consistent across screens.
 - Fixtures hold only JSON-serializable values (dates as ISO strings), so the store can be saved as-is.
-- The store starts from the fixtures and is persisted in `sessionStorage`, so changes survive navigation and reload and reset when the tab is closed. The fixture files are never written to.
+- The store is built in memory from the fixtures when the app loads. The fixture files are never written to, and a reload starts again from the fixtures. While nothing changes data, a stored copy would always equal the fixtures, so persisting the store in `sessionStorage` (changes survive navigation and reload, reset when the tab is closed) comes with the first mutation.
 
 ### `api` module
 
 - The only way to read or change data. Every function is `async`, so the same functions could later call a real backend.
+- Data is scoped by user: functions take the `userId` and return only that user's records.
+- Every function takes the `AbortSignal` Query passes to `queryFn`, the way a real one passes it to `fetch`. An aborted call rejects with `signal.reason`.
 - Every call waits an artificial delay, set in one place. The router shows `pendingComponent` only after `pendingMs` (default 1000 ms), so the delay and the router's `defaultPendingMs` are set together, or the skeleton never appears.
-- A session-scoped scenario setting (normal, empty, error) makes the `api` return empty lists or throw, so empty and error states can be shown on purpose. How a reader switches it is decided with the first screen that needs it.
+- The empty state comes from data, not from a switch: a separate fake user (`mari-new`) has no records. Once mutations exist, a new user who submits an application stops being empty without clearing a flag.
+- The error state is a hidden switch: when `sessionStorage['toetused.mockError']` is `'1'`, every call rejects after the delay. The README describes it.
 
 ### TanStack Query
 
 - One `QueryClient` is created in `main.tsx`, provided with `QueryClientProvider` and passed into the router context (`createRootRouteWithContext<{ queryClient: QueryClient }>()`). The router sets `defaultPreloadStaleTime: 0`, so Query, not the router, decides when data is fresh.
-- Each resource has `queryOptions` factories in the application's `-mocks/queries.ts`, so the query key and function are written once and reused by loaders, components and invalidation.
-- Routes call `ensureQueryData` in `loader`; components read with `useSuspenseQuery`.
+- Each screen has one query factory (for example `dashboardQueries`), so the query key and function are written once and reused by loaders, components and invalidation. Keys of user data start with `['user', userId]`, and the factory exposes that scope, so logout removes the user's cached data with one `removeQueries` call.
+- Routes call `queryClient.query` in `loader` (`ensureQueryData` is deprecated since Query 5.102); components read with `useSuspenseQuery`.
+- `staleTime: Infinity`: mock data changes only through the demo's own mutations, so cached data stays fresh until a mutation invalidates it. (`'static'` would also ignore invalidation.)
 - Query `retry` is turned off: the mock fails only on purpose, and the default (3 retries with backoff, about 7 seconds) would delay the error state.
+- `@tanstack/eslint-plugin-query` (`flat/recommended-strict`) checks, among other things, that every `queryFn` dependency is in its key.
 - Mutations use `useMutation`: call the `api`, invalidate the affected queries, then toast.
 
 ### TEDI states
@@ -186,11 +192,11 @@ No MSW.
 **Negatives:**
 
 - More concepts than loaders alone: `QueryClient` in router context, query keys, `queryOptions`, two caches (Query's and the router's, with Query in charge).
-- Each query is referenced twice per route: `ensureQueryData` in the loader and `useSuspenseQuery` in the component.
+- Each query is referenced twice per route: `queryClient.query` in the loader and `useSuspenseQuery` in the component.
 - More non-TEDI code per screen, which a reader has to look past to see the TEDI parts.
 - Adds one dependency, about 13 kB gzip.
 - Fixtures are TypeScript, so they are less like a raw API response than JSON and less inviting for non-developers to edit.
-- The `api` module and its `sessionStorage` store are custom code we maintain.
+- The `api` module and its store are custom code we maintain.
 
 ---
 
@@ -229,8 +235,10 @@ MSW would add more realism (real `fetch` calls), but the network layer is not so
 - [TanStack Query: Mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations)
 - [Mock Service Worker: Browser integration](https://mswjs.io/docs/integrations/browser)
 - Future work:
-  - Install `@tanstack/react-query` and create the `QueryClient`, `api` module, store and first fixtures with the first screen that shows data
+  - Done (#16): `@tanstack/react-query` installed; `QueryClient`, mock backend, store and first fixtures added with the applicant Töölaud
   - Consider Zod for form validation in the wizard issue
-  - Decide whether to add TanStack Query Devtools in development
-  - Decide how readers switch the empty and error scenarios (for example a demo toolbar or a search param)
-  - Decide how fake users map to data (for example an applicant with no applications shows the empty state), together with the fake login issue
+  - Not added (#16): TanStack Query Devtools
+  - Decided (#16): empty state through a user with no records, error state through a hidden `sessionStorage` switch
+  - Decided (#16): fake users map to data by `userId`; `mari` has the full history, `mari-new` has none
+  - Persist the store in `sessionStorage` with the first mutation
+  - Decide how readers of the deployed demo trigger mock scenarios without the console (for example a query string or a demo panel), once there is more than the error scenario

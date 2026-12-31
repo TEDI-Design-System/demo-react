@@ -2,9 +2,9 @@ import { Heading, StatusBadge, Text } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
 import { AppLink } from '../../navigation/app-link/app-link';
+import { formatAmount, formatDate, formatNumber } from '../format/format';
 import { useSession } from '../session/use-session';
 import { APPLICATION_DEADLINE, KEY_FIGURES } from './home-content';
-import { formatAmount, formatDate, formatNumber } from './home-format';
 import styles from './home-hero.module.scss';
 import { HOME_SECTION_IDS } from './home-sections';
 import pattern from './pattern.svg';

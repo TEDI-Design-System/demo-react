@@ -1,7 +1,7 @@
 import { Card, Col, Heading, HeadingWithIcon, Row, Text, VerticalSpacing } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
-import { SERVICES } from './home-content';
+import { HOME_FEATURES } from './home-content';
 import { HOME_SECTION_IDS } from './home-sections';
 import styles from './home-services.module.scss';
 
@@ -14,7 +14,7 @@ export const HomeServices = () => {
         <Heading element="h2">{t('toetused.home.services.title')}</Heading>
         <div>
           <Row gutterX={4} gutterY={3}>
-            {SERVICES.map(({ id, icon }) => (
+            {HOME_FEATURES.map(({ id, icon }) => (
               <Col key={id} xs={12} md={6} xl={3}>
                 <Card className={styles['home-services__card']}>
                   <Card.Content>

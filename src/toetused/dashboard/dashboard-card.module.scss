@@ -1,0 +1,25 @@
+.dashboard-card {
+  &__header {
+    display: flex;
+    gap: var(--layout-grid-gutters-16);
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-04);
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-16);
+  }
+
+  &__action {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}

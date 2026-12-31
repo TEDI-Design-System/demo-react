@@ -1,10 +1,12 @@
 import { Link, useMatchRoute } from '@tanstack/react-router';
-import { FloatingButton, isBreakpointBelow, SideNav, SkipLinks, useBreakpoint } from '@tedi-design-system/react/tedi';
+import { FloatingButton, SideNav, SkipLinks } from '@tedi-design-system/react/tedi';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AppHeader } from '../app-header/app-header';
 import styles from './app-shell.module.scss';
+import { MaintenanceBanner } from './maintenance-banner';
+import { useIsMobile } from './use-is-mobile';
 
 interface AppShellProps {
   children: ReactNode;
@@ -13,13 +15,14 @@ interface AppShellProps {
 export const AppShell = ({ children }: Readonly<AppShellProps>) => {
   const { t } = useTranslation();
   const matchRoute = useMatchRoute();
-  const isMobile = isBreakpointBelow(useBreakpoint(), 'lg');
+  const isMobile = useIsMobile();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <div className={styles['app-shell']}>
       <SkipLinks />
       <AppHeader menu={{ isOpen: isMenuOpen, onToggle: setIsMenuOpen }} />
+      <MaintenanceBanner />
       <div className={styles['app-shell__body']}>
         <SideNav
           className={styles['app-shell__nav']}
@@ -45,7 +48,6 @@ export const AppShell = ({ children }: Readonly<AppShellProps>) => {
         className={isMobile ? undefined : styles['app-shell__help']}
         visualType="secondary"
         axis={isMobile ? 'horizontal' : 'vertical'}
-        // `vertical: 'center'` sets an inline translateY that overrides the vertical axis rotation
         placement={{ vertical: isMobile ? 'bottom' : 'top', horizontal: 'right' }}
         offset={isMobile ? undefined : { top: '50%' }}
       >

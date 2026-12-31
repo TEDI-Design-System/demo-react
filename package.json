@@ -54,6 +54,7 @@
     ]
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-router": "^1.170.46",
     "@tedi-design-system/react": "^21.0.0",
     "dayjs": "^1.11.23",
@@ -66,6 +67,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^9.39.5",
+    "@tanstack/eslint-plugin-query": "^5.108.7",
     "@tanstack/eslint-plugin-router": "^1.162.0",
     "@tanstack/router-plugin": "^1.170.0",
     "@types/node": "^26.6.11",

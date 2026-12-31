@@ -10,9 +10,11 @@ const AppLayout = () => (
 
 export const Route = createFileRoute('/toetused/_app')({
   beforeLoad: ({ context, location }) => {
-    if (!context.session.getSession()) {
-      throw redirect({ to: '/toetused/login', search: { redirect: location.href }, replace: true });
-    }
+    const session = context.session.getSession();
+
+    if (!session) throw redirect({ to: '/toetused/login', search: { redirect: location.href }, replace: true });
+
+    return { userId: session.userId };
   },
   component: AppLayout,
 });

@@ -11,8 +11,8 @@ import {
 } from '@tedi-design-system/react/tedi';
 import { useTranslation } from 'react-i18next';
 
+import { formatAmount, formatNumber } from '../format/format';
 import { SUCCESS_STORIES } from './home-content';
-import { formatAmount, formatNumber } from './home-format';
 import { HOME_SECTION_IDS } from './home-sections';
 import styles from './home-success-stories.module.scss';
 import pattern from './pattern.svg';
