@@ -28,6 +28,12 @@
       "title": "Scheduled maintenance on {{date}}, 22:00–02:00",
       "text": "Applications cannot be submitted during this time. Drafts in progress are kept."
     },
+    "sessionExpiry": {
+      "title": "Your session expires in 2 minutes",
+      "text": "For security reasons we log you out when you are inactive. Unsaved changes will be lost, drafts are saved automatically.",
+      "logout": "Log out",
+      "continue": "Continue session"
+    },
     "publicNavigation": {
       "services": "Services",
       "howToApply": "How to apply",
@@ -74,7 +80,11 @@
       "title": "Choose a role",
       "continue": "Continue",
       "remember": "Remember my choice on this device",
-      "hint": "You can change the role later in the header."
+      "hint": "You can change the role later in the header.",
+      "expired": {
+        "title": "Your session has expired",
+        "text": "You were inactive for a long time, so we logged you out for security reasons. Choose a role to continue and we will take you back to the page you were on. Your drafts are safe, but unsaved changes may have been lost."
+      }
     },
     "home": {
       "deadline": "Applications are open until {{date}}",

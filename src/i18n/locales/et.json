@@ -28,6 +28,12 @@
       "title": "Plaaniline hooldus {{date}} kell 22.00–02.00",
       "text": "Sel ajal ei saa taotlusi esitada. Pooleli olevad mustandid jäävad alles."
     },
+    "sessionExpiry": {
+      "title": "Sessioon aegub 2 minuti pärast",
+      "text": "Turvalisuse huvides logime sind tegevusetuse korral välja. Salvestamata muudatused lähevad kaotsi, mustandid salvestuvad automaatselt.",
+      "logout": "Logi välja",
+      "continue": "Jätka sessiooni"
+    },
     "publicNavigation": {
       "services": "Teenused",
       "howToApply": "Kuidas taotleda",
@@ -74,7 +80,11 @@
       "title": "Rolli valik",
       "continue": "Jätka",
       "remember": "Jäta valik meelde sellel seadmel",
-      "hint": "Rolli saad hiljem vahetada päises."
+      "hint": "Rolli saad hiljem vahetada päises.",
+      "expired": {
+        "title": "Sessioon aegus",
+        "text": "Olid pikalt tegevuseta ja sind logiti turvalisuse huvides välja. Vali roll ja jätka – suuname sind tagasi lehele, kus pooleli jäid. Mustandid on alles, salvestamata muudatused võisid kaduma minna."
+      }
     },
     "home": {
       "deadline": "Taotlusvoor on avatud kuni {{date}}",
