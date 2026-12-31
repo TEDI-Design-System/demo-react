@@ -1,4 +1,4 @@
-import { Button, EmptyState, Pagination, TableCard } from '@tedi-design-system/react/tedi';
+import { Button, EmptyState, Pagination, StatusBadge, TableCard } from '@tedi-design-system/react/tedi';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,8 +9,8 @@ import layout from '../queue-layout.module.scss';
 import type { QueueApplication } from './processor-api';
 import styles from './queue-cards.module.scss';
 import { QueueRowActions } from './queue-row-actions';
-import { isCompleted, type QueueTab, statusLabelKey } from './queue-status';
-import { QueueStatusBadge } from './queue-status-badge';
+import { isCompleted, isUrgent, type QueueTab, STATUS_COLORS } from './queue-status';
+import { UrgentDeadlineBadge } from './urgent-deadline-badge';
 
 interface QueueCardsProps {
   applications: QueueApplication[];
@@ -76,22 +76,35 @@ const QueueCard = ({ application, defaultOpen }: Readonly<QueueCardProps>) => {
   const { language } = useLanguage();
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const { number, applicant, title, requestedAmount, deadline, status } = application;
+  const statusLabel = t(`toetused.processorDashboard.status.${status}`);
 
   return (
     <TableCard
       title={applicant.name}
       titleElement="h2"
-      subtitle={isOpen ? number : `${number}, ${t(statusLabelKey(application))}`}
+      subtitle={isOpen ? number : `${number}, ${statusLabel}`}
       collapsible
       open={isOpen}
       onOpenChange={setIsOpen}
       layout="vertical"
       rowGap="var(--layout-grid-gutters-08)"
       rows={[
-        { label: <QueueStatusBadge application={application} />, value: null },
+        { label: <StatusBadge color={STATUS_COLORS[status]}>{statusLabel}</StatusBadge>, value: null },
         { label: t('toetused.processorDashboard.fields.project'), value: title },
         { label: t('toetused.processorDashboard.fields.amount'), value: formatAmount(requestedAmount, language) },
-        { label: t('toetused.processorDashboard.fields.deadline'), value: formatDate(deadline, language) },
+        {
+          label: t('toetused.processorDashboard.fields.deadline'),
+          value: (
+            <div className={styles['queue-cards__deadline']}>
+              {formatDate(deadline, language)}
+              {isUrgent(application) && (
+                <UrgentDeadlineBadge application={application}>
+                  {t('toetused.processorDashboard.urgent.badge')}
+                </UrgentDeadlineBadge>
+              )}
+            </div>
+          ),
+        },
       ]}
       actions={
         isOpen && (

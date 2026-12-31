@@ -1,31 +1,27 @@
 import { Popover, StatusBadge, Text } from '@tedi-design-system/react/tedi';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '../../../i18n/use-language';
 import { formatDate } from '../../format/format';
 import type { QueueApplication } from './processor-api';
-import { daysLeft, hasDeadlineBadge, STATUS_COLORS, statusLabelKey } from './queue-status';
-import styles from './queue-status-badge.module.scss';
+import { daysLeft } from './queue-status';
+import styles from './urgent-deadline-badge.module.scss';
 
-interface QueueStatusBadgeProps {
+interface UrgentDeadlineBadgeProps {
   application: QueueApplication;
+  children: ReactNode;
 }
 
-export const QueueStatusBadge = ({ application }: Readonly<QueueStatusBadgeProps>) => {
+export const UrgentDeadlineBadge = ({ application, children }: Readonly<UrgentDeadlineBadgeProps>) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
-  const { status, deadline } = application;
-  const label = t(statusLabelKey(application));
-
-  if (!hasDeadlineBadge(application)) {
-    return <StatusBadge color={STATUS_COLORS[status]}>{label}</StatusBadge>;
-  }
 
   return (
     <Popover>
       <Popover.Trigger>
-        <StatusBadge color="danger" role="button" className={styles['queue-status-badge']}>
-          {label}
+        <StatusBadge color="danger" role="button" className={styles['urgent-deadline-badge']}>
+          {children}
         </StatusBadge>
       </Popover.Trigger>
       <Popover.Content
@@ -34,7 +30,7 @@ export const QueueStatusBadge = ({ application }: Readonly<QueueStatusBadgeProps
         close
       >
         <Text modifiers="small">
-          {t('toetused.processorDashboard.urgent.text', { date: formatDate(deadline, language) })}
+          {t('toetused.processorDashboard.urgent.text', { date: formatDate(application.deadline, language) })}
         </Text>
       </Popover.Content>
     </Popover>

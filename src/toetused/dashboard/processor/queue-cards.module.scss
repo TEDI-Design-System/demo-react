@@ -1,4 +1,11 @@
 .queue-cards {
+  &__deadline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--layout-grid-gutters-08);
+    align-items: flex-start;
+  }
+
   &__actions {
     display: flex;
     flex: 1;

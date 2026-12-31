@@ -83,7 +83,11 @@ export const ProcessorQueue = () => {
         if (isQueueTab(next)) updateSearch({ tab: next, page: undefined });
       }}
     >
-      <Tabs.List className={layout['queue-layout__tab-list']} aria-label={t('toetused.processorDashboard.tabs.label')}>
+      <Tabs.List
+        className={layout['queue-layout__tab-list']}
+        aria-label={t('toetused.processorDashboard.tabs.label')}
+        dropdownLabel={t('toetused.processorDashboard.tabs.more', { total: QUEUE_TABS.length - 1 })}
+      >
         {QUEUE_TABS.map((id) => (
           <Tabs.Trigger key={id} id={id}>
             {t(`toetused.processorDashboard.${isMobile ? 'tabs.short' : 'tabs'}.${id}`, {

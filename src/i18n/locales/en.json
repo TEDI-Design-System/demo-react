@@ -460,6 +460,7 @@
         "unassigned": "Unassigned ({{total}})",
         "all": "All ({{total}})",
         "completed": "Completed ({{total}})",
+        "more": "More ({{total}})",
         "short": {
           "mine": "Mine ({{total}})",
           "unassigned": "New ({{total}})",

@@ -1,4 +1,12 @@
-import { Button, EmptyState, Table, type TableProps, type TableState, Text } from '@tedi-design-system/react/tedi';
+import {
+  Button,
+  EmptyState,
+  StatusBadge,
+  Table,
+  type TableProps,
+  type TableState,
+  Text,
+} from '@tedi-design-system/react/tedi';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -10,9 +18,9 @@ import type { QueueApplication } from './processor-api';
 import { QueueDetails } from './queue-details';
 import { QueueRowActions } from './queue-row-actions';
 import { QueueRowMenu } from './queue-row-menu';
-import type { QueueTab } from './queue-status';
-import { QueueStatusBadge } from './queue-status-badge';
+import { isUrgent, type QueueTab, STATUS_COLORS } from './queue-status';
 import styles from './queue-table.module.scss';
+import { UrgentDeadlineBadge } from './urgent-deadline-badge';
 
 type QueueTableOptions = TableProps<QueueApplication>;
 
@@ -103,13 +111,25 @@ export const QueueTable = ({
         id: 'deadline',
         size: 120,
         header: () => <Text modifiers="small">{t('toetused.processorDashboard.fields.deadline')}</Text>,
-        cell: ({ row: { original } }) => <Text modifiers="small">{formatDate(original.deadline, language)}</Text>,
+        cell: ({ row: { original } }) =>
+          isUrgent(original) ? (
+            <UrgentDeadlineBadge application={original}>
+              {formatDate(original.deadline, language)}
+              <span className="visually-hidden">, {t('toetused.processorDashboard.urgent.badge')}</span>
+            </UrgentDeadlineBadge>
+          ) : (
+            <Text modifiers="small">{formatDate(original.deadline, language)}</Text>
+          ),
       },
       {
         id: 'status',
         size: 200,
         header: () => <Text modifiers="small">{t('toetused.processorDashboard.fields.status')}</Text>,
-        cell: ({ row: { original } }) => <QueueStatusBadge application={original} />,
+        cell: ({ row: { original } }) => (
+          <StatusBadge color={STATUS_COLORS[original.status]}>
+            {t(`toetused.processorDashboard.status.${original.status}`)}
+          </StatusBadge>
+        ),
       },
       {
         id: 'action',

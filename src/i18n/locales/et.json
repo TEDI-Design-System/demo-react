@@ -460,6 +460,7 @@
         "unassigned": "Määramata ({{total}})",
         "all": "Kõik ({{total}})",
         "completed": "Lõpetatud ({{total}})",
+        "more": "Veel ({{total}})",
         "short": {
           "mine": "Minule ({{total}})",
           "unassigned": "Uued ({{total}})",
